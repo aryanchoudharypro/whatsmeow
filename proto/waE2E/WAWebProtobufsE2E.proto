@@ -1029,6 +1029,11 @@ message RequestWelcomeMessageMetadata {
 }
 
 message ProtocolMessage {
+	enum MessageEditDisplayType {
+		DEFAULT = 0;
+		LINK_PREVIEW_ONLY = 1;
+	}
+
 	enum Type {
 		REVOKE = 0;
 		EPHEMERAL_SETTING = 3;
@@ -1108,6 +1113,7 @@ message ProtocolMessage {
 	optional GroupRootKeyRequest groupRootKeyRequest = 39;
 	optional MembershipFormKeyFingerprintVerification membershipFormKeyFingerprintVerification = 40;
 	optional GroupRootKeyShare groupRootKeyShare = 41;
+	optional MessageEditDisplayType messageEditDisplayType = 42;
 	optional DraftMessageSync draftMessageSync = 43;
 }
 

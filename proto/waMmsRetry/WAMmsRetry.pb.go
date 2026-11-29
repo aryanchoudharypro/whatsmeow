@@ -155,6 +155,7 @@ func (x *MediaRetryNotification) GetMessageSecret() []byte {
 type ServerErrorReceipt struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StanzaID      *string                `protobuf:"bytes,1,opt,name=stanzaID" json:"stanzaID,omitempty"`
+	KeepMediaKey  *bool                  `protobuf:"varint,2,opt,name=keepMediaKey" json:"keepMediaKey,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -196,6 +197,13 @@ func (x *ServerErrorReceipt) GetStanzaID() string {
 	return ""
 }
 
+func (x *ServerErrorReceipt) GetKeepMediaKey() bool {
+	if x != nil && x.KeepMediaKey != nil {
+		return *x.KeepMediaKey
+	}
+	return false
+}
+
 var File_waMmsRetry_WAMmsRetry_proto protoreflect.FileDescriptor
 
 const file_waMmsRetry_WAMmsRetry_proto_rawDesc = "" +
@@ -214,9 +222,10 @@ const file_waMmsRetry_WAMmsRetry_proto_rawDesc = "" +
 	"\rGENERAL_ERROR\x10\x00\x12\v\n" +
 	"\aSUCCESS\x10\x01\x12\r\n" +
 	"\tNOT_FOUND\x10\x02\x12\x14\n" +
-	"\x10DECRYPTION_ERROR\x10\x03\"0\n" +
+	"\x10DECRYPTION_ERROR\x10\x03\"T\n" +
 	"\x12ServerErrorReceipt\x12\x1a\n" +
-	"\bstanzaID\x18\x01 \x01(\tR\bstanzaIDB&Z$go.mau.fi/whatsmeow/proto/waMmsRetry"
+	"\bstanzaID\x18\x01 \x01(\tR\bstanzaID\x12\"\n" +
+	"\fkeepMediaKey\x18\x02 \x01(\bR\fkeepMediaKeyB&Z$go.mau.fi/whatsmeow/proto/waMmsRetry"
 
 var (
 	file_waMmsRetry_WAMmsRetry_proto_rawDescOnce sync.Once

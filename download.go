@@ -7,6 +7,7 @@
 package whatsmeow
 
 import (
+	"bytes"
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
@@ -45,9 +46,7 @@ const (
 	MediaDocument MediaType = "WhatsApp Document Keys"
 	MediaHistory  MediaType = "WhatsApp History Keys"
 	MediaAppState MediaType = "WhatsApp App State Keys"
-	// MediaGroupHistory is the recent-messages bundle a group admin can
-	// share with members they add. WA Web derives its keys under this
-	// context, not the "WhatsApp History Keys" one history sync uses.
+
 	MediaGroupHistory MediaType = "Group History"
 
 	MediaStickerPack   MediaType = "WhatsApp Sticker Pack Keys"
@@ -90,8 +89,8 @@ var (
 	_ DownloadableMessage   = (*waE2E.StickerPackMessage)(nil)
 	_ DownloadableMessage   = (*waHistorySync.StickerMetadata)(nil)
 	_ DownloadableMessage   = (*waE2E.HistorySyncNotification)(nil)
-	_ DownloadableMessage   = (*waServerSync.ExternalBlobReference)(nil)
 	_ DownloadableMessage   = (*waE2E.MessageHistoryBundle)(nil)
+	_ DownloadableMessage   = (*waServerSync.ExternalBlobReference)(nil)
 	_ DownloadableThumbnail = (*waE2E.ExtendedTextMessage)(nil)
 	_ DownloadableMessage   = (*types.StickerPackItem)(nil)
 )
@@ -106,8 +105,8 @@ var classToMediaType = map[protoreflect.Name]MediaType{
 
 	"StickerPackMessage":      MediaStickerPack,
 	"HistorySyncNotification": MediaHistory,
-	"ExternalBlobReference":   MediaAppState,
 	"MessageHistoryBundle":    MediaGroupHistory,
+	"ExternalBlobReference":   MediaAppState,
 }
 
 var classToThumbnailMediaType = map[protoreflect.Name]MediaType{
@@ -166,7 +165,8 @@ func (cli *Client) DownloadThumbnail(ctx context.Context, msg DownloadableThumbn
 		encSHA256 := msg.GetThumbnailEncSHA256()
 		mediaKey := msg.GetMediaKey()
 		// TODO more proper check for unencrypted media? (also Download and DownloadToFile)
-		if encSHA256 == nil && mediaKey != nil {
+		if encSHA256 == nil || bytes.Equal(encSHA256, msg.GetThumbnailSHA256()) {
+			encSHA256 = nil
 			mediaKey = nil
 		}
 		return cli.DownloadMediaWithPath(
@@ -265,7 +265,8 @@ func (cli *Client) Download(ctx context.Context, msg DownloadableMessage) ([]byt
 	encSHA256 := msg.GetFileEncSHA256()
 	mediaKey := msg.GetMediaKey()
 	// TODO more proper check for unencrypted media? (also DownloadToFile)
-	if encSHA256 == nil && mediaKey != nil {
+	if encSHA256 == nil || bytes.Equal(encSHA256, msg.GetFileSHA256()) {
+		encSHA256 = nil
 		mediaKey = nil
 	}
 	return cli.DownloadMediaWithPath(

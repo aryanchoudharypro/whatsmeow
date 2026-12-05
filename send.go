@@ -867,7 +867,7 @@ func (cli *Client) sendNewsletter(
 		"id":   id,
 		"type": getTypeFromMessage(message),
 	}
-	isPoll := message.PollCreationMessage != nil || message.PollCreationMessageV2 != nil || message.PollCreationMessageV3 != nil
+	isPoll := isPollCreation(message)
 	if isPoll {
 		attrs["type"] = "poll"
 	}
@@ -900,7 +900,7 @@ func (cli *Client) sendNewsletter(
 	content := []waBinary.Node{plaintextNode}
 	if isPoll {
 		// Like WhatsApp Web, a channel poll says it's one in a meta node.
-		content = append(content, waBinary.Node{Tag: "meta", Attrs: waBinary.Attrs{"polltype": "creation"}})
+		content = append(content, waBinary.Node{Tag: "meta", Attrs: waBinary.Attrs{"polltype": pollStanzaType(message)}})
 	}
 	node := waBinary.Node{
 		Tag:     "message",
@@ -1181,7 +1181,8 @@ func getTypeFromMessage(msg *waE2E.Message) string {
 		return "reaction"
 	case msg.EventMessage != nil, msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_EVENT_EDIT:
 		return "event"
-	case msg.PollCreationMessage != nil, msg.PollUpdateMessage != nil:
+	case isPollCreation(msg), msg.PollUpdateMessage != nil,
+		msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_POLL_EDIT:
 		return "poll"
 	case getMediaTypeFromMessage(msg) != "":
 		return "media"
@@ -1293,10 +1294,35 @@ func getEditAttribute(msg *waE2E.Message) types.EditAttribute {
 		return types.EditAttributeSenderRevoke
 	case msg.PinInChatMessage != nil:
 		return types.EditAttributePinInChat
-	case msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_EVENT_EDIT:
+	case msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_EVENT_EDIT,
+		msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_POLL_EDIT:
 		return types.EditAttributeMessageEdit
 	}
 	return types.EditAttributeEmpty
+}
+
+// isPollCreation is true for a poll in any of its message versions.
+func isPollCreation(msg *waE2E.Message) bool {
+	return msg.PollCreationMessage != nil || msg.PollCreationMessageV2 != nil || msg.PollCreationMessageV3 != nil ||
+		msg.PollCreationMessageV5 != nil || msg.PollCreationMessageV6 != nil
+}
+
+// pollStanzaType is the meta polltype WA Web sends (WAWebHandleMsgCommon):
+// creation, quiz_creation, vote or edit.
+func pollStanzaType(msg *waE2E.Message) string {
+	msg = events.UnwrapMessage(msg)
+	switch {
+	case msg.PollUpdateMessage != nil:
+		return "vote"
+	case msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_POLL_EDIT:
+		return "edit"
+	}
+	for _, pc := range []*waE2E.PollCreationMessage{msg.PollCreationMessage, msg.PollCreationMessageV2, msg.PollCreationMessageV3, msg.PollCreationMessageV5, msg.PollCreationMessageV6} {
+		if pc.GetPollType() == waE2E.PollType_QUIZ {
+			return "quiz_creation"
+		}
+	}
+	return "creation"
 }
 
 func (cli *Client) preparePeerMessageNode(
@@ -1379,10 +1405,7 @@ func (cli *Client) getMessageContent(
 	}
 	switch msgAttrs["type"] {
 	case "poll":
-		pollType := "creation"
-		if message.PollUpdateMessage != nil {
-			pollType = "vote"
-		}
+		pollType := pollStanzaType(message)
 		content = append(content, waBinary.Node{
 			Tag: "meta",
 			Attrs: waBinary.Attrs{

@@ -484,3 +484,44 @@ func (cli *Client) EncryptReaction(ctx context.Context, rootMsgInfo *types.Messa
 		EncIV:            iv,
 	}, nil
 }
+
+// EncryptPollEdit builds the creator's edit of a poll (WA Web's
+// createEncryptedPollEditMsgData): a MESSAGE_EDIT protocol message carrying
+// the new poll, sealed with the poll's message secret as a POLL_EDIT secret
+// message. edited is the poll creation message, e.g. {PollCreationMessageV3}.
+// The built message can be sent normally using Client.SendMessage.
+func (cli *Client) EncryptPollEdit(ctx context.Context, pollInfo *types.MessageInfo, edited *waE2E.Message) (*waE2E.Message, error) {
+	key := getKeyFromInfo(pollInfo)
+	plaintext, err := proto.Marshal(&waE2E.Message{ProtocolMessage: &waE2E.ProtocolMessage{
+		Key:           key,
+		Type:          waE2E.ProtocolMessage_MESSAGE_EDIT.Enum(),
+		TimestampMS:   proto.Int64(time.Now().UnixMilli()),
+		EditedMessage: edited,
+	}})
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal poll edit protobuf: %w", err)
+	}
+	ownID := cli.getOwnLID()
+	if pollInfo.Sender.Server == types.DefaultUserServer {
+		ownID = cli.getOwnID()
+	}
+	secret, _, err := cli.Store.MsgSecrets.GetMessageSecret(ctx, pollInfo.Chat, pollInfo.Sender, pollInfo.ID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get poll message secret: %w", err)
+	} else if secret == nil {
+		return nil, ErrOriginalMessageSecretNotFound
+	}
+	ciphertext, iv, err := cli.encryptMsgSecret(ctx, ownID, pollInfo.Chat, pollInfo.Sender, pollInfo.ID, EncSecretPollEdit, plaintext)
+	if err != nil {
+		return nil, fmt.Errorf("failed to encrypt poll edit: %w", err)
+	}
+	return &waE2E.Message{
+		SecretEncryptedMessage: &waE2E.SecretEncryptedMessage{
+			TargetMessageKey: key,
+			EncPayload:       ciphertext,
+			EncIV:            iv,
+			SecretEncType:    waE2E.SecretEncryptedMessage_POLL_EDIT.Enum(),
+		},
+		MessageContextInfo: &waE2E.MessageContextInfo{MessageSecret: secret},
+	}, nil
+}

@@ -179,6 +179,8 @@ type GroupParticipant struct {
 
 	// This is only present for anonymous users in announcement groups, it's an obfuscated phone number
 	DisplayName string
+	// Username is the participant's username, when the server sent it.
+	Username string
 
 	// Label is the member tag the participant set for themselves in this
 	// group ("" if none), and LabelSetAt when they set it. See

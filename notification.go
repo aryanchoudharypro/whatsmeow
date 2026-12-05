@@ -497,6 +497,38 @@ type newsletterEvent struct {
 
 	ScheduledMessageReveal *scheduledMessageRevealPayload `json:"xwa2_notify_scheduled_message_reveal"`
 	ScheduledMessagePost   *scheduledMessagePostPayload   `json:"xwa2_notify_scheduled_message_post"`
+
+	UsernameOnChange *struct {
+		Username string `json:"username"`
+		LID      string `json:"lid"`
+	} `json:"xwa2_notify_username_on_change"`
+	UsernameDelete *struct {
+		LID         string `json:"lid"`
+		DisplayName string `json:"display_name"`
+	} `json:"xwa2_notify_username_delete"`
+	UsernameSideSub *struct {
+		Hash string `json:"hash"`
+	} `json:"xwa2_notify_username_on_update_side_sub"`
+	WAUser *struct {
+		LIDJID       string            `json:"lid_jid"`
+		UsernameInfo *respUsernameInfo `json:"username_info"`
+	} `json:"xwa2_notify_wa_user"`
+}
+
+// parseUsernameLID reads the lid field of a username notification, which may
+// be a bare user or a full JID.
+func parseUsernameLID(raw string) types.JID {
+	if raw == "" {
+		return types.EmptyJID
+	}
+	if strings.Contains(raw, "@") {
+		jid, err := types.ParseJID(raw)
+		if err != nil {
+			return types.EmptyJID
+		}
+		return jid.ToNonAD()
+	}
+	return types.NewJID(raw, types.HiddenUserServer)
 }
 
 // The payloads WA Web's WAWebScheduledMsgRevealNotificationHandler and
@@ -592,6 +624,31 @@ func (cli *Client) handleMexNotification(ctx context.Context, node *waBinary.Nod
 				continue
 			}
 			cli.dispatchEvent(&events.ScheduledMessagePost{Mex: mnd, RevealKeyID: post.RKID, Status: post.Status})
+		} else if d := wrapper.Data.UsernameOnChange; d != nil {
+			if lid := parseUsernameLID(d.LID); !lid.IsEmpty() {
+				cli.dispatchEvent(&events.UsernameChange{Mex: mnd, LID: lid, Username: StripUsernameAt(d.Username)})
+			}
+		} else if d := wrapper.Data.UsernameDelete; d != nil {
+			if lid := parseUsernameLID(d.LID); !lid.IsEmpty() {
+				cli.dispatchEvent(&events.UsernameChange{Mex: mnd, LID: lid, Deleted: true, DisplayName: d.DisplayName})
+			}
+		} else if d := wrapper.Data.UsernameSideSub; d != nil {
+			cli.dispatchEvent(&events.UsernameSideSubChange{Mex: mnd, Hash: d.Hash})
+		} else if d := wrapper.Data.WAUser; d != nil {
+			evt := &events.OwnUsernameSync{Mex: mnd, LID: parseUsernameLID(d.LIDJID)}
+			if info := d.UsernameInfo; info != nil {
+				evt.Info = &events.OwnUsernameInfo{}
+				if info.Username != nil {
+					evt.Info.Username = StripUsernameAt(*info.Username)
+				}
+				if info.State != nil {
+					evt.Info.State = *info.State
+				}
+				if info.Pin != nil {
+					evt.Info.Key = *info.Pin
+				}
+			}
+			cli.dispatchEvent(evt)
 		} else if wrapper.Data.GroupPropChange != nil && mnd.OpName == "NotificationGroupLimitSharingPropertyUpdate" {
 			evt := wrapper.Data.GroupPropChange
 			evt.Mex = mnd

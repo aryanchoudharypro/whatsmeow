@@ -36,6 +36,13 @@ type MessageSource struct {
 	// For our own DMs to a number that moved to a new account: the recipient's current LID.
 	RecipientLatestLID JID
 
+	// SenderUsername is the sender's username, when the server attached it
+	// (the username attribute of a DM, participant_username in groups).
+	SenderUsername string
+	// RecipientUsername is the recipient's username on our own DMs sent from
+	// another device (peer_recipient_username).
+	RecipientUsername string
+
 	// When sending a read receipt to a broadcast list message, the Chat is the broadcast list
 	// and Sender is you, so this field contains the recipient of the read receipt.
 	BroadcastListOwner  JID

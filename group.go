@@ -964,6 +964,7 @@ func parseParticipant(childAG *waBinary.AttrUtility, child *waBinary.Node) types
 		IsSuperAdmin: pcpType == "superadmin",
 		JID:          childAG.JID("jid"),
 		DisplayName:  childAG.OptionalString("display_name"),
+		Username:     childAG.OptionalString("username"),
 		Label:        childAG.OptionalString("participant_label"),
 		LabelSetAt:   childAG.OptionalUnixTime("participant_label_mtime"),
 		JoinTime:     childAG.OptionalUnixTime("join_time"),

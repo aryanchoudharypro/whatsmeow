@@ -928,3 +928,43 @@ type NotifyAccountReachoutTimelock struct {
 	IsActive            bool                `json:"is_active,omitzero"`
 	TimeEnforcementEnds jsontime.UnixString `json:"time_enforcement_ends,omitzero"`
 }
+
+// UsernameChange is emitted when a user's username changes or is deleted
+// (mex ops xwa2_notify_username_on_change and xwa2_notify_username_delete,
+// handled by WA Web's WAWebMexUsernameUpdateNotificationHandler). Deleted is
+// true for a deletion, with DisplayName the name the server says to show
+// instead, if any.
+type UsernameChange struct {
+	Mex         MexNotificationData
+	LID         types.JID
+	Username    string
+	Deleted     bool
+	DisplayName string
+}
+
+// UsernameSideSubChange is emitted when a user you talk to but haven't saved
+// may have changed their username (mex op
+// xwa2_notify_username_on_update_side_sub). Hash is the contact hash the
+// server keys it by; WA Web finds the contact by it and asks the server for
+// its username again.
+type UsernameSideSubChange struct {
+	Mex  MexNotificationData
+	Hash string
+}
+
+// OwnUsernameSync is emitted when this account's own username or username key
+// changed on another device (mex op xwa2_notify_wa_user, handled by WA Web's
+// WAWebMexUsernameAccountSyncNotificationHandler). Info is nil when the
+// notification carried no username info: fetch it with GetOwnUsername.
+type OwnUsernameSync struct {
+	Mex  MexNotificationData
+	LID  types.JID
+	Info *OwnUsernameInfo
+}
+
+// OwnUsernameInfo is the username part of an OwnUsernameSync.
+type OwnUsernameInfo struct {
+	Username string
+	State    string
+	Key      string
+}

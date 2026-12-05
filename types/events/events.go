@@ -571,6 +571,9 @@ type Presence struct {
 	Unavailable bool
 	// The time when the user was last online. This may be the zero value if the user has hid their last seen time.
 	LastSeen time.Time
+	// For a group (From is a group JID): how many members are online, as the
+	// server counts them after SubscribeGroupPresence. 0 with Unavailable.
+	GroupOnlineCount int
 }
 
 // JoinedGroup is emitted when you join or are added to a group.

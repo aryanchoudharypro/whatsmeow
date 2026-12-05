@@ -17,6 +17,13 @@ import (
 	"go.mau.fi/whatsmeow/types/events"
 )
 
+// Server feature flags for showing how many group members are online, by
+// config code, as WA Web's WAWebABPropsConfigs names them.
+const (
+	ABPropWebSmallGroupPresenceEnabled = 29280 // wa_web_small_group_presence_enabled (default false)
+	ABPropWebLargeGroupPresenceEnabled = 29279 // wa_web_large_group_presence_enabled (default false)
+)
+
 func (cli *Client) handleChatState(ctx context.Context, node *waBinary.Node) {
 	source, err := cli.parseMessageSource(node, true)
 	if err != nil {
@@ -47,6 +54,9 @@ func (cli *Client) handlePresence(ctx context.Context, node *waBinary.Node) {
 		evt.Unavailable = true
 	} else if presenceType != "" {
 		cli.Log.Debugf("Unrecognized presence type '%s' in presence event from %s", presenceType, evt.From)
+	}
+	if evt.From.Server == types.GroupServer {
+		evt.GroupOnlineCount = ag.OptionalInt("count")
 	}
 	lastSeen := ag.OptionalString("last")
 	if lastSeen != "" && lastSeen != "deny" {
@@ -128,6 +138,24 @@ func (cli *Client) SubscribePresence(ctx context.Context, jid types.JID) error {
 	}
 	cli.trackPresenceSubscription(jid, true)
 	return nil
+}
+
+// SubscribeGroupPresence asks the server how many members of a group are
+// online, like WA Web does for groups of 9 to 1024 members while the group is
+// open (WAWebGroupPresencePoller, resent every 30 seconds). The answer arrives
+// as an events.Presence from the group JID with GroupOnlineCount set. It is not
+// renewed on reconnect.
+func (cli *Client) SubscribeGroupPresence(ctx context.Context, group types.JID) error {
+	if cli == nil {
+		return ErrClientIsNil
+	}
+	return cli.sendNode(ctx, waBinary.Node{
+		Tag: "presence",
+		Attrs: waBinary.Attrs{
+			"type": "subscribe",
+			"to":   group.ToNonAD(),
+		},
+	})
 }
 
 // UnsubscribePresence stops presence updates for the given user, and stops

@@ -34,6 +34,14 @@ const (
 	GroupMemberShareHistoryModeAllMember GroupMemberShareHistoryMode = "all_member_share"
 )
 
+// GroupMemberShareGroupHistoryMode is upstream's name for GroupMemberShareHistoryMode.
+type GroupMemberShareGroupHistoryMode = GroupMemberShareHistoryMode
+
+const (
+	GroupMemberShareGroupHistoryModeAdmin     = GroupMemberShareHistoryModeAdmin
+	GroupMemberShareGroupHistoryModeAllMember = GroupMemberShareHistoryModeAllMember
+)
+
 // GroupInfo contains basic information about a group chat on WhatsApp.
 type GroupInfo struct {
 	JID      JID

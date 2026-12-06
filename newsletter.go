@@ -407,6 +407,10 @@ func (cli *Client) newsletterMembership(ctx context.Context, mutation, resultFie
 type GetNewsletterMessagesParams struct {
 	Count  int
 	Before types.MessageServerID
+	// After asks for the posts following this server ID instead, as WhatsApp
+	// Web does to fill a gap between posts it already has. Ignored when Before
+	// is set.
+	After types.MessageServerID
 }
 
 // GetNewsletterMessages gets messages in a WhatsApp channel.
@@ -421,6 +425,8 @@ func (cli *Client) GetNewsletterMessages(ctx context.Context, jid types.JID, par
 		}
 		if params.Before != 0 {
 			attrs["before"] = params.Before
+		} else if params.After != 0 {
+			attrs["after"] = params.After
 		}
 	}
 	resp, err := cli.sendIQ(ctx, infoQuery{

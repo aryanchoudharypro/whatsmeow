@@ -482,3 +482,44 @@ func (cli *Client) GetNewsletterMessageUpdates(ctx context.Context, jid types.JI
 	}
 	return cli.parseNewsletterMessages(&messages), nil
 }
+
+// GetNewsletterStatuses gets a WhatsApp channel's status updates, the way WA
+// Web's WAWebNewsletterGetStatusesQuery does (<statuses type="jid" jid count
+// before/>, at most 100). Each status comes back like a channel message.
+func (cli *Client) GetNewsletterStatuses(ctx context.Context, jid types.JID, params *GetNewsletterMessagesParams) ([]*types.NewsletterMessage, error) {
+	attrs := waBinary.Attrs{
+		"type":  "jid",
+		"jid":   jid,
+		"count": 100,
+	}
+	if params != nil {
+		if params.Count != 0 {
+			attrs["count"] = min(params.Count, 100)
+		}
+		if params.Before != 0 {
+			attrs["before"] = params.Before
+		}
+	}
+	resp, err := cli.sendIQ(ctx, infoQuery{
+		Namespace: "newsletter",
+		Type:      iqGet,
+		To:        types.ServerJID,
+		Content:   []waBinary.Node{{Tag: "statuses", Attrs: attrs}},
+	})
+	if err != nil {
+		return nil, err
+	}
+	statuses, ok := resp.GetOptionalChildByTag("statuses")
+	if !ok {
+		return nil, &ElementMissingError{Tag: "statuses", In: "newsletter statuses response"}
+	}
+	children := statuses.GetChildren()
+	asMessages := make([]waBinary.Node, 0, len(children))
+	for _, child := range children {
+		if child.Tag == "status" {
+			child.Tag = "message"
+			asMessages = append(asMessages, child)
+		}
+	}
+	return cli.parseNewsletterMessages(&waBinary.Node{Tag: "statuses", Content: asMessages}), nil
+}

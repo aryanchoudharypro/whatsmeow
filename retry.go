@@ -14,6 +14,7 @@ import (
 	"errors"
 	"fmt"
 	"runtime/debug"
+	"strings"
 	"time"
 
 	"go.mau.fi/libsignal/ecc"
@@ -43,13 +44,27 @@ type recentMessageKey struct {
 type RecentMessage struct {
 	wa *waE2E.Message
 	fb *waMsgApplication.MessageApplication
+	// The stanza type and media type a scheduled message was sent with: the
+	// ones of the message sealed inside the ConditionalRevealMessage, which
+	// can't be read back from the wrapper.
+	scheduledType      string
+	scheduledMediaType string
 }
+
+// recentScheduledFormatPrefix marks a scheduled message in the retry store;
+// the format is the prefix, the stanza type, ":" and the media type.
+const recentScheduledFormatPrefix = "wa-scheduled:"
 
 func (rm RecentMessage) IsEmpty() bool {
 	return rm.wa == nil && rm.fb == nil
 }
 
 func (cli *Client) addRecentMessage(ctx context.Context, to types.JID, id types.MessageID, wa *waE2E.Message, fb *waMsgApplication.MessageApplication) error {
+	return cli.addRecentMessageWithAttrs(ctx, to, id, RecentMessage{wa: wa, fb: fb})
+}
+
+func (cli *Client) addRecentMessageWithAttrs(ctx context.Context, to types.JID, id types.MessageID, rm RecentMessage) error {
+	wa, fb := rm.wa, rm.fb
 	if cli.UseRetryMessageStore {
 		var buf []byte
 		var format string
@@ -57,6 +72,9 @@ func (cli *Client) addRecentMessage(ctx context.Context, to types.JID, id types.
 		if wa != nil {
 			buf, err = proto.Marshal(wa)
 			format = "wa"
+			if rm.scheduledType != "" {
+				format = recentScheduledFormatPrefix + rm.scheduledType + ":" + rm.scheduledMediaType
+			}
 		} else if fb != nil {
 			buf, err = proto.Marshal(fb)
 			format = "fb"
@@ -82,7 +100,7 @@ func (cli *Client) addRecentMessage(ctx context.Context, to types.JID, id types.
 	if cli.recentMessagesList[cli.recentMessagesPtr].ID != "" {
 		delete(cli.recentMessagesMap, cli.recentMessagesList[cli.recentMessagesPtr])
 	}
-	cli.recentMessagesMap[key] = RecentMessage{wa: wa, fb: fb}
+	cli.recentMessagesMap[key] = rm
 	cli.recentMessagesList[cli.recentMessagesPtr] = key
 	cli.recentMessagesPtr++
 	if cli.recentMessagesPtr >= len(cli.recentMessagesList) {
@@ -139,6 +157,10 @@ func (cli *Client) getMessageForRetry(ctx context.Context, receipt *events.Recei
 func parseRecentMessage(format string, buf []byte) (*RecentMessage, error) {
 	var rm RecentMessage
 	var err error
+	if attrs, ok := strings.CutPrefix(format, recentScheduledFormatPrefix); ok {
+		rm.scheduledType, rm.scheduledMediaType, _ = strings.Cut(attrs, ":")
+		format = "wa"
+	}
 	switch format {
 	case "wa":
 		rm.wa = &waE2E.Message{}
@@ -340,7 +362,12 @@ func (cli *Client) handleRetryReceipt(ctx context.Context, receipt *events.Recei
 	}
 	encAttrs := waBinary.Attrs{}
 	var msgAttrs messageAttrs
-	if msg.wa != nil {
+	if msg.wa != nil && msg.scheduledType != "" {
+		// Resent as the same sealed wrapper, with the type and media type of
+		// the original scheduled send, and no schedule <meta>.
+		msgAttrs.Type = msg.scheduledType
+		msgAttrs.MediaType = msg.scheduledMediaType
+	} else if msg.wa != nil {
 		msgAttrs.MediaType = getMediaTypeFromMessage(msg.wa)
 		msgAttrs.Type = getTypeFromMessage(msg.wa)
 	} else if fbConsumerMsg != nil {

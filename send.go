@@ -521,7 +521,12 @@ func (cli *Client) SendMessage(ctx context.Context, to types.JID, message *waE2E
 
 	// Peer message retries aren't implemented yet
 	if !req.Peer {
-		err = cli.addRecentMessage(ctx, to, req.ID, message, nil)
+		recent := RecentMessage{wa: message}
+		if req.scheduled != nil && !req.scheduled.unschedule {
+			recent.scheduledType = req.scheduled.stanzaType
+			recent.scheduledMediaType = req.scheduled.mediaType
+		}
+		err = cli.addRecentMessageWithAttrs(ctx, to, req.ID, recent)
 		if err != nil {
 			return
 		}

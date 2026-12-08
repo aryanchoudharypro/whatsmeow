@@ -20,6 +20,22 @@ type BasicCallMeta struct {
 	// is a call that rang while this device was away: WhatsApp Web logs it
 	// as missed and never rings for it.
 	Offline bool
+	// Queued is how long the server held this stanza before delivering it
+	// (the <call> e attribute, in seconds).
+	Queued time.Duration
+}
+
+// OfferExpired reports whether an offer waited in the server queue past the
+// point where WhatsApp's call engine stops ringing it and logs a missed call
+// instead (wa_call_is_offer_expired: 45 s for a group call, else the caller
+// timeout, 90 s by default).
+func (meta BasicCallMeta) OfferExpired(group bool) bool {
+	// Source of truth: WA Web VoIP wasm rEjXwUYzMaj wa_call_is_offer_expired (func 13722, message_utils.cc)
+	limit := 90 * time.Second
+	if group {
+		limit = 45 * time.Second
+	}
+	return meta.Queued >= limit
 }
 
 type CallRemoteMeta struct {

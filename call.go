@@ -9,6 +9,7 @@ package whatsmeow
 import (
 	"bytes"
 	"context"
+	"time"
 
 	waBinary "go.mau.fi/whatsmeow/binary"
 	"go.mau.fi/whatsmeow/types"
@@ -31,6 +32,8 @@ func (cli *Client) handleCallEvent(ctx context.Context, node *waBinary.Node) {
 		return
 	} else if children[0].Tag == "video" {
 		cli.sendCallVideoAck(ctx, node)
+	} else if isReceiptedCallAction(children[0].Tag) {
+		cli.sendCallReceipt(ctx, node, &children[0])
 	} else {
 		defer cli.maybeDeferredAck(ctx, node)()
 	}
@@ -46,6 +49,7 @@ func (cli *Client) handleCallEvent(ctx context.Context, node *waBinary.Node) {
 		// WA Web's callParser: is_offline = hasAttr("offline") on the <call>.
 		// Not the `e` attribute, which is a timestamp.
 		Offline: hasAttr(node, "offline"),
+		Queued:  time.Duration(ag.OptionalInt("e")) * time.Second,
 	}
 	if basicMeta.CallCreator.Server == types.HiddenUserServer {
 		basicMeta.CallCreatorAlt = cag.OptionalJIDOrEmpty("caller_pn")
@@ -158,11 +162,11 @@ func (cli *Client) onCallOffer(ctx context.Context, child *waBinary.Node, meta t
 			return
 		}
 	}
-	if meta.Offline {
+	if meta.Offline || meta.OfferExpired(isGroupInvite) {
 		// The callKey is still decrypted above, so the Signal session keeps
 		// up with the caller, but the call itself is long gone: no preaccept
 		// and no call state. WA Web passes it on only to log a missed call.
-		cli.Log.Debugf("Call offer replayed from the offline queue, not ringing, call_id: %s", meta.CallID)
+		cli.Log.Debugf("Call offer replayed from the offline queue or queued too long (%s), not ringing, call_id: %s", meta.Queued, meta.CallID)
 		cli.dispatchEvent(&events.CallOffer{
 			BasicCallMeta:  meta,
 			CallRemoteMeta: remote,
@@ -549,4 +553,39 @@ func (cli *Client) RejectCall(ctx context.Context, callFrom types.JID, callID st
 	}
 	cli.dropCall(callID)
 	return nil
+}
+
+// isReceiptedCallAction reports whether WA Web answers a call action with a
+// receipt instead of an ack, sent before the action is handled
+// (WAWebHandleVoipCall: offer, accept and reject;
+// enc_rekey is answered by the call stack once its key is handled).
+func isReceiptedCallAction(tag string) bool {
+	return tag == "offer" || tag == "accept" || tag == "reject"
+}
+
+// sendCallReceipt answers a call action with <receipt to id><action call-id
+// call-creator/></receipt>, the way WA Web does in place of an ack.
+func (cli *Client) sendCallReceipt(ctx context.Context, node, action *waBinary.Node) {
+	// Source of truth: WA Web WAWebHandleVoipCall (bundle 2.3000.1054751086) sendCallReceipt
+	ag := node.AttrGetter()
+	cag := action.AttrGetter()
+	from := ag.OptionalJIDOrEmpty("from")
+	id := ag.OptionalString("id")
+	callID := cag.OptionalString("call-id")
+	creator := cag.OptionalJIDOrEmpty("call-creator")
+	if from.IsEmpty() || id == "" || callID == "" || creator.IsEmpty() {
+		cli.Log.Warnf("Not sending %s call receipt: incomplete stanza", action.Tag)
+		return
+	}
+	err := cli.sendNode(ctx, waBinary.Node{
+		Tag:   "receipt",
+		Attrs: waBinary.Attrs{"to": from, "id": id},
+		Content: []waBinary.Node{{
+			Tag:   action.Tag,
+			Attrs: waBinary.Attrs{"call-id": callID, "call-creator": creator},
+		}},
+	})
+	if err != nil {
+		cli.Log.Warnf("Failed to send %s call receipt, call_id: %s: %v", action.Tag, callID, err)
+	}
 }

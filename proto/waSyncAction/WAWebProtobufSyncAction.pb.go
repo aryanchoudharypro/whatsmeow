@@ -192,6 +192,7 @@ const (
 	MutationProps_COMMUNITY_NESTING_STATE_ACTION                              MutationProps = 99
 	MutationProps_SHARED_DEVICE_SECRET_ACTION                                 MutationProps = 100
 	MutationProps_HATCH_CVM_SECRET_ACTION                                     MutationProps = 101
+	MutationProps_BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION                      MutationProps = 102
 	MutationProps_SHARE_OWN_PN                                                MutationProps = 10001
 	MutationProps_BUSINESS_BROADCAST_ACTION                                   MutationProps = 10002
 	MutationProps_AI_THREAD_DELETE_ACTION                                     MutationProps = 10003
@@ -295,6 +296,7 @@ var (
 		99:    "COMMUNITY_NESTING_STATE_ACTION",
 		100:   "SHARED_DEVICE_SECRET_ACTION",
 		101:   "HATCH_CVM_SECRET_ACTION",
+		102:   "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION",
 		10001: "SHARE_OWN_PN",
 		10002: "BUSINESS_BROADCAST_ACTION",
 		10003: "AI_THREAD_DELETE_ACTION",
@@ -395,6 +397,7 @@ var (
 		"COMMUNITY_NESTING_STATE_ACTION":                              99,
 		"SHARED_DEVICE_SECRET_ACTION":                                 100,
 		"HATCH_CVM_SECRET_ACTION":                                     101,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION":                      102,
 		"SHARE_OWN_PN":                                                10001,
 		"BUSINESS_BROADCAST_ACTION":                                   10002,
 		"AI_THREAD_DELETE_ACTION":                                     10003,
@@ -2386,6 +2389,68 @@ func (PatchDebugData_Platform) EnumDescriptor() ([]byte, []int) {
 	return file_waSyncAction_WAWebProtobufSyncAction_proto_rawDescGZIP(), []int{19, 0}
 }
 
+type BusinessFolderChatPreferenceAction_BusinessFolderChatPreference int32
+
+const (
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN   BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 0
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 1
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX     BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 2
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS  BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 3
+)
+
+// Enum value maps for BusinessFolderChatPreferenceAction_BusinessFolderChatPreference.
+var (
+	BusinessFolderChatPreferenceAction_BusinessFolderChatPreference_name = map[int32]string{
+		0: "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN",
+		1: "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC",
+		2: "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX",
+		3: "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS",
+	}
+	BusinessFolderChatPreferenceAction_BusinessFolderChatPreference_value = map[string]int32{
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN":   0,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC": 1,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX":     2,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS":  3,
+	}
+)
+
+func (x BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) Enum() *BusinessFolderChatPreferenceAction_BusinessFolderChatPreference {
+	p := new(BusinessFolderChatPreferenceAction_BusinessFolderChatPreference)
+	*p = x
+	return p
+}
+
+func (x BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) Descriptor() protoreflect.EnumDescriptor {
+	return file_waSyncAction_WAWebProtobufSyncAction_proto_enumTypes[31].Descriptor()
+}
+
+func (BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) Type() protoreflect.EnumType {
+	return &file_waSyncAction_WAWebProtobufSyncAction_proto_enumTypes[31]
+}
+
+func (x BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = BusinessFolderChatPreferenceAction_BusinessFolderChatPreference(num)
+	return nil
+}
+
+// Deprecated: Use BusinessFolderChatPreferenceAction_BusinessFolderChatPreference.Descriptor instead.
+func (BusinessFolderChatPreferenceAction_BusinessFolderChatPreference) EnumDescriptor() ([]byte, []int) {
+	return file_waSyncAction_WAWebProtobufSyncAction_proto_rawDescGZIP(), []int{99, 0}
+}
+
 type CallLogRecord struct {
 	state           protoimpl.MessageState           `protogen:"open.v1"`
 	CallResult      *CallLogRecord_CallResult        `protobuf:"varint,1,opt,name=callResult,enum=WAWebProtobufSyncAction.CallLogRecord_CallResult" json:"callResult,omitempty"`
@@ -4132,6 +4197,7 @@ type SyncActionValue struct {
 	CommunityNestingStateAction                            *CommunityNestingStateAction                            `protobuf:"bytes,99,opt,name=communityNestingStateAction" json:"communityNestingStateAction,omitempty"`
 	SharedDeviceSecretAction                               *SharedDeviceSecretAction                               `protobuf:"bytes,100,opt,name=sharedDeviceSecretAction" json:"sharedDeviceSecretAction,omitempty"`
 	HatchCvmSecretAction                                   *HatchCVMSecretAction                                   `protobuf:"bytes,101,opt,name=hatchCvmSecretAction" json:"hatchCvmSecretAction,omitempty"`
+	BusinessFolderChatPreferenceAction                     *BusinessFolderChatPreferenceAction                     `protobuf:"bytes,102,opt,name=businessFolderChatPreferenceAction" json:"businessFolderChatPreferenceAction,omitempty"`
 	unknownFields                                          protoimpl.UnknownFields
 	sizeCache                                              protoimpl.SizeCache
 }
@@ -4806,6 +4872,13 @@ func (x *SyncActionValue) GetSharedDeviceSecretAction() *SharedDeviceSecretActio
 func (x *SyncActionValue) GetHatchCvmSecretAction() *HatchCVMSecretAction {
 	if x != nil {
 		return x.HatchCvmSecretAction
+	}
+	return nil
+}
+
+func (x *SyncActionValue) GetBusinessFolderChatPreferenceAction() *BusinessFolderChatPreferenceAction {
+	if x != nil {
+		return x.BusinessFolderChatPreferenceAction
 	}
 	return nil
 }
@@ -5960,6 +6033,7 @@ type LidContactAction struct {
 	FirstName     *string                `protobuf:"bytes,2,opt,name=firstName" json:"firstName,omitempty"`
 	Username      *string                `protobuf:"bytes,3,opt,name=username" json:"username,omitempty"`
 	Birthday      *string                `protobuf:"bytes,4,opt,name=birthday" json:"birthday,omitempty"`
+	NonE2EeType   *int32                 `protobuf:"varint,5,opt,name=nonE2EeType" json:"nonE2EeType,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6020,6 +6094,13 @@ func (x *LidContactAction) GetBirthday() string {
 		return *x.Birthday
 	}
 	return ""
+}
+
+func (x *LidContactAction) GetNonE2EeType() int32 {
+	if x != nil && x.NonE2EeType != nil {
+		return *x.NonE2EeType
+	}
+	return 0
 }
 
 type FavoritesAction struct {
@@ -7133,6 +7214,7 @@ type StickerAction struct {
 	IsLottie        *bool                  `protobuf:"varint,11,opt,name=isLottie" json:"isLottie,omitempty"`
 	ImageHash       *string                `protobuf:"bytes,12,opt,name=imageHash" json:"imageHash,omitempty"`
 	IsAvatarSticker *bool                  `protobuf:"varint,13,opt,name=isAvatarSticker" json:"isAvatarSticker,omitempty"`
+	Audio           *StickerAudio          `protobuf:"bytes,14,opt,name=audio" json:"audio,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -7256,6 +7338,13 @@ func (x *StickerAction) GetIsAvatarSticker() bool {
 		return *x.IsAvatarSticker
 	}
 	return false
+}
+
+func (x *StickerAction) GetAudio() *StickerAudio {
+	if x != nil {
+		return x.Audio
+	}
+	return nil
 }
 
 type RemoveRecentStickerAction struct {
@@ -7843,10 +7932,11 @@ func (x *SyncActionMessageRange) GetMessages() []*SyncActionMessage {
 }
 
 type UnarchiveChatsSetting struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	UnarchiveChats *bool                  `protobuf:"varint,1,opt,name=unarchiveChats" json:"unarchiveChats,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	UnarchiveChats    *bool                  `protobuf:"varint,1,opt,name=unarchiveChats" json:"unarchiveChats,omitempty"`
+	UnarchiveChannels *bool                  `protobuf:"varint,2,opt,name=unarchiveChannels" json:"unarchiveChannels,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *UnarchiveChatsSetting) Reset() {
@@ -7882,6 +7972,13 @@ func (*UnarchiveChatsSetting) Descriptor() ([]byte, []int) {
 func (x *UnarchiveChatsSetting) GetUnarchiveChats() bool {
 	if x != nil && x.UnarchiveChats != nil {
 		return *x.UnarchiveChats
+	}
+	return false
+}
+
+func (x *UnarchiveChatsSetting) GetUnarchiveChannels() bool {
+	if x != nil && x.UnarchiveChannels != nil {
+		return *x.UnarchiveChannels
 	}
 	return false
 }
@@ -8659,6 +8756,7 @@ type ContactAction struct {
 	PnJID                    *string                `protobuf:"bytes,5,opt,name=pnJID" json:"pnJID,omitempty"`
 	Username                 *string                `protobuf:"bytes,6,opt,name=username" json:"username,omitempty"`
 	Birthday                 *string                `protobuf:"bytes,7,opt,name=birthday" json:"birthday,omitempty"`
+	NonE2EeType              *int32                 `protobuf:"varint,8,opt,name=nonE2EeType" json:"nonE2EeType,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
@@ -8740,6 +8838,13 @@ func (x *ContactAction) GetBirthday() string {
 		return *x.Birthday
 	}
 	return ""
+}
+
+func (x *ContactAction) GetNonE2EeType() int32 {
+	if x != nil && x.NonE2EeType != nil {
+		return *x.NonE2EeType
+	}
+	return 0
 }
 
 type StarAction struct {
@@ -8854,6 +8959,166 @@ func (x *SyncActionData) GetVersion() int32 {
 	return 0
 }
 
+type BusinessFolderChatPreferenceAction struct {
+	state         protoimpl.MessageState                                           `protogen:"open.v1"`
+	Preference    *BusinessFolderChatPreferenceAction_BusinessFolderChatPreference `protobuf:"varint,1,opt,name=preference,enum=WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction_BusinessFolderChatPreference" json:"preference,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BusinessFolderChatPreferenceAction) Reset() {
+	*x = BusinessFolderChatPreferenceAction{}
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BusinessFolderChatPreferenceAction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BusinessFolderChatPreferenceAction) ProtoMessage() {}
+
+func (x *BusinessFolderChatPreferenceAction) ProtoReflect() protoreflect.Message {
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BusinessFolderChatPreferenceAction.ProtoReflect.Descriptor instead.
+func (*BusinessFolderChatPreferenceAction) Descriptor() ([]byte, []int) {
+	return file_waSyncAction_WAWebProtobufSyncAction_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *BusinessFolderChatPreferenceAction) GetPreference() BusinessFolderChatPreferenceAction_BusinessFolderChatPreference {
+	if x != nil && x.Preference != nil {
+		return *x.Preference
+	}
+	return BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN
+}
+
+type StickerAudio struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	URL               *string                `protobuf:"bytes,1,opt,name=URL" json:"URL,omitempty"`
+	Mimetype          *string                `protobuf:"bytes,2,opt,name=mimetype" json:"mimetype,omitempty"`
+	FileSHA256        []byte                 `protobuf:"bytes,3,opt,name=fileSHA256" json:"fileSHA256,omitempty"`
+	FileLength        *uint64                `protobuf:"varint,4,opt,name=fileLength" json:"fileLength,omitempty"`
+	Seconds           *uint32                `protobuf:"varint,5,opt,name=seconds" json:"seconds,omitempty"`
+	MediaKey          []byte                 `protobuf:"bytes,7,opt,name=mediaKey" json:"mediaKey,omitempty"`
+	FileEncSHA256     []byte                 `protobuf:"bytes,8,opt,name=fileEncSHA256" json:"fileEncSHA256,omitempty"`
+	DirectPath        *string                `protobuf:"bytes,9,opt,name=directPath" json:"directPath,omitempty"`
+	MediaKeyTimestamp *int64                 `protobuf:"varint,10,opt,name=mediaKeyTimestamp" json:"mediaKeyTimestamp,omitempty"`
+	Waveform          []byte                 `protobuf:"bytes,19,opt,name=waveform" json:"waveform,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *StickerAudio) Reset() {
+	*x = StickerAudio{}
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StickerAudio) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StickerAudio) ProtoMessage() {}
+
+func (x *StickerAudio) ProtoReflect() protoreflect.Message {
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StickerAudio.ProtoReflect.Descriptor instead.
+func (*StickerAudio) Descriptor() ([]byte, []int) {
+	return file_waSyncAction_WAWebProtobufSyncAction_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *StickerAudio) GetURL() string {
+	if x != nil && x.URL != nil {
+		return *x.URL
+	}
+	return ""
+}
+
+func (x *StickerAudio) GetMimetype() string {
+	if x != nil && x.Mimetype != nil {
+		return *x.Mimetype
+	}
+	return ""
+}
+
+func (x *StickerAudio) GetFileSHA256() []byte {
+	if x != nil {
+		return x.FileSHA256
+	}
+	return nil
+}
+
+func (x *StickerAudio) GetFileLength() uint64 {
+	if x != nil && x.FileLength != nil {
+		return *x.FileLength
+	}
+	return 0
+}
+
+func (x *StickerAudio) GetSeconds() uint32 {
+	if x != nil && x.Seconds != nil {
+		return *x.Seconds
+	}
+	return 0
+}
+
+func (x *StickerAudio) GetMediaKey() []byte {
+	if x != nil {
+		return x.MediaKey
+	}
+	return nil
+}
+
+func (x *StickerAudio) GetFileEncSHA256() []byte {
+	if x != nil {
+		return x.FileEncSHA256
+	}
+	return nil
+}
+
+func (x *StickerAudio) GetDirectPath() string {
+	if x != nil && x.DirectPath != nil {
+		return *x.DirectPath
+	}
+	return ""
+}
+
+func (x *StickerAudio) GetMediaKeyTimestamp() int64 {
+	if x != nil && x.MediaKeyTimestamp != nil {
+		return *x.MediaKeyTimestamp
+	}
+	return 0
+}
+
+func (x *StickerAudio) GetWaveform() []byte {
+	if x != nil {
+		return x.Waveform
+	}
+	return nil
+}
+
 type CallLogRecord_ParticipantInfo struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	UserJID       *string                   `protobuf:"bytes,1,opt,name=userJID" json:"userJID,omitempty"`
@@ -8865,7 +9130,7 @@ type CallLogRecord_ParticipantInfo struct {
 
 func (x *CallLogRecord_ParticipantInfo) Reset() {
 	*x = CallLogRecord_ParticipantInfo{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[99]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8877,7 +9142,7 @@ func (x *CallLogRecord_ParticipantInfo) String() string {
 func (*CallLogRecord_ParticipantInfo) ProtoMessage() {}
 
 func (x *CallLogRecord_ParticipantInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[99]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8923,7 +9188,7 @@ type CallLogRecord_GuestInfo struct {
 
 func (x *CallLogRecord_GuestInfo) Reset() {
 	*x = CallLogRecord_GuestInfo{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[100]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8935,7 +9200,7 @@ func (x *CallLogRecord_GuestInfo) String() string {
 func (*CallLogRecord_GuestInfo) ProtoMessage() {}
 
 func (x *CallLogRecord_GuestInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[100]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8970,7 +9235,7 @@ type WASARootSecretAction_RootSecretEntry struct {
 
 func (x *WASARootSecretAction_RootSecretEntry) Reset() {
 	*x = WASARootSecretAction_RootSecretEntry{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[101]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8982,7 +9247,7 @@ func (x *WASARootSecretAction_RootSecretEntry) String() string {
 func (*WASARootSecretAction_RootSecretEntry) ProtoMessage() {}
 
 func (x *WASARootSecretAction_RootSecretEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[101]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9039,7 +9304,7 @@ type StatusPrivacyAction_CustomList struct {
 
 func (x *StatusPrivacyAction_CustomList) Reset() {
 	*x = StatusPrivacyAction_CustomList{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[102]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9051,7 +9316,7 @@ func (x *StatusPrivacyAction_CustomList) String() string {
 func (*StatusPrivacyAction_CustomList) ProtoMessage() {}
 
 func (x *StatusPrivacyAction_CustomList) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[102]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9114,7 +9379,7 @@ type SubscriptionsSyncV2Action_PaidFeature struct {
 
 func (x *SubscriptionsSyncV2Action_PaidFeature) Reset() {
 	*x = SubscriptionsSyncV2Action_PaidFeature{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[103]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9126,7 +9391,7 @@ func (x *SubscriptionsSyncV2Action_PaidFeature) String() string {
 func (*SubscriptionsSyncV2Action_PaidFeature) ProtoMessage() {}
 
 func (x *SubscriptionsSyncV2Action_PaidFeature) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[103]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9186,7 +9451,7 @@ type SubscriptionsSyncV2Action_SubscriptionInfo struct {
 
 func (x *SubscriptionsSyncV2Action_SubscriptionInfo) Reset() {
 	*x = SubscriptionsSyncV2Action_SubscriptionInfo{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[104]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9198,7 +9463,7 @@ func (x *SubscriptionsSyncV2Action_SubscriptionInfo) String() string {
 func (*SubscriptionsSyncV2Action_SubscriptionInfo) ProtoMessage() {}
 
 func (x *SubscriptionsSyncV2Action_SubscriptionInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[104]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9279,7 +9544,7 @@ type FavoritesAction_Favorite struct {
 
 func (x *FavoritesAction_Favorite) Reset() {
 	*x = FavoritesAction_Favorite{}
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[105]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9291,7 +9556,7 @@ func (x *FavoritesAction_Favorite) String() string {
 func (*FavoritesAction_Favorite) ProtoMessage() {}
 
 func (x *FavoritesAction_Favorite) ProtoReflect() protoreflect.Message {
-	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[105]
+	mi := &file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9695,7 +9960,7 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x04CAPI\x10\v\"A\n" +
 	"\x11RecentEmojiWeight\x12\x14\n" +
 	"\x05emoji\x18\x01 \x01(\tR\x05emoji\x12\x16\n" +
-	"\x06weight\x18\x02 \x01(\x02R\x06weight\"\x89J\n" +
+	"\x06weight\x18\x02 \x01(\x02R\x06weight\"\x97K\n" +
 	"\x0fSyncActionValue\x12\x1c\n" +
 	"\ttimestamp\x18\x01 \x01(\x03R\ttimestamp\x12C\n" +
 	"\n" +
@@ -9792,7 +10057,8 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x1ebbProPendingCustomerBaseAction\x18b \x01(\v27.WAWebProtobufSyncAction.BBProPendingCustomerBaseActionR\x1ebbProPendingCustomerBaseAction\x12v\n" +
 	"\x1bcommunityNestingStateAction\x18c \x01(\v24.WAWebProtobufSyncAction.CommunityNestingStateActionR\x1bcommunityNestingStateAction\x12m\n" +
 	"\x18sharedDeviceSecretAction\x18d \x01(\v21.WAWebProtobufSyncAction.SharedDeviceSecretActionR\x18sharedDeviceSecretAction\x12a\n" +
-	"\x14hatchCvmSecretAction\x18e \x01(\v2-.WAWebProtobufSyncAction.HatchCVMSecretActionR\x14hatchCvmSecretAction\":\n" +
+	"\x14hatchCvmSecretAction\x18e \x01(\v2-.WAWebProtobufSyncAction.HatchCVMSecretActionR\x14hatchCvmSecretAction\x12\x8b\x01\n" +
+	"\"businessFolderChatPreferenceAction\x18f \x01(\v2;.WAWebProtobufSyncAction.BusinessFolderChatPreferenceActionR\"businessFolderChatPreferenceAction\":\n" +
 	"\x1eBBProPendingCustomerBaseAction\x12\x18\n" +
 	"\apending\x18\x01 \x01(\bR\apending\">\n" +
 	"\x1eBusinessFolderActivationAction\x12\x1c\n" +
@@ -9885,12 +10151,13 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"#isCtwaPerCustomerDataSharingEnabled\x18\x01 \x01(\bR#isCtwaPerCustomerDataSharingEnabled\"L\n" +
 	"\x10OutContactAction\x12\x1a\n" +
 	"\bfullName\x18\x01 \x01(\tR\bfullName\x12\x1c\n" +
-	"\tfirstName\x18\x02 \x01(\tR\tfirstName\"\x84\x01\n" +
+	"\tfirstName\x18\x02 \x01(\tR\tfirstName\"\xa6\x01\n" +
 	"\x10LidContactAction\x12\x1a\n" +
 	"\bfullName\x18\x01 \x01(\tR\bfullName\x12\x1c\n" +
 	"\tfirstName\x18\x02 \x01(\tR\tfirstName\x12\x1a\n" +
 	"\busername\x18\x03 \x01(\tR\busername\x12\x1a\n" +
-	"\bbirthday\x18\x04 \x01(\tR\bbirthday\"~\n" +
+	"\bbirthday\x18\x04 \x01(\tR\bbirthday\x12 \n" +
+	"\vnonE2EeType\x18\x05 \x01(\x05R\vnonE2EeType\"~\n" +
 	"\x0fFavoritesAction\x12O\n" +
 	"\tfavorites\x18\x01 \x03(\v21.WAWebProtobufSyncAction.FavoritesAction.FavoriteR\tfavorites\x1a\x1a\n" +
 	"\bFavorite\x12\x0e\n" +
@@ -9953,7 +10220,7 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"chatOpened\x18\x01 \x01(\bR\n" +
 	"chatOpened\"<\n" +
 	"\x14ChatAssignmentAction\x12$\n" +
-	"\rdeviceAgentID\x18\x01 \x01(\tR\rdeviceAgentID\"\x95\x03\n" +
+	"\rdeviceAgentID\x18\x01 \x01(\tR\rdeviceAgentID\"\xd2\x03\n" +
 	"\rStickerAction\x12\x10\n" +
 	"\x03URL\x18\x01 \x01(\tR\x03URL\x12$\n" +
 	"\rfileEncSHA256\x18\x02 \x01(\fR\rfileEncSHA256\x12\x1a\n" +
@@ -9974,7 +10241,8 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	" \x01(\rR\fdeviceIDHint\x12\x1a\n" +
 	"\bisLottie\x18\v \x01(\bR\bisLottie\x12\x1c\n" +
 	"\timageHash\x18\f \x01(\tR\timageHash\x12(\n" +
-	"\x0fisAvatarSticker\x18\r \x01(\bR\x0fisAvatarSticker\"I\n" +
+	"\x0fisAvatarSticker\x18\r \x01(\bR\x0fisAvatarSticker\x12;\n" +
+	"\x05audio\x18\x0e \x01(\v2%.WAWebProtobufSyncAction.StickerAudioR\x05audio\"I\n" +
 	"\x19RemoveRecentStickerAction\x12,\n" +
 	"\x11lastStickerSentTS\x18\x01 \x01(\x03R\x11lastStickerSentTS\"0\n" +
 	"\x14PrimaryVersionAction\x12\x18\n" +
@@ -10005,9 +10273,10 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x16SyncActionMessageRange\x122\n" +
 	"\x14lastMessageTimestamp\x18\x01 \x01(\x03R\x14lastMessageTimestamp\x12>\n" +
 	"\x1alastSystemMessageTimestamp\x18\x02 \x01(\x03R\x1alastSystemMessageTimestamp\x12F\n" +
-	"\bmessages\x18\x03 \x03(\v2*.WAWebProtobufSyncAction.SyncActionMessageR\bmessages\"?\n" +
+	"\bmessages\x18\x03 \x03(\v2*.WAWebProtobufSyncAction.SyncActionMessageR\bmessages\"m\n" +
 	"\x15UnarchiveChatsSetting\x12&\n" +
-	"\x0eunarchiveChats\x18\x01 \x01(\bR\x0eunarchiveChats\"g\n" +
+	"\x0eunarchiveChats\x18\x01 \x01(\bR\x0eunarchiveChats\x12,\n" +
+	"\x11unarchiveChannels\x18\x02 \x01(\bR\x11unarchiveChannels\"g\n" +
 	"\x10DeleteChatAction\x12S\n" +
 	"\fmessageRange\x18\x01 \x01(\v2/.WAWebProtobufSyncAction.SyncActionMessageRangeR\fmessageRange\"f\n" +
 	"\x0fClearChatAction\x12S\n" +
@@ -10051,7 +10320,7 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x06secret\x18\x01 \x01(\fR\x06secret\x12\x14\n" +
 	"\x05ttlMS\x18\x02 \x01(\x03R\x05ttlMS\"7\n" +
 	"\x1bSharedDeviceAllowlistAction\x12\x18\n" +
-	"\aallowed\x18\x01 \x01(\bR\aallowed\"\xeb\x01\n" +
+	"\aallowed\x18\x01 \x01(\bR\aallowed\"\x8d\x02\n" +
 	"\rContactAction\x12\x1a\n" +
 	"\bfullName\x18\x01 \x01(\tR\bfullName\x12\x1c\n" +
 	"\tfirstName\x18\x02 \x01(\tR\tfirstName\x12\x16\n" +
@@ -10059,7 +10328,8 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x18saveOnPrimaryAddressbook\x18\x04 \x01(\bR\x18saveOnPrimaryAddressbook\x12\x14\n" +
 	"\x05pnJID\x18\x05 \x01(\tR\x05pnJID\x12\x1a\n" +
 	"\busername\x18\x06 \x01(\tR\busername\x12\x1a\n" +
-	"\bbirthday\x18\a \x01(\tR\bbirthday\"&\n" +
+	"\bbirthday\x18\a \x01(\tR\bbirthday\x12 \n" +
+	"\vnonE2EeType\x18\b \x01(\x05R\vnonE2EeType\"&\n" +
 	"\n" +
 	"StarAction\x12\x18\n" +
 	"\astarred\x18\x01 \x01(\bR\astarred\"\x9a\x01\n" +
@@ -10067,14 +10337,41 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x05index\x18\x01 \x01(\fR\x05index\x12>\n" +
 	"\x05value\x18\x02 \x01(\v2(.WAWebProtobufSyncAction.SyncActionValueR\x05value\x12\x18\n" +
 	"\apadding\x18\x03 \x01(\fR\apadding\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x05R\aversion*\x8b\x01\n" +
+	"\aversion\x18\x04 \x01(\x05R\aversion\"\xf4\x02\n" +
+	"\"BusinessFolderChatPreferenceAction\x12x\n" +
+	"\n" +
+	"preference\x18\x01 \x01(\x0e2X.WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction.BusinessFolderChatPreferenceR\n" +
+	"preference\"\xd3\x01\n" +
+	"\x1cBusinessFolderChatPreference\x12+\n" +
+	"'BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN\x10\x00\x12-\n" +
+	")BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC\x10\x01\x12)\n" +
+	"%BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX\x10\x02\x12,\n" +
+	"(BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS\x10\x03\"\xc2\x02\n" +
+	"\fStickerAudio\x12\x10\n" +
+	"\x03URL\x18\x01 \x01(\tR\x03URL\x12\x1a\n" +
+	"\bmimetype\x18\x02 \x01(\tR\bmimetype\x12\x1e\n" +
+	"\n" +
+	"fileSHA256\x18\x03 \x01(\fR\n" +
+	"fileSHA256\x12\x1e\n" +
+	"\n" +
+	"fileLength\x18\x04 \x01(\x04R\n" +
+	"fileLength\x12\x18\n" +
+	"\aseconds\x18\x05 \x01(\rR\aseconds\x12\x1a\n" +
+	"\bmediaKey\x18\a \x01(\fR\bmediaKey\x12$\n" +
+	"\rfileEncSHA256\x18\b \x01(\fR\rfileEncSHA256\x12\x1e\n" +
+	"\n" +
+	"directPath\x18\t \x01(\tR\n" +
+	"directPath\x12,\n" +
+	"\x11mediaKeyTimestamp\x18\n" +
+	" \x01(\x03R\x11mediaKeyTimestamp\x12\x1a\n" +
+	"\bwaveform\x18\x13 \x01(\fR\bwaveform*\x8b\x01\n" +
 	"\x0eCollectionName\x12\x1b\n" +
 	"\x17COLLECTION_NAME_UNKNOWN\x10\x00\x12\v\n" +
 	"\aREGULAR\x10\x01\x12\x0f\n" +
 	"\vREGULAR_LOW\x10\x02\x12\x10\n" +
 	"\fREGULAR_HIGH\x10\x03\x12\x12\n" +
 	"\x0eCRITICAL_BLOCK\x10\x04\x12\x18\n" +
-	"\x14CRITICAL_UNBLOCK_LOW\x10\x05*\xff\x16\n" +
+	"\x14CRITICAL_UNBLOCK_LOW\x10\x05*\xab\x17\n" +
 	"\rMutationProps\x12\x0f\n" +
 	"\vSTAR_ACTION\x10\x02\x12\x12\n" +
 	"\x0eCONTACT_ACTION\x10\x03\x12\x0f\n" +
@@ -10172,7 +10469,8 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"#BB_PRO_PENDING_CUSTOMER_BASE_ACTION\x10b\x12\"\n" +
 	"\x1eCOMMUNITY_NESTING_STATE_ACTION\x10c\x12\x1f\n" +
 	"\x1bSHARED_DEVICE_SECRET_ACTION\x10d\x12\x1b\n" +
-	"\x17HATCH_CVM_SECRET_ACTION\x10e\x12\x11\n" +
+	"\x17HATCH_CVM_SECRET_ACTION\x10e\x12*\n" +
+	"&BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION\x10f\x12\x11\n" +
 	"\fSHARE_OWN_PN\x10\x91N\x12\x1e\n" +
 	"\x19BUSINESS_BROADCAST_ACTION\x10\x92N\x12\x1c\n" +
 	"\x17AI_THREAD_DELETE_ACTION\x10\x93N*\x80\x02\n" +
@@ -10210,158 +10508,161 @@ func file_waSyncAction_WAWebProtobufSyncAction_proto_rawDescGZIP() []byte {
 	return file_waSyncAction_WAWebProtobufSyncAction_proto_rawDescData
 }
 
-var file_waSyncAction_WAWebProtobufSyncAction_proto_enumTypes = make([]protoimpl.EnumInfo, 31)
-var file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes = make([]protoimpl.MessageInfo, 106)
+var file_waSyncAction_WAWebProtobufSyncAction_proto_enumTypes = make([]protoimpl.EnumInfo, 32)
+var file_waSyncAction_WAWebProtobufSyncAction_proto_msgTypes = make([]protoimpl.MessageInfo, 108)
 var file_waSyncAction_WAWebProtobufSyncAction_proto_goTypes = []any{
-	(CollectionName)(0),                                                // 0: WAWebProtobufSyncAction.CollectionName
-	(MutationProps)(0),                                                 // 1: WAWebProtobufSyncAction.MutationProps
-	(BusinessBroadcastCampaignBBProStatus)(0),                          // 2: WAWebProtobufSyncAction.BusinessBroadcastCampaignBBProStatus
-	(BusinessBroadcastCampaignStatus)(0),                               // 3: WAWebProtobufSyncAction.BusinessBroadcastCampaignStatus
-	(CallLogRecord_CallType)(0),                                        // 4: WAWebProtobufSyncAction.CallLogRecord.CallType
-	(CallLogRecord_SilenceReason)(0),                                   // 5: WAWebProtobufSyncAction.CallLogRecord.SilenceReason
-	(CallLogRecord_CallResult)(0),                                      // 6: WAWebProtobufSyncAction.CallLogRecord.CallResult
-	(CommunityNestingStateAction_NestingState)(0),                      // 7: WAWebProtobufSyncAction.CommunityNestingStateAction.NestingState
-	(GroupHistoryToggleAction_GroupHistoryToggleMode)(0),               // 8: WAWebProtobufSyncAction.GroupHistoryToggleAction.GroupHistoryToggleMode
-	(WASARootSecretAction_RootSecretEntry_Status)(0),                   // 9: WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry.Status
-	(SettingsSyncAction_MediaAutoDownloadQualitySetting)(0),            // 10: WAWebProtobufSyncAction.SettingsSyncAction.MediaAutoDownloadQualitySetting
-	(SettingsSyncAction_MediaQualitySetting)(0),                        // 11: WAWebProtobufSyncAction.SettingsSyncAction.MediaQualitySetting
-	(SettingsSyncAction_DisplayMode)(0),                                // 12: WAWebProtobufSyncAction.SettingsSyncAction.DisplayMode
-	(SettingsSyncAction_SettingKey)(0),                                 // 13: WAWebProtobufSyncAction.SettingsSyncAction.SettingKey
-	(SettingsSyncAction_SettingPlatform)(0),                            // 14: WAWebProtobufSyncAction.SettingsSyncAction.SettingPlatform
-	(InteractiveMessageAction_InteractiveMessageActionMode)(0),         // 15: WAWebProtobufSyncAction.InteractiveMessageAction.InteractiveMessageActionMode
-	(PrivateProcessingSettingAction_PrivateProcessingStatus)(0),        // 16: WAWebProtobufSyncAction.PrivateProcessingSettingAction.PrivateProcessingStatus
-	(AvatarUpdatedAction_AvatarEventType)(0),                           // 17: WAWebProtobufSyncAction.AvatarUpdatedAction.AvatarEventType
-	(BizAISettingsNudgeAction_BizAISettingsCategory)(0),                // 18: WAWebProtobufSyncAction.BizAISettingsNudgeAction.BizAISettingsCategory
-	(MaibaAIFeaturesControlAction_MaibaAIReplyMode)(0),                 // 19: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.MaibaAIReplyMode
-	(MaibaAIFeaturesControlAction_MaibaAIFeatureStatus)(0),             // 20: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.MaibaAIFeatureStatus
-	(PaymentTosAction_PaymentNotice)(0),                                // 21: WAWebProtobufSyncAction.PaymentTosAction.PaymentNotice
-	(NotificationActivitySettingAction_NotificationActivitySetting)(0), // 22: WAWebProtobufSyncAction.NotificationActivitySettingAction.NotificationActivitySetting
-	(WaffleAccountLinkStateAction_AccountLinkState)(0),                 // 23: WAWebProtobufSyncAction.WaffleAccountLinkStateAction.AccountLinkState
-	(MerchantPaymentPartnerAction_Status)(0),                           // 24: WAWebProtobufSyncAction.MerchantPaymentPartnerAction.Status
-	(NoteEditAction_NoteType)(0),                                       // 25: WAWebProtobufSyncAction.NoteEditAction.NoteType
-	(StatusPrivacyAction_StatusDistributionMode)(0),                    // 26: WAWebProtobufSyncAction.StatusPrivacyAction.StatusDistributionMode
-	(MarketingMessageAction_MarketingMessagePrototypeType)(0),          // 27: WAWebProtobufSyncAction.MarketingMessageAction.MarketingMessagePrototypeType
-	(UsernameChatStartModeAction_ChatStartMode)(0),                     // 28: WAWebProtobufSyncAction.UsernameChatStartModeAction.ChatStartMode
-	(LabelEditAction_ListType)(0),                                      // 29: WAWebProtobufSyncAction.LabelEditAction.ListType
-	(PatchDebugData_Platform)(0),                                       // 30: WAWebProtobufSyncAction.PatchDebugData.Platform
-	(*CallLogRecord)(nil),                                              // 31: WAWebProtobufSyncAction.CallLogRecord
-	(*CommunityNestingStateAction)(nil),                                // 32: WAWebProtobufSyncAction.CommunityNestingStateAction
-	(*GroupHistoryToggleAction)(nil),                                   // 33: WAWebProtobufSyncAction.GroupHistoryToggleAction
-	(*WASARootSecretAction)(nil),                                       // 34: WAWebProtobufSyncAction.WASARootSecretAction
-	(*SettingsSyncAction)(nil),                                         // 35: WAWebProtobufSyncAction.SettingsSyncAction
-	(*InteractiveMessageAction)(nil),                                   // 36: WAWebProtobufSyncAction.InteractiveMessageAction
-	(*PrivateProcessingSettingAction)(nil),                             // 37: WAWebProtobufSyncAction.PrivateProcessingSettingAction
-	(*AvatarUpdatedAction)(nil),                                        // 38: WAWebProtobufSyncAction.AvatarUpdatedAction
-	(*BizAISettingsNudgeAction)(nil),                                   // 39: WAWebProtobufSyncAction.BizAISettingsNudgeAction
-	(*MaibaAIFeaturesControlAction)(nil),                               // 40: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction
-	(*PaymentTosAction)(nil),                                           // 41: WAWebProtobufSyncAction.PaymentTosAction
-	(*NotificationActivitySettingAction)(nil),                          // 42: WAWebProtobufSyncAction.NotificationActivitySettingAction
-	(*WaffleAccountLinkStateAction)(nil),                               // 43: WAWebProtobufSyncAction.WaffleAccountLinkStateAction
-	(*MerchantPaymentPartnerAction)(nil),                               // 44: WAWebProtobufSyncAction.MerchantPaymentPartnerAction
-	(*NoteEditAction)(nil),                                             // 45: WAWebProtobufSyncAction.NoteEditAction
-	(*StatusPrivacyAction)(nil),                                        // 46: WAWebProtobufSyncAction.StatusPrivacyAction
-	(*MarketingMessageAction)(nil),                                     // 47: WAWebProtobufSyncAction.MarketingMessageAction
-	(*UsernameChatStartModeAction)(nil),                                // 48: WAWebProtobufSyncAction.UsernameChatStartModeAction
-	(*LabelEditAction)(nil),                                            // 49: WAWebProtobufSyncAction.LabelEditAction
-	(*PatchDebugData)(nil),                                             // 50: WAWebProtobufSyncAction.PatchDebugData
-	(*RecentEmojiWeight)(nil),                                          // 51: WAWebProtobufSyncAction.RecentEmojiWeight
-	(*SyncActionValue)(nil),                                            // 52: WAWebProtobufSyncAction.SyncActionValue
-	(*BBProPendingCustomerBaseAction)(nil),                             // 53: WAWebProtobufSyncAction.BBProPendingCustomerBaseAction
-	(*BusinessFolderActivationAction)(nil),                             // 54: WAWebProtobufSyncAction.BusinessFolderActivationAction
-	(*CtwaMessageReceivedAction)(nil),                                  // 55: WAWebProtobufSyncAction.CtwaMessageReceivedAction
-	(*HatchCVMSecretAction)(nil),                                       // 56: WAWebProtobufSyncAction.HatchCVMSecretAction
-	(*CoexV2VersionAction)(nil),                                        // 57: WAWebProtobufSyncAction.CoexV2VersionAction
-	(*SubscriptionsSyncV2Action)(nil),                                  // 58: WAWebProtobufSyncAction.SubscriptionsSyncV2Action
-	(*ContactManagerMetadataAction)(nil),                               // 59: WAWebProtobufSyncAction.ContactManagerMetadataAction
-	(*CustomerDataAction)(nil),                                         // 60: WAWebProtobufSyncAction.CustomerDataAction
-	(*BusinessBroadcastInsightsAction)(nil),                            // 61: WAWebProtobufSyncAction.BusinessBroadcastInsightsAction
-	(*AutoOrganizeBusinessChatSetting)(nil),                            // 62: WAWebProtobufSyncAction.AutoOrganizeBusinessChatSetting
-	(*NctSaltSyncAction)(nil),                                          // 63: WAWebProtobufSyncAction.NctSaltSyncAction
-	(*ThreadPinAction)(nil),                                            // 64: WAWebProtobufSyncAction.ThreadPinAction
-	(*AiThreadRenameAction)(nil),                                       // 65: WAWebProtobufSyncAction.AiThreadRenameAction
-	(*StatusPostOptInNotificationPreferencesAction)(nil),               // 66: WAWebProtobufSyncAction.StatusPostOptInNotificationPreferencesAction
-	(*BroadcastListParticipant)(nil),                                   // 67: WAWebProtobufSyncAction.BroadcastListParticipant
-	(*BusinessBroadcastCampaignAction)(nil),                            // 68: WAWebProtobufSyncAction.BusinessBroadcastCampaignAction
-	(*BusinessBroadcastListAction)(nil),                                // 69: WAWebProtobufSyncAction.BusinessBroadcastListAction
-	(*BusinessBroadcastAssociationAction)(nil),                         // 70: WAWebProtobufSyncAction.BusinessBroadcastAssociationAction
-	(*CtwaPerCustomerDataSharingAction)(nil),                           // 71: WAWebProtobufSyncAction.CtwaPerCustomerDataSharingAction
-	(*OutContactAction)(nil),                                           // 72: WAWebProtobufSyncAction.OutContactAction
-	(*LidContactAction)(nil),                                           // 73: WAWebProtobufSyncAction.LidContactAction
-	(*FavoritesAction)(nil),                                            // 74: WAWebProtobufSyncAction.FavoritesAction
-	(*PrivacySettingChannelsPersonalisedRecommendationAction)(nil),     // 75: WAWebProtobufSyncAction.PrivacySettingChannelsPersonalisedRecommendationAction
-	(*PrivacySettingDisableLinkPreviewsAction)(nil),                    // 76: WAWebProtobufSyncAction.PrivacySettingDisableLinkPreviewsAction
-	(*WamoUserIdentifierAction)(nil),                                   // 77: WAWebProtobufSyncAction.WamoUserIdentifierAction
-	(*BubbleLockMessageAction)(nil),                                    // 78: WAWebProtobufSyncAction.BubbleLockMessageAction
-	(*LockChatAction)(nil),                                             // 79: WAWebProtobufSyncAction.LockChatAction
-	(*CustomPaymentMethodsAction)(nil),                                 // 80: WAWebProtobufSyncAction.CustomPaymentMethodsAction
-	(*CustomPaymentMethod)(nil),                                        // 81: WAWebProtobufSyncAction.CustomPaymentMethod
-	(*CustomPaymentMethodMetadata)(nil),                                // 82: WAWebProtobufSyncAction.CustomPaymentMethodMetadata
-	(*PaymentInfoAction)(nil),                                          // 83: WAWebProtobufSyncAction.PaymentInfoAction
-	(*LabelReorderingAction)(nil),                                      // 84: WAWebProtobufSyncAction.LabelReorderingAction
-	(*DeleteIndividualCallLogAction)(nil),                              // 85: WAWebProtobufSyncAction.DeleteIndividualCallLogAction
-	(*BotWelcomeRequestAction)(nil),                                    // 86: WAWebProtobufSyncAction.BotWelcomeRequestAction
-	(*NewsletterSavedInterestsAction)(nil),                             // 87: WAWebProtobufSyncAction.NewsletterSavedInterestsAction
-	(*MusicUserIdAction)(nil),                                          // 88: WAWebProtobufSyncAction.MusicUserIdAction
-	(*UGCBot)(nil),                                                     // 89: WAWebProtobufSyncAction.UGCBot
-	(*CallLogAction)(nil),                                              // 90: WAWebProtobufSyncAction.CallLogAction
-	(*PrivacySettingRelayAllCalls)(nil),                                // 91: WAWebProtobufSyncAction.PrivacySettingRelayAllCalls
-	(*DetectedOutcomesStatusAction)(nil),                               // 92: WAWebProtobufSyncAction.DetectedOutcomesStatusAction
-	(*ExternalWebBetaAction)(nil),                                      // 93: WAWebProtobufSyncAction.ExternalWebBetaAction
-	(*MarketingMessageBroadcastAction)(nil),                            // 94: WAWebProtobufSyncAction.MarketingMessageBroadcastAction
-	(*PnForLidChatAction)(nil),                                         // 95: WAWebProtobufSyncAction.PnForLidChatAction
-	(*ChatAssignmentOpenedStatusAction)(nil),                           // 96: WAWebProtobufSyncAction.ChatAssignmentOpenedStatusAction
-	(*ChatAssignmentAction)(nil),                                       // 97: WAWebProtobufSyncAction.ChatAssignmentAction
-	(*StickerAction)(nil),                                              // 98: WAWebProtobufSyncAction.StickerAction
-	(*RemoveRecentStickerAction)(nil),                                  // 99: WAWebProtobufSyncAction.RemoveRecentStickerAction
-	(*PrimaryVersionAction)(nil),                                       // 100: WAWebProtobufSyncAction.PrimaryVersionAction
-	(*NuxAction)(nil),                                                  // 101: WAWebProtobufSyncAction.NuxAction
-	(*TimeFormatAction)(nil),                                           // 102: WAWebProtobufSyncAction.TimeFormatAction
-	(*UserStatusMuteAction)(nil),                                       // 103: WAWebProtobufSyncAction.UserStatusMuteAction
-	(*SubscriptionAction)(nil),                                         // 104: WAWebProtobufSyncAction.SubscriptionAction
-	(*AgentAction)(nil),                                                // 105: WAWebProtobufSyncAction.AgentAction
-	(*AndroidUnsupportedActions)(nil),                                  // 106: WAWebProtobufSyncAction.AndroidUnsupportedActions
-	(*PrimaryFeature)(nil),                                             // 107: WAWebProtobufSyncAction.PrimaryFeature
-	(*KeyExpiration)(nil),                                              // 108: WAWebProtobufSyncAction.KeyExpiration
-	(*SyncActionMessage)(nil),                                          // 109: WAWebProtobufSyncAction.SyncActionMessage
-	(*SyncActionMessageRange)(nil),                                     // 110: WAWebProtobufSyncAction.SyncActionMessageRange
-	(*UnarchiveChatsSetting)(nil),                                      // 111: WAWebProtobufSyncAction.UnarchiveChatsSetting
-	(*DeleteChatAction)(nil),                                           // 112: WAWebProtobufSyncAction.DeleteChatAction
-	(*ClearChatAction)(nil),                                            // 113: WAWebProtobufSyncAction.ClearChatAction
-	(*MarkChatAsReadAction)(nil),                                       // 114: WAWebProtobufSyncAction.MarkChatAsReadAction
-	(*DeleteMessageForMeAction)(nil),                                   // 115: WAWebProtobufSyncAction.DeleteMessageForMeAction
-	(*ArchiveChatAction)(nil),                                          // 116: WAWebProtobufSyncAction.ArchiveChatAction
-	(*RecentEmojiWeightsAction)(nil),                                   // 117: WAWebProtobufSyncAction.RecentEmojiWeightsAction
-	(*LabelSublistAction)(nil),                                         // 118: WAWebProtobufSyncAction.LabelSublistAction
-	(*LabelAssociationAction)(nil),                                     // 119: WAWebProtobufSyncAction.LabelAssociationAction
-	(*QuickReplyAction)(nil),                                           // 120: WAWebProtobufSyncAction.QuickReplyAction
-	(*LocaleSetting)(nil),                                              // 121: WAWebProtobufSyncAction.LocaleSetting
-	(*PushNameSetting)(nil),                                            // 122: WAWebProtobufSyncAction.PushNameSetting
-	(*PinAction)(nil),                                                  // 123: WAWebProtobufSyncAction.PinAction
-	(*MuteAction)(nil),                                                 // 124: WAWebProtobufSyncAction.MuteAction
-	(*SharedDeviceSecretAction)(nil),                                   // 125: WAWebProtobufSyncAction.SharedDeviceSecretAction
-	(*SharedDeviceAllowlistAction)(nil),                                // 126: WAWebProtobufSyncAction.SharedDeviceAllowlistAction
-	(*ContactAction)(nil),                                              // 127: WAWebProtobufSyncAction.ContactAction
-	(*StarAction)(nil),                                                 // 128: WAWebProtobufSyncAction.StarAction
-	(*SyncActionData)(nil),                                             // 129: WAWebProtobufSyncAction.SyncActionData
-	(*CallLogRecord_ParticipantInfo)(nil),                              // 130: WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo
-	(*CallLogRecord_GuestInfo)(nil),                                    // 131: WAWebProtobufSyncAction.CallLogRecord.GuestInfo
-	(*WASARootSecretAction_RootSecretEntry)(nil),                       // 132: WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry
-	(*StatusPrivacyAction_CustomList)(nil),                             // 133: WAWebProtobufSyncAction.StatusPrivacyAction.CustomList
-	(*SubscriptionsSyncV2Action_PaidFeature)(nil),                      // 134: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.PaidFeature
-	(*SubscriptionsSyncV2Action_SubscriptionInfo)(nil),                 // 135: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.SubscriptionInfo
-	(*FavoritesAction_Favorite)(nil),                                   // 136: WAWebProtobufSyncAction.FavoritesAction.Favorite
-	(*waChatLockSettings.ChatLockSettings)(nil),                        // 137: WAWebProtobufsChatLockSettings.ChatLockSettings
-	(*waDeviceCapabilities.DeviceCapabilities)(nil),                    // 138: WAWebProtobufsDeviceCapabilities.DeviceCapabilities
-	(*waCommon.MessageKey)(nil),                                        // 139: WACommon.MessageKey
+	(CollectionName)(0),                                                  // 0: WAWebProtobufSyncAction.CollectionName
+	(MutationProps)(0),                                                   // 1: WAWebProtobufSyncAction.MutationProps
+	(BusinessBroadcastCampaignBBProStatus)(0),                            // 2: WAWebProtobufSyncAction.BusinessBroadcastCampaignBBProStatus
+	(BusinessBroadcastCampaignStatus)(0),                                 // 3: WAWebProtobufSyncAction.BusinessBroadcastCampaignStatus
+	(CallLogRecord_CallType)(0),                                          // 4: WAWebProtobufSyncAction.CallLogRecord.CallType
+	(CallLogRecord_SilenceReason)(0),                                     // 5: WAWebProtobufSyncAction.CallLogRecord.SilenceReason
+	(CallLogRecord_CallResult)(0),                                        // 6: WAWebProtobufSyncAction.CallLogRecord.CallResult
+	(CommunityNestingStateAction_NestingState)(0),                        // 7: WAWebProtobufSyncAction.CommunityNestingStateAction.NestingState
+	(GroupHistoryToggleAction_GroupHistoryToggleMode)(0),                 // 8: WAWebProtobufSyncAction.GroupHistoryToggleAction.GroupHistoryToggleMode
+	(WASARootSecretAction_RootSecretEntry_Status)(0),                     // 9: WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry.Status
+	(SettingsSyncAction_MediaAutoDownloadQualitySetting)(0),              // 10: WAWebProtobufSyncAction.SettingsSyncAction.MediaAutoDownloadQualitySetting
+	(SettingsSyncAction_MediaQualitySetting)(0),                          // 11: WAWebProtobufSyncAction.SettingsSyncAction.MediaQualitySetting
+	(SettingsSyncAction_DisplayMode)(0),                                  // 12: WAWebProtobufSyncAction.SettingsSyncAction.DisplayMode
+	(SettingsSyncAction_SettingKey)(0),                                   // 13: WAWebProtobufSyncAction.SettingsSyncAction.SettingKey
+	(SettingsSyncAction_SettingPlatform)(0),                              // 14: WAWebProtobufSyncAction.SettingsSyncAction.SettingPlatform
+	(InteractiveMessageAction_InteractiveMessageActionMode)(0),           // 15: WAWebProtobufSyncAction.InteractiveMessageAction.InteractiveMessageActionMode
+	(PrivateProcessingSettingAction_PrivateProcessingStatus)(0),          // 16: WAWebProtobufSyncAction.PrivateProcessingSettingAction.PrivateProcessingStatus
+	(AvatarUpdatedAction_AvatarEventType)(0),                             // 17: WAWebProtobufSyncAction.AvatarUpdatedAction.AvatarEventType
+	(BizAISettingsNudgeAction_BizAISettingsCategory)(0),                  // 18: WAWebProtobufSyncAction.BizAISettingsNudgeAction.BizAISettingsCategory
+	(MaibaAIFeaturesControlAction_MaibaAIReplyMode)(0),                   // 19: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.MaibaAIReplyMode
+	(MaibaAIFeaturesControlAction_MaibaAIFeatureStatus)(0),               // 20: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.MaibaAIFeatureStatus
+	(PaymentTosAction_PaymentNotice)(0),                                  // 21: WAWebProtobufSyncAction.PaymentTosAction.PaymentNotice
+	(NotificationActivitySettingAction_NotificationActivitySetting)(0),   // 22: WAWebProtobufSyncAction.NotificationActivitySettingAction.NotificationActivitySetting
+	(WaffleAccountLinkStateAction_AccountLinkState)(0),                   // 23: WAWebProtobufSyncAction.WaffleAccountLinkStateAction.AccountLinkState
+	(MerchantPaymentPartnerAction_Status)(0),                             // 24: WAWebProtobufSyncAction.MerchantPaymentPartnerAction.Status
+	(NoteEditAction_NoteType)(0),                                         // 25: WAWebProtobufSyncAction.NoteEditAction.NoteType
+	(StatusPrivacyAction_StatusDistributionMode)(0),                      // 26: WAWebProtobufSyncAction.StatusPrivacyAction.StatusDistributionMode
+	(MarketingMessageAction_MarketingMessagePrototypeType)(0),            // 27: WAWebProtobufSyncAction.MarketingMessageAction.MarketingMessagePrototypeType
+	(UsernameChatStartModeAction_ChatStartMode)(0),                       // 28: WAWebProtobufSyncAction.UsernameChatStartModeAction.ChatStartMode
+	(LabelEditAction_ListType)(0),                                        // 29: WAWebProtobufSyncAction.LabelEditAction.ListType
+	(PatchDebugData_Platform)(0),                                         // 30: WAWebProtobufSyncAction.PatchDebugData.Platform
+	(BusinessFolderChatPreferenceAction_BusinessFolderChatPreference)(0), // 31: WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
+	(*CallLogRecord)(nil),                                                // 32: WAWebProtobufSyncAction.CallLogRecord
+	(*CommunityNestingStateAction)(nil),                                  // 33: WAWebProtobufSyncAction.CommunityNestingStateAction
+	(*GroupHistoryToggleAction)(nil),                                     // 34: WAWebProtobufSyncAction.GroupHistoryToggleAction
+	(*WASARootSecretAction)(nil),                                         // 35: WAWebProtobufSyncAction.WASARootSecretAction
+	(*SettingsSyncAction)(nil),                                           // 36: WAWebProtobufSyncAction.SettingsSyncAction
+	(*InteractiveMessageAction)(nil),                                     // 37: WAWebProtobufSyncAction.InteractiveMessageAction
+	(*PrivateProcessingSettingAction)(nil),                               // 38: WAWebProtobufSyncAction.PrivateProcessingSettingAction
+	(*AvatarUpdatedAction)(nil),                                          // 39: WAWebProtobufSyncAction.AvatarUpdatedAction
+	(*BizAISettingsNudgeAction)(nil),                                     // 40: WAWebProtobufSyncAction.BizAISettingsNudgeAction
+	(*MaibaAIFeaturesControlAction)(nil),                                 // 41: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction
+	(*PaymentTosAction)(nil),                                             // 42: WAWebProtobufSyncAction.PaymentTosAction
+	(*NotificationActivitySettingAction)(nil),                            // 43: WAWebProtobufSyncAction.NotificationActivitySettingAction
+	(*WaffleAccountLinkStateAction)(nil),                                 // 44: WAWebProtobufSyncAction.WaffleAccountLinkStateAction
+	(*MerchantPaymentPartnerAction)(nil),                                 // 45: WAWebProtobufSyncAction.MerchantPaymentPartnerAction
+	(*NoteEditAction)(nil),                                               // 46: WAWebProtobufSyncAction.NoteEditAction
+	(*StatusPrivacyAction)(nil),                                          // 47: WAWebProtobufSyncAction.StatusPrivacyAction
+	(*MarketingMessageAction)(nil),                                       // 48: WAWebProtobufSyncAction.MarketingMessageAction
+	(*UsernameChatStartModeAction)(nil),                                  // 49: WAWebProtobufSyncAction.UsernameChatStartModeAction
+	(*LabelEditAction)(nil),                                              // 50: WAWebProtobufSyncAction.LabelEditAction
+	(*PatchDebugData)(nil),                                               // 51: WAWebProtobufSyncAction.PatchDebugData
+	(*RecentEmojiWeight)(nil),                                            // 52: WAWebProtobufSyncAction.RecentEmojiWeight
+	(*SyncActionValue)(nil),                                              // 53: WAWebProtobufSyncAction.SyncActionValue
+	(*BBProPendingCustomerBaseAction)(nil),                               // 54: WAWebProtobufSyncAction.BBProPendingCustomerBaseAction
+	(*BusinessFolderActivationAction)(nil),                               // 55: WAWebProtobufSyncAction.BusinessFolderActivationAction
+	(*CtwaMessageReceivedAction)(nil),                                    // 56: WAWebProtobufSyncAction.CtwaMessageReceivedAction
+	(*HatchCVMSecretAction)(nil),                                         // 57: WAWebProtobufSyncAction.HatchCVMSecretAction
+	(*CoexV2VersionAction)(nil),                                          // 58: WAWebProtobufSyncAction.CoexV2VersionAction
+	(*SubscriptionsSyncV2Action)(nil),                                    // 59: WAWebProtobufSyncAction.SubscriptionsSyncV2Action
+	(*ContactManagerMetadataAction)(nil),                                 // 60: WAWebProtobufSyncAction.ContactManagerMetadataAction
+	(*CustomerDataAction)(nil),                                           // 61: WAWebProtobufSyncAction.CustomerDataAction
+	(*BusinessBroadcastInsightsAction)(nil),                              // 62: WAWebProtobufSyncAction.BusinessBroadcastInsightsAction
+	(*AutoOrganizeBusinessChatSetting)(nil),                              // 63: WAWebProtobufSyncAction.AutoOrganizeBusinessChatSetting
+	(*NctSaltSyncAction)(nil),                                            // 64: WAWebProtobufSyncAction.NctSaltSyncAction
+	(*ThreadPinAction)(nil),                                              // 65: WAWebProtobufSyncAction.ThreadPinAction
+	(*AiThreadRenameAction)(nil),                                         // 66: WAWebProtobufSyncAction.AiThreadRenameAction
+	(*StatusPostOptInNotificationPreferencesAction)(nil),                 // 67: WAWebProtobufSyncAction.StatusPostOptInNotificationPreferencesAction
+	(*BroadcastListParticipant)(nil),                                     // 68: WAWebProtobufSyncAction.BroadcastListParticipant
+	(*BusinessBroadcastCampaignAction)(nil),                              // 69: WAWebProtobufSyncAction.BusinessBroadcastCampaignAction
+	(*BusinessBroadcastListAction)(nil),                                  // 70: WAWebProtobufSyncAction.BusinessBroadcastListAction
+	(*BusinessBroadcastAssociationAction)(nil),                           // 71: WAWebProtobufSyncAction.BusinessBroadcastAssociationAction
+	(*CtwaPerCustomerDataSharingAction)(nil),                             // 72: WAWebProtobufSyncAction.CtwaPerCustomerDataSharingAction
+	(*OutContactAction)(nil),                                             // 73: WAWebProtobufSyncAction.OutContactAction
+	(*LidContactAction)(nil),                                             // 74: WAWebProtobufSyncAction.LidContactAction
+	(*FavoritesAction)(nil),                                              // 75: WAWebProtobufSyncAction.FavoritesAction
+	(*PrivacySettingChannelsPersonalisedRecommendationAction)(nil),       // 76: WAWebProtobufSyncAction.PrivacySettingChannelsPersonalisedRecommendationAction
+	(*PrivacySettingDisableLinkPreviewsAction)(nil),                      // 77: WAWebProtobufSyncAction.PrivacySettingDisableLinkPreviewsAction
+	(*WamoUserIdentifierAction)(nil),                                     // 78: WAWebProtobufSyncAction.WamoUserIdentifierAction
+	(*BubbleLockMessageAction)(nil),                                      // 79: WAWebProtobufSyncAction.BubbleLockMessageAction
+	(*LockChatAction)(nil),                                               // 80: WAWebProtobufSyncAction.LockChatAction
+	(*CustomPaymentMethodsAction)(nil),                                   // 81: WAWebProtobufSyncAction.CustomPaymentMethodsAction
+	(*CustomPaymentMethod)(nil),                                          // 82: WAWebProtobufSyncAction.CustomPaymentMethod
+	(*CustomPaymentMethodMetadata)(nil),                                  // 83: WAWebProtobufSyncAction.CustomPaymentMethodMetadata
+	(*PaymentInfoAction)(nil),                                            // 84: WAWebProtobufSyncAction.PaymentInfoAction
+	(*LabelReorderingAction)(nil),                                        // 85: WAWebProtobufSyncAction.LabelReorderingAction
+	(*DeleteIndividualCallLogAction)(nil),                                // 86: WAWebProtobufSyncAction.DeleteIndividualCallLogAction
+	(*BotWelcomeRequestAction)(nil),                                      // 87: WAWebProtobufSyncAction.BotWelcomeRequestAction
+	(*NewsletterSavedInterestsAction)(nil),                               // 88: WAWebProtobufSyncAction.NewsletterSavedInterestsAction
+	(*MusicUserIdAction)(nil),                                            // 89: WAWebProtobufSyncAction.MusicUserIdAction
+	(*UGCBot)(nil),                                                       // 90: WAWebProtobufSyncAction.UGCBot
+	(*CallLogAction)(nil),                                                // 91: WAWebProtobufSyncAction.CallLogAction
+	(*PrivacySettingRelayAllCalls)(nil),                                  // 92: WAWebProtobufSyncAction.PrivacySettingRelayAllCalls
+	(*DetectedOutcomesStatusAction)(nil),                                 // 93: WAWebProtobufSyncAction.DetectedOutcomesStatusAction
+	(*ExternalWebBetaAction)(nil),                                        // 94: WAWebProtobufSyncAction.ExternalWebBetaAction
+	(*MarketingMessageBroadcastAction)(nil),                              // 95: WAWebProtobufSyncAction.MarketingMessageBroadcastAction
+	(*PnForLidChatAction)(nil),                                           // 96: WAWebProtobufSyncAction.PnForLidChatAction
+	(*ChatAssignmentOpenedStatusAction)(nil),                             // 97: WAWebProtobufSyncAction.ChatAssignmentOpenedStatusAction
+	(*ChatAssignmentAction)(nil),                                         // 98: WAWebProtobufSyncAction.ChatAssignmentAction
+	(*StickerAction)(nil),                                                // 99: WAWebProtobufSyncAction.StickerAction
+	(*RemoveRecentStickerAction)(nil),                                    // 100: WAWebProtobufSyncAction.RemoveRecentStickerAction
+	(*PrimaryVersionAction)(nil),                                         // 101: WAWebProtobufSyncAction.PrimaryVersionAction
+	(*NuxAction)(nil),                                                    // 102: WAWebProtobufSyncAction.NuxAction
+	(*TimeFormatAction)(nil),                                             // 103: WAWebProtobufSyncAction.TimeFormatAction
+	(*UserStatusMuteAction)(nil),                                         // 104: WAWebProtobufSyncAction.UserStatusMuteAction
+	(*SubscriptionAction)(nil),                                           // 105: WAWebProtobufSyncAction.SubscriptionAction
+	(*AgentAction)(nil),                                                  // 106: WAWebProtobufSyncAction.AgentAction
+	(*AndroidUnsupportedActions)(nil),                                    // 107: WAWebProtobufSyncAction.AndroidUnsupportedActions
+	(*PrimaryFeature)(nil),                                               // 108: WAWebProtobufSyncAction.PrimaryFeature
+	(*KeyExpiration)(nil),                                                // 109: WAWebProtobufSyncAction.KeyExpiration
+	(*SyncActionMessage)(nil),                                            // 110: WAWebProtobufSyncAction.SyncActionMessage
+	(*SyncActionMessageRange)(nil),                                       // 111: WAWebProtobufSyncAction.SyncActionMessageRange
+	(*UnarchiveChatsSetting)(nil),                                        // 112: WAWebProtobufSyncAction.UnarchiveChatsSetting
+	(*DeleteChatAction)(nil),                                             // 113: WAWebProtobufSyncAction.DeleteChatAction
+	(*ClearChatAction)(nil),                                              // 114: WAWebProtobufSyncAction.ClearChatAction
+	(*MarkChatAsReadAction)(nil),                                         // 115: WAWebProtobufSyncAction.MarkChatAsReadAction
+	(*DeleteMessageForMeAction)(nil),                                     // 116: WAWebProtobufSyncAction.DeleteMessageForMeAction
+	(*ArchiveChatAction)(nil),                                            // 117: WAWebProtobufSyncAction.ArchiveChatAction
+	(*RecentEmojiWeightsAction)(nil),                                     // 118: WAWebProtobufSyncAction.RecentEmojiWeightsAction
+	(*LabelSublistAction)(nil),                                           // 119: WAWebProtobufSyncAction.LabelSublistAction
+	(*LabelAssociationAction)(nil),                                       // 120: WAWebProtobufSyncAction.LabelAssociationAction
+	(*QuickReplyAction)(nil),                                             // 121: WAWebProtobufSyncAction.QuickReplyAction
+	(*LocaleSetting)(nil),                                                // 122: WAWebProtobufSyncAction.LocaleSetting
+	(*PushNameSetting)(nil),                                              // 123: WAWebProtobufSyncAction.PushNameSetting
+	(*PinAction)(nil),                                                    // 124: WAWebProtobufSyncAction.PinAction
+	(*MuteAction)(nil),                                                   // 125: WAWebProtobufSyncAction.MuteAction
+	(*SharedDeviceSecretAction)(nil),                                     // 126: WAWebProtobufSyncAction.SharedDeviceSecretAction
+	(*SharedDeviceAllowlistAction)(nil),                                  // 127: WAWebProtobufSyncAction.SharedDeviceAllowlistAction
+	(*ContactAction)(nil),                                                // 128: WAWebProtobufSyncAction.ContactAction
+	(*StarAction)(nil),                                                   // 129: WAWebProtobufSyncAction.StarAction
+	(*SyncActionData)(nil),                                               // 130: WAWebProtobufSyncAction.SyncActionData
+	(*BusinessFolderChatPreferenceAction)(nil),                           // 131: WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction
+	(*StickerAudio)(nil),                                                 // 132: WAWebProtobufSyncAction.StickerAudio
+	(*CallLogRecord_ParticipantInfo)(nil),                                // 133: WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo
+	(*CallLogRecord_GuestInfo)(nil),                                      // 134: WAWebProtobufSyncAction.CallLogRecord.GuestInfo
+	(*WASARootSecretAction_RootSecretEntry)(nil),                         // 135: WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry
+	(*StatusPrivacyAction_CustomList)(nil),                               // 136: WAWebProtobufSyncAction.StatusPrivacyAction.CustomList
+	(*SubscriptionsSyncV2Action_PaidFeature)(nil),                        // 137: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.PaidFeature
+	(*SubscriptionsSyncV2Action_SubscriptionInfo)(nil),                   // 138: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.SubscriptionInfo
+	(*FavoritesAction_Favorite)(nil),                                     // 139: WAWebProtobufSyncAction.FavoritesAction.Favorite
+	(*waChatLockSettings.ChatLockSettings)(nil),                          // 140: WAWebProtobufsChatLockSettings.ChatLockSettings
+	(*waDeviceCapabilities.DeviceCapabilities)(nil),                      // 141: WAWebProtobufsDeviceCapabilities.DeviceCapabilities
+	(*waCommon.MessageKey)(nil),                                          // 142: WACommon.MessageKey
 }
 var file_waSyncAction_WAWebProtobufSyncAction_proto_depIdxs = []int32{
 	6,   // 0: WAWebProtobufSyncAction.CallLogRecord.callResult:type_name -> WAWebProtobufSyncAction.CallLogRecord.CallResult
 	5,   // 1: WAWebProtobufSyncAction.CallLogRecord.silenceReason:type_name -> WAWebProtobufSyncAction.CallLogRecord.SilenceReason
-	130, // 2: WAWebProtobufSyncAction.CallLogRecord.participants:type_name -> WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo
+	133, // 2: WAWebProtobufSyncAction.CallLogRecord.participants:type_name -> WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo
 	4,   // 3: WAWebProtobufSyncAction.CallLogRecord.callType:type_name -> WAWebProtobufSyncAction.CallLogRecord.CallType
 	7,   // 4: WAWebProtobufSyncAction.CommunityNestingStateAction.nestingState:type_name -> WAWebProtobufSyncAction.CommunityNestingStateAction.NestingState
 	8,   // 5: WAWebProtobufSyncAction.GroupHistoryToggleAction.groupHistoryToggleMode:type_name -> WAWebProtobufSyncAction.GroupHistoryToggleAction.GroupHistoryToggleMode
-	132, // 6: WAWebProtobufSyncAction.WASARootSecretAction.secrets:type_name -> WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry
+	135, // 6: WAWebProtobufSyncAction.WASARootSecretAction.secrets:type_name -> WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry
 	12,  // 7: WAWebProtobufSyncAction.SettingsSyncAction.bannerNotificationDisplayMode:type_name -> WAWebProtobufSyncAction.SettingsSyncAction.DisplayMode
 	12,  // 8: WAWebProtobufSyncAction.SettingsSyncAction.unreadCounterBadgeDisplayMode:type_name -> WAWebProtobufSyncAction.SettingsSyncAction.DisplayMode
 	11,  // 9: WAWebProtobufSyncAction.SettingsSyncAction.mediaUploadQuality:type_name -> WAWebProtobufSyncAction.SettingsSyncAction.MediaQualitySetting
@@ -10369,7 +10670,7 @@ var file_waSyncAction_WAWebProtobufSyncAction_proto_depIdxs = []int32{
 	15,  // 11: WAWebProtobufSyncAction.InteractiveMessageAction.type:type_name -> WAWebProtobufSyncAction.InteractiveMessageAction.InteractiveMessageActionMode
 	16,  // 12: WAWebProtobufSyncAction.PrivateProcessingSettingAction.privateProcessingStatus:type_name -> WAWebProtobufSyncAction.PrivateProcessingSettingAction.PrivateProcessingStatus
 	17,  // 13: WAWebProtobufSyncAction.AvatarUpdatedAction.eventType:type_name -> WAWebProtobufSyncAction.AvatarUpdatedAction.AvatarEventType
-	98,  // 14: WAWebProtobufSyncAction.AvatarUpdatedAction.recentAvatarStickers:type_name -> WAWebProtobufSyncAction.StickerAction
+	99,  // 14: WAWebProtobufSyncAction.AvatarUpdatedAction.recentAvatarStickers:type_name -> WAWebProtobufSyncAction.StickerAction
 	18,  // 15: WAWebProtobufSyncAction.BizAISettingsNudgeAction.category:type_name -> WAWebProtobufSyncAction.BizAISettingsNudgeAction.BizAISettingsCategory
 	20,  // 16: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.aiFeatureStatus:type_name -> WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.MaibaAIFeatureStatus
 	19,  // 17: WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.aiReplyMode:type_name -> WAWebProtobufSyncAction.MaibaAIFeaturesControlAction.MaibaAIReplyMode
@@ -10379,128 +10680,131 @@ var file_waSyncAction_WAWebProtobufSyncAction_proto_depIdxs = []int32{
 	24,  // 21: WAWebProtobufSyncAction.MerchantPaymentPartnerAction.status:type_name -> WAWebProtobufSyncAction.MerchantPaymentPartnerAction.Status
 	25,  // 22: WAWebProtobufSyncAction.NoteEditAction.type:type_name -> WAWebProtobufSyncAction.NoteEditAction.NoteType
 	26,  // 23: WAWebProtobufSyncAction.StatusPrivacyAction.mode:type_name -> WAWebProtobufSyncAction.StatusPrivacyAction.StatusDistributionMode
-	133, // 24: WAWebProtobufSyncAction.StatusPrivacyAction.customLists:type_name -> WAWebProtobufSyncAction.StatusPrivacyAction.CustomList
+	136, // 24: WAWebProtobufSyncAction.StatusPrivacyAction.customLists:type_name -> WAWebProtobufSyncAction.StatusPrivacyAction.CustomList
 	26,  // 25: WAWebProtobufSyncAction.StatusPrivacyAction.modes:type_name -> WAWebProtobufSyncAction.StatusPrivacyAction.StatusDistributionMode
 	27,  // 26: WAWebProtobufSyncAction.MarketingMessageAction.type:type_name -> WAWebProtobufSyncAction.MarketingMessageAction.MarketingMessagePrototypeType
 	28,  // 27: WAWebProtobufSyncAction.UsernameChatStartModeAction.chatStartMode:type_name -> WAWebProtobufSyncAction.UsernameChatStartModeAction.ChatStartMode
 	29,  // 28: WAWebProtobufSyncAction.LabelEditAction.type:type_name -> WAWebProtobufSyncAction.LabelEditAction.ListType
 	30,  // 29: WAWebProtobufSyncAction.PatchDebugData.senderPlatform:type_name -> WAWebProtobufSyncAction.PatchDebugData.Platform
-	128, // 30: WAWebProtobufSyncAction.SyncActionValue.starAction:type_name -> WAWebProtobufSyncAction.StarAction
-	127, // 31: WAWebProtobufSyncAction.SyncActionValue.contactAction:type_name -> WAWebProtobufSyncAction.ContactAction
-	124, // 32: WAWebProtobufSyncAction.SyncActionValue.muteAction:type_name -> WAWebProtobufSyncAction.MuteAction
-	123, // 33: WAWebProtobufSyncAction.SyncActionValue.pinAction:type_name -> WAWebProtobufSyncAction.PinAction
-	122, // 34: WAWebProtobufSyncAction.SyncActionValue.pushNameSetting:type_name -> WAWebProtobufSyncAction.PushNameSetting
-	120, // 35: WAWebProtobufSyncAction.SyncActionValue.quickReplyAction:type_name -> WAWebProtobufSyncAction.QuickReplyAction
-	117, // 36: WAWebProtobufSyncAction.SyncActionValue.recentEmojiWeightsAction:type_name -> WAWebProtobufSyncAction.RecentEmojiWeightsAction
-	49,  // 37: WAWebProtobufSyncAction.SyncActionValue.labelEditAction:type_name -> WAWebProtobufSyncAction.LabelEditAction
-	119, // 38: WAWebProtobufSyncAction.SyncActionValue.labelAssociationAction:type_name -> WAWebProtobufSyncAction.LabelAssociationAction
-	121, // 39: WAWebProtobufSyncAction.SyncActionValue.localeSetting:type_name -> WAWebProtobufSyncAction.LocaleSetting
-	116, // 40: WAWebProtobufSyncAction.SyncActionValue.archiveChatAction:type_name -> WAWebProtobufSyncAction.ArchiveChatAction
-	115, // 41: WAWebProtobufSyncAction.SyncActionValue.deleteMessageForMeAction:type_name -> WAWebProtobufSyncAction.DeleteMessageForMeAction
-	108, // 42: WAWebProtobufSyncAction.SyncActionValue.keyExpiration:type_name -> WAWebProtobufSyncAction.KeyExpiration
-	114, // 43: WAWebProtobufSyncAction.SyncActionValue.markChatAsReadAction:type_name -> WAWebProtobufSyncAction.MarkChatAsReadAction
-	113, // 44: WAWebProtobufSyncAction.SyncActionValue.clearChatAction:type_name -> WAWebProtobufSyncAction.ClearChatAction
-	112, // 45: WAWebProtobufSyncAction.SyncActionValue.deleteChatAction:type_name -> WAWebProtobufSyncAction.DeleteChatAction
-	111, // 46: WAWebProtobufSyncAction.SyncActionValue.unarchiveChatsSetting:type_name -> WAWebProtobufSyncAction.UnarchiveChatsSetting
-	107, // 47: WAWebProtobufSyncAction.SyncActionValue.primaryFeature:type_name -> WAWebProtobufSyncAction.PrimaryFeature
-	106, // 48: WAWebProtobufSyncAction.SyncActionValue.androidUnsupportedActions:type_name -> WAWebProtobufSyncAction.AndroidUnsupportedActions
-	105, // 49: WAWebProtobufSyncAction.SyncActionValue.agentAction:type_name -> WAWebProtobufSyncAction.AgentAction
-	104, // 50: WAWebProtobufSyncAction.SyncActionValue.subscriptionAction:type_name -> WAWebProtobufSyncAction.SubscriptionAction
-	103, // 51: WAWebProtobufSyncAction.SyncActionValue.userStatusMuteAction:type_name -> WAWebProtobufSyncAction.UserStatusMuteAction
-	102, // 52: WAWebProtobufSyncAction.SyncActionValue.timeFormatAction:type_name -> WAWebProtobufSyncAction.TimeFormatAction
-	101, // 53: WAWebProtobufSyncAction.SyncActionValue.nuxAction:type_name -> WAWebProtobufSyncAction.NuxAction
-	100, // 54: WAWebProtobufSyncAction.SyncActionValue.primaryVersionAction:type_name -> WAWebProtobufSyncAction.PrimaryVersionAction
-	98,  // 55: WAWebProtobufSyncAction.SyncActionValue.stickerAction:type_name -> WAWebProtobufSyncAction.StickerAction
-	99,  // 56: WAWebProtobufSyncAction.SyncActionValue.removeRecentStickerAction:type_name -> WAWebProtobufSyncAction.RemoveRecentStickerAction
-	97,  // 57: WAWebProtobufSyncAction.SyncActionValue.chatAssignment:type_name -> WAWebProtobufSyncAction.ChatAssignmentAction
-	96,  // 58: WAWebProtobufSyncAction.SyncActionValue.chatAssignmentOpenedStatus:type_name -> WAWebProtobufSyncAction.ChatAssignmentOpenedStatusAction
-	95,  // 59: WAWebProtobufSyncAction.SyncActionValue.pnForLidChatAction:type_name -> WAWebProtobufSyncAction.PnForLidChatAction
-	47,  // 60: WAWebProtobufSyncAction.SyncActionValue.marketingMessageAction:type_name -> WAWebProtobufSyncAction.MarketingMessageAction
-	94,  // 61: WAWebProtobufSyncAction.SyncActionValue.marketingMessageBroadcastAction:type_name -> WAWebProtobufSyncAction.MarketingMessageBroadcastAction
-	93,  // 62: WAWebProtobufSyncAction.SyncActionValue.externalWebBetaAction:type_name -> WAWebProtobufSyncAction.ExternalWebBetaAction
-	91,  // 63: WAWebProtobufSyncAction.SyncActionValue.privacySettingRelayAllCalls:type_name -> WAWebProtobufSyncAction.PrivacySettingRelayAllCalls
-	90,  // 64: WAWebProtobufSyncAction.SyncActionValue.callLogAction:type_name -> WAWebProtobufSyncAction.CallLogAction
-	89,  // 65: WAWebProtobufSyncAction.SyncActionValue.ugcBot:type_name -> WAWebProtobufSyncAction.UGCBot
-	46,  // 66: WAWebProtobufSyncAction.SyncActionValue.statusPrivacy:type_name -> WAWebProtobufSyncAction.StatusPrivacyAction
-	86,  // 67: WAWebProtobufSyncAction.SyncActionValue.botWelcomeRequestAction:type_name -> WAWebProtobufSyncAction.BotWelcomeRequestAction
-	85,  // 68: WAWebProtobufSyncAction.SyncActionValue.deleteIndividualCallLog:type_name -> WAWebProtobufSyncAction.DeleteIndividualCallLogAction
-	84,  // 69: WAWebProtobufSyncAction.SyncActionValue.labelReorderingAction:type_name -> WAWebProtobufSyncAction.LabelReorderingAction
-	83,  // 70: WAWebProtobufSyncAction.SyncActionValue.paymentInfoAction:type_name -> WAWebProtobufSyncAction.PaymentInfoAction
-	80,  // 71: WAWebProtobufSyncAction.SyncActionValue.customPaymentMethodsAction:type_name -> WAWebProtobufSyncAction.CustomPaymentMethodsAction
-	79,  // 72: WAWebProtobufSyncAction.SyncActionValue.lockChatAction:type_name -> WAWebProtobufSyncAction.LockChatAction
-	137, // 73: WAWebProtobufSyncAction.SyncActionValue.chatLockSettings:type_name -> WAWebProtobufsChatLockSettings.ChatLockSettings
-	77,  // 74: WAWebProtobufSyncAction.SyncActionValue.wamoUserIdentifierAction:type_name -> WAWebProtobufSyncAction.WamoUserIdentifierAction
-	76,  // 75: WAWebProtobufSyncAction.SyncActionValue.privacySettingDisableLinkPreviewsAction:type_name -> WAWebProtobufSyncAction.PrivacySettingDisableLinkPreviewsAction
-	138, // 76: WAWebProtobufSyncAction.SyncActionValue.deviceCapabilities:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities
-	45,  // 77: WAWebProtobufSyncAction.SyncActionValue.noteEditAction:type_name -> WAWebProtobufSyncAction.NoteEditAction
-	74,  // 78: WAWebProtobufSyncAction.SyncActionValue.favoritesAction:type_name -> WAWebProtobufSyncAction.FavoritesAction
-	44,  // 79: WAWebProtobufSyncAction.SyncActionValue.merchantPaymentPartnerAction:type_name -> WAWebProtobufSyncAction.MerchantPaymentPartnerAction
-	43,  // 80: WAWebProtobufSyncAction.SyncActionValue.waffleAccountLinkStateAction:type_name -> WAWebProtobufSyncAction.WaffleAccountLinkStateAction
-	48,  // 81: WAWebProtobufSyncAction.SyncActionValue.usernameChatStartMode:type_name -> WAWebProtobufSyncAction.UsernameChatStartModeAction
-	42,  // 82: WAWebProtobufSyncAction.SyncActionValue.notificationActivitySettingAction:type_name -> WAWebProtobufSyncAction.NotificationActivitySettingAction
-	73,  // 83: WAWebProtobufSyncAction.SyncActionValue.lidContactAction:type_name -> WAWebProtobufSyncAction.LidContactAction
-	71,  // 84: WAWebProtobufSyncAction.SyncActionValue.ctwaPerCustomerDataSharingAction:type_name -> WAWebProtobufSyncAction.CtwaPerCustomerDataSharingAction
-	41,  // 85: WAWebProtobufSyncAction.SyncActionValue.paymentTosAction:type_name -> WAWebProtobufSyncAction.PaymentTosAction
-	75,  // 86: WAWebProtobufSyncAction.SyncActionValue.privacySettingChannelsPersonalisedRecommendationAction:type_name -> WAWebProtobufSyncAction.PrivacySettingChannelsPersonalisedRecommendationAction
-	92,  // 87: WAWebProtobufSyncAction.SyncActionValue.detectedOutcomesStatusAction:type_name -> WAWebProtobufSyncAction.DetectedOutcomesStatusAction
-	40,  // 88: WAWebProtobufSyncAction.SyncActionValue.maibaAiFeaturesControlAction:type_name -> WAWebProtobufSyncAction.MaibaAIFeaturesControlAction
-	69,  // 89: WAWebProtobufSyncAction.SyncActionValue.businessBroadcastListAction:type_name -> WAWebProtobufSyncAction.BusinessBroadcastListAction
-	88,  // 90: WAWebProtobufSyncAction.SyncActionValue.musicUserIDAction:type_name -> WAWebProtobufSyncAction.MusicUserIdAction
-	66,  // 91: WAWebProtobufSyncAction.SyncActionValue.statusPostOptInNotificationPreferencesAction:type_name -> WAWebProtobufSyncAction.StatusPostOptInNotificationPreferencesAction
-	38,  // 92: WAWebProtobufSyncAction.SyncActionValue.avatarUpdatedAction:type_name -> WAWebProtobufSyncAction.AvatarUpdatedAction
-	37,  // 93: WAWebProtobufSyncAction.SyncActionValue.privateProcessingSettingAction:type_name -> WAWebProtobufSyncAction.PrivateProcessingSettingAction
-	87,  // 94: WAWebProtobufSyncAction.SyncActionValue.newsletterSavedInterestsAction:type_name -> WAWebProtobufSyncAction.NewsletterSavedInterestsAction
-	65,  // 95: WAWebProtobufSyncAction.SyncActionValue.aiThreadRenameAction:type_name -> WAWebProtobufSyncAction.AiThreadRenameAction
-	36,  // 96: WAWebProtobufSyncAction.SyncActionValue.interactiveMessageAction:type_name -> WAWebProtobufSyncAction.InteractiveMessageAction
-	35,  // 97: WAWebProtobufSyncAction.SyncActionValue.settingsSyncAction:type_name -> WAWebProtobufSyncAction.SettingsSyncAction
-	72,  // 98: WAWebProtobufSyncAction.SyncActionValue.outContactAction:type_name -> WAWebProtobufSyncAction.OutContactAction
-	63,  // 99: WAWebProtobufSyncAction.SyncActionValue.nctSaltSyncAction:type_name -> WAWebProtobufSyncAction.NctSaltSyncAction
-	68,  // 100: WAWebProtobufSyncAction.SyncActionValue.businessBroadcastCampaignAction:type_name -> WAWebProtobufSyncAction.BusinessBroadcastCampaignAction
-	61,  // 101: WAWebProtobufSyncAction.SyncActionValue.businessBroadcastInsightsAction:type_name -> WAWebProtobufSyncAction.BusinessBroadcastInsightsAction
-	60,  // 102: WAWebProtobufSyncAction.SyncActionValue.customerDataAction:type_name -> WAWebProtobufSyncAction.CustomerDataAction
-	58,  // 103: WAWebProtobufSyncAction.SyncActionValue.subscriptionsSyncV2Action:type_name -> WAWebProtobufSyncAction.SubscriptionsSyncV2Action
-	64,  // 104: WAWebProtobufSyncAction.SyncActionValue.threadPinAction:type_name -> WAWebProtobufSyncAction.ThreadPinAction
-	62,  // 105: WAWebProtobufSyncAction.SyncActionValue.autoOrganizeBusinessChatSetting:type_name -> WAWebProtobufSyncAction.AutoOrganizeBusinessChatSetting
-	39,  // 106: WAWebProtobufSyncAction.SyncActionValue.bizAiSettingsNudgeAction:type_name -> WAWebProtobufSyncAction.BizAISettingsNudgeAction
-	57,  // 107: WAWebProtobufSyncAction.SyncActionValue.coexV2VersionAction:type_name -> WAWebProtobufSyncAction.CoexV2VersionAction
-	34,  // 108: WAWebProtobufSyncAction.SyncActionValue.wasaRootSecretAction:type_name -> WAWebProtobufSyncAction.WASARootSecretAction
-	78,  // 109: WAWebProtobufSyncAction.SyncActionValue.bubbleLockMessageAction:type_name -> WAWebProtobufSyncAction.BubbleLockMessageAction
-	118, // 110: WAWebProtobufSyncAction.SyncActionValue.labelSublistAction:type_name -> WAWebProtobufSyncAction.LabelSublistAction
-	138, // 111: WAWebProtobufSyncAction.SyncActionValue.deviceCapabilitiesV2:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities
-	55,  // 112: WAWebProtobufSyncAction.SyncActionValue.ctwaMessageReceivedAction:type_name -> WAWebProtobufSyncAction.CtwaMessageReceivedAction
-	126, // 113: WAWebProtobufSyncAction.SyncActionValue.sharedDeviceAllowlistAction:type_name -> WAWebProtobufSyncAction.SharedDeviceAllowlistAction
-	59,  // 114: WAWebProtobufSyncAction.SyncActionValue.contactManagerMetadataAction:type_name -> WAWebProtobufSyncAction.ContactManagerMetadataAction
-	54,  // 115: WAWebProtobufSyncAction.SyncActionValue.businessFolderActivationAction:type_name -> WAWebProtobufSyncAction.BusinessFolderActivationAction
-	33,  // 116: WAWebProtobufSyncAction.SyncActionValue.groupHistoryToggleAction:type_name -> WAWebProtobufSyncAction.GroupHistoryToggleAction
-	53,  // 117: WAWebProtobufSyncAction.SyncActionValue.bbProPendingCustomerBaseAction:type_name -> WAWebProtobufSyncAction.BBProPendingCustomerBaseAction
-	32,  // 118: WAWebProtobufSyncAction.SyncActionValue.communityNestingStateAction:type_name -> WAWebProtobufSyncAction.CommunityNestingStateAction
-	125, // 119: WAWebProtobufSyncAction.SyncActionValue.sharedDeviceSecretAction:type_name -> WAWebProtobufSyncAction.SharedDeviceSecretAction
-	56,  // 120: WAWebProtobufSyncAction.SyncActionValue.hatchCvmSecretAction:type_name -> WAWebProtobufSyncAction.HatchCVMSecretAction
-	135, // 121: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.subscriptions:type_name -> WAWebProtobufSyncAction.SubscriptionsSyncV2Action.SubscriptionInfo
-	134, // 122: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.paidFeature:type_name -> WAWebProtobufSyncAction.SubscriptionsSyncV2Action.PaidFeature
-	3,   // 123: WAWebProtobufSyncAction.BusinessBroadcastCampaignAction.status:type_name -> WAWebProtobufSyncAction.BusinessBroadcastCampaignStatus
-	2,   // 124: WAWebProtobufSyncAction.BusinessBroadcastCampaignAction.bbProStatus:type_name -> WAWebProtobufSyncAction.BusinessBroadcastCampaignBBProStatus
-	67,  // 125: WAWebProtobufSyncAction.BusinessBroadcastListAction.participants:type_name -> WAWebProtobufSyncAction.BroadcastListParticipant
-	136, // 126: WAWebProtobufSyncAction.FavoritesAction.favorites:type_name -> WAWebProtobufSyncAction.FavoritesAction.Favorite
-	81,  // 127: WAWebProtobufSyncAction.CustomPaymentMethodsAction.customPaymentMethods:type_name -> WAWebProtobufSyncAction.CustomPaymentMethod
-	82,  // 128: WAWebProtobufSyncAction.CustomPaymentMethod.metadata:type_name -> WAWebProtobufSyncAction.CustomPaymentMethodMetadata
-	31,  // 129: WAWebProtobufSyncAction.CallLogAction.callLogRecord:type_name -> WAWebProtobufSyncAction.CallLogRecord
-	139, // 130: WAWebProtobufSyncAction.SyncActionMessage.key:type_name -> WACommon.MessageKey
-	109, // 131: WAWebProtobufSyncAction.SyncActionMessageRange.messages:type_name -> WAWebProtobufSyncAction.SyncActionMessage
-	110, // 132: WAWebProtobufSyncAction.DeleteChatAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
-	110, // 133: WAWebProtobufSyncAction.ClearChatAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
-	110, // 134: WAWebProtobufSyncAction.MarkChatAsReadAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
-	110, // 135: WAWebProtobufSyncAction.ArchiveChatAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
-	51,  // 136: WAWebProtobufSyncAction.RecentEmojiWeightsAction.weights:type_name -> WAWebProtobufSyncAction.RecentEmojiWeight
-	52,  // 137: WAWebProtobufSyncAction.SyncActionData.value:type_name -> WAWebProtobufSyncAction.SyncActionValue
-	6,   // 138: WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo.callResult:type_name -> WAWebProtobufSyncAction.CallLogRecord.CallResult
-	131, // 139: WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo.guestInfo:type_name -> WAWebProtobufSyncAction.CallLogRecord.GuestInfo
-	9,   // 140: WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry.status:type_name -> WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry.Status
-	141, // [141:141] is the sub-list for method output_type
-	141, // [141:141] is the sub-list for method input_type
-	141, // [141:141] is the sub-list for extension type_name
-	141, // [141:141] is the sub-list for extension extendee
-	0,   // [0:141] is the sub-list for field type_name
+	129, // 30: WAWebProtobufSyncAction.SyncActionValue.starAction:type_name -> WAWebProtobufSyncAction.StarAction
+	128, // 31: WAWebProtobufSyncAction.SyncActionValue.contactAction:type_name -> WAWebProtobufSyncAction.ContactAction
+	125, // 32: WAWebProtobufSyncAction.SyncActionValue.muteAction:type_name -> WAWebProtobufSyncAction.MuteAction
+	124, // 33: WAWebProtobufSyncAction.SyncActionValue.pinAction:type_name -> WAWebProtobufSyncAction.PinAction
+	123, // 34: WAWebProtobufSyncAction.SyncActionValue.pushNameSetting:type_name -> WAWebProtobufSyncAction.PushNameSetting
+	121, // 35: WAWebProtobufSyncAction.SyncActionValue.quickReplyAction:type_name -> WAWebProtobufSyncAction.QuickReplyAction
+	118, // 36: WAWebProtobufSyncAction.SyncActionValue.recentEmojiWeightsAction:type_name -> WAWebProtobufSyncAction.RecentEmojiWeightsAction
+	50,  // 37: WAWebProtobufSyncAction.SyncActionValue.labelEditAction:type_name -> WAWebProtobufSyncAction.LabelEditAction
+	120, // 38: WAWebProtobufSyncAction.SyncActionValue.labelAssociationAction:type_name -> WAWebProtobufSyncAction.LabelAssociationAction
+	122, // 39: WAWebProtobufSyncAction.SyncActionValue.localeSetting:type_name -> WAWebProtobufSyncAction.LocaleSetting
+	117, // 40: WAWebProtobufSyncAction.SyncActionValue.archiveChatAction:type_name -> WAWebProtobufSyncAction.ArchiveChatAction
+	116, // 41: WAWebProtobufSyncAction.SyncActionValue.deleteMessageForMeAction:type_name -> WAWebProtobufSyncAction.DeleteMessageForMeAction
+	109, // 42: WAWebProtobufSyncAction.SyncActionValue.keyExpiration:type_name -> WAWebProtobufSyncAction.KeyExpiration
+	115, // 43: WAWebProtobufSyncAction.SyncActionValue.markChatAsReadAction:type_name -> WAWebProtobufSyncAction.MarkChatAsReadAction
+	114, // 44: WAWebProtobufSyncAction.SyncActionValue.clearChatAction:type_name -> WAWebProtobufSyncAction.ClearChatAction
+	113, // 45: WAWebProtobufSyncAction.SyncActionValue.deleteChatAction:type_name -> WAWebProtobufSyncAction.DeleteChatAction
+	112, // 46: WAWebProtobufSyncAction.SyncActionValue.unarchiveChatsSetting:type_name -> WAWebProtobufSyncAction.UnarchiveChatsSetting
+	108, // 47: WAWebProtobufSyncAction.SyncActionValue.primaryFeature:type_name -> WAWebProtobufSyncAction.PrimaryFeature
+	107, // 48: WAWebProtobufSyncAction.SyncActionValue.androidUnsupportedActions:type_name -> WAWebProtobufSyncAction.AndroidUnsupportedActions
+	106, // 49: WAWebProtobufSyncAction.SyncActionValue.agentAction:type_name -> WAWebProtobufSyncAction.AgentAction
+	105, // 50: WAWebProtobufSyncAction.SyncActionValue.subscriptionAction:type_name -> WAWebProtobufSyncAction.SubscriptionAction
+	104, // 51: WAWebProtobufSyncAction.SyncActionValue.userStatusMuteAction:type_name -> WAWebProtobufSyncAction.UserStatusMuteAction
+	103, // 52: WAWebProtobufSyncAction.SyncActionValue.timeFormatAction:type_name -> WAWebProtobufSyncAction.TimeFormatAction
+	102, // 53: WAWebProtobufSyncAction.SyncActionValue.nuxAction:type_name -> WAWebProtobufSyncAction.NuxAction
+	101, // 54: WAWebProtobufSyncAction.SyncActionValue.primaryVersionAction:type_name -> WAWebProtobufSyncAction.PrimaryVersionAction
+	99,  // 55: WAWebProtobufSyncAction.SyncActionValue.stickerAction:type_name -> WAWebProtobufSyncAction.StickerAction
+	100, // 56: WAWebProtobufSyncAction.SyncActionValue.removeRecentStickerAction:type_name -> WAWebProtobufSyncAction.RemoveRecentStickerAction
+	98,  // 57: WAWebProtobufSyncAction.SyncActionValue.chatAssignment:type_name -> WAWebProtobufSyncAction.ChatAssignmentAction
+	97,  // 58: WAWebProtobufSyncAction.SyncActionValue.chatAssignmentOpenedStatus:type_name -> WAWebProtobufSyncAction.ChatAssignmentOpenedStatusAction
+	96,  // 59: WAWebProtobufSyncAction.SyncActionValue.pnForLidChatAction:type_name -> WAWebProtobufSyncAction.PnForLidChatAction
+	48,  // 60: WAWebProtobufSyncAction.SyncActionValue.marketingMessageAction:type_name -> WAWebProtobufSyncAction.MarketingMessageAction
+	95,  // 61: WAWebProtobufSyncAction.SyncActionValue.marketingMessageBroadcastAction:type_name -> WAWebProtobufSyncAction.MarketingMessageBroadcastAction
+	94,  // 62: WAWebProtobufSyncAction.SyncActionValue.externalWebBetaAction:type_name -> WAWebProtobufSyncAction.ExternalWebBetaAction
+	92,  // 63: WAWebProtobufSyncAction.SyncActionValue.privacySettingRelayAllCalls:type_name -> WAWebProtobufSyncAction.PrivacySettingRelayAllCalls
+	91,  // 64: WAWebProtobufSyncAction.SyncActionValue.callLogAction:type_name -> WAWebProtobufSyncAction.CallLogAction
+	90,  // 65: WAWebProtobufSyncAction.SyncActionValue.ugcBot:type_name -> WAWebProtobufSyncAction.UGCBot
+	47,  // 66: WAWebProtobufSyncAction.SyncActionValue.statusPrivacy:type_name -> WAWebProtobufSyncAction.StatusPrivacyAction
+	87,  // 67: WAWebProtobufSyncAction.SyncActionValue.botWelcomeRequestAction:type_name -> WAWebProtobufSyncAction.BotWelcomeRequestAction
+	86,  // 68: WAWebProtobufSyncAction.SyncActionValue.deleteIndividualCallLog:type_name -> WAWebProtobufSyncAction.DeleteIndividualCallLogAction
+	85,  // 69: WAWebProtobufSyncAction.SyncActionValue.labelReorderingAction:type_name -> WAWebProtobufSyncAction.LabelReorderingAction
+	84,  // 70: WAWebProtobufSyncAction.SyncActionValue.paymentInfoAction:type_name -> WAWebProtobufSyncAction.PaymentInfoAction
+	81,  // 71: WAWebProtobufSyncAction.SyncActionValue.customPaymentMethodsAction:type_name -> WAWebProtobufSyncAction.CustomPaymentMethodsAction
+	80,  // 72: WAWebProtobufSyncAction.SyncActionValue.lockChatAction:type_name -> WAWebProtobufSyncAction.LockChatAction
+	140, // 73: WAWebProtobufSyncAction.SyncActionValue.chatLockSettings:type_name -> WAWebProtobufsChatLockSettings.ChatLockSettings
+	78,  // 74: WAWebProtobufSyncAction.SyncActionValue.wamoUserIdentifierAction:type_name -> WAWebProtobufSyncAction.WamoUserIdentifierAction
+	77,  // 75: WAWebProtobufSyncAction.SyncActionValue.privacySettingDisableLinkPreviewsAction:type_name -> WAWebProtobufSyncAction.PrivacySettingDisableLinkPreviewsAction
+	141, // 76: WAWebProtobufSyncAction.SyncActionValue.deviceCapabilities:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities
+	46,  // 77: WAWebProtobufSyncAction.SyncActionValue.noteEditAction:type_name -> WAWebProtobufSyncAction.NoteEditAction
+	75,  // 78: WAWebProtobufSyncAction.SyncActionValue.favoritesAction:type_name -> WAWebProtobufSyncAction.FavoritesAction
+	45,  // 79: WAWebProtobufSyncAction.SyncActionValue.merchantPaymentPartnerAction:type_name -> WAWebProtobufSyncAction.MerchantPaymentPartnerAction
+	44,  // 80: WAWebProtobufSyncAction.SyncActionValue.waffleAccountLinkStateAction:type_name -> WAWebProtobufSyncAction.WaffleAccountLinkStateAction
+	49,  // 81: WAWebProtobufSyncAction.SyncActionValue.usernameChatStartMode:type_name -> WAWebProtobufSyncAction.UsernameChatStartModeAction
+	43,  // 82: WAWebProtobufSyncAction.SyncActionValue.notificationActivitySettingAction:type_name -> WAWebProtobufSyncAction.NotificationActivitySettingAction
+	74,  // 83: WAWebProtobufSyncAction.SyncActionValue.lidContactAction:type_name -> WAWebProtobufSyncAction.LidContactAction
+	72,  // 84: WAWebProtobufSyncAction.SyncActionValue.ctwaPerCustomerDataSharingAction:type_name -> WAWebProtobufSyncAction.CtwaPerCustomerDataSharingAction
+	42,  // 85: WAWebProtobufSyncAction.SyncActionValue.paymentTosAction:type_name -> WAWebProtobufSyncAction.PaymentTosAction
+	76,  // 86: WAWebProtobufSyncAction.SyncActionValue.privacySettingChannelsPersonalisedRecommendationAction:type_name -> WAWebProtobufSyncAction.PrivacySettingChannelsPersonalisedRecommendationAction
+	93,  // 87: WAWebProtobufSyncAction.SyncActionValue.detectedOutcomesStatusAction:type_name -> WAWebProtobufSyncAction.DetectedOutcomesStatusAction
+	41,  // 88: WAWebProtobufSyncAction.SyncActionValue.maibaAiFeaturesControlAction:type_name -> WAWebProtobufSyncAction.MaibaAIFeaturesControlAction
+	70,  // 89: WAWebProtobufSyncAction.SyncActionValue.businessBroadcastListAction:type_name -> WAWebProtobufSyncAction.BusinessBroadcastListAction
+	89,  // 90: WAWebProtobufSyncAction.SyncActionValue.musicUserIDAction:type_name -> WAWebProtobufSyncAction.MusicUserIdAction
+	67,  // 91: WAWebProtobufSyncAction.SyncActionValue.statusPostOptInNotificationPreferencesAction:type_name -> WAWebProtobufSyncAction.StatusPostOptInNotificationPreferencesAction
+	39,  // 92: WAWebProtobufSyncAction.SyncActionValue.avatarUpdatedAction:type_name -> WAWebProtobufSyncAction.AvatarUpdatedAction
+	38,  // 93: WAWebProtobufSyncAction.SyncActionValue.privateProcessingSettingAction:type_name -> WAWebProtobufSyncAction.PrivateProcessingSettingAction
+	88,  // 94: WAWebProtobufSyncAction.SyncActionValue.newsletterSavedInterestsAction:type_name -> WAWebProtobufSyncAction.NewsletterSavedInterestsAction
+	66,  // 95: WAWebProtobufSyncAction.SyncActionValue.aiThreadRenameAction:type_name -> WAWebProtobufSyncAction.AiThreadRenameAction
+	37,  // 96: WAWebProtobufSyncAction.SyncActionValue.interactiveMessageAction:type_name -> WAWebProtobufSyncAction.InteractiveMessageAction
+	36,  // 97: WAWebProtobufSyncAction.SyncActionValue.settingsSyncAction:type_name -> WAWebProtobufSyncAction.SettingsSyncAction
+	73,  // 98: WAWebProtobufSyncAction.SyncActionValue.outContactAction:type_name -> WAWebProtobufSyncAction.OutContactAction
+	64,  // 99: WAWebProtobufSyncAction.SyncActionValue.nctSaltSyncAction:type_name -> WAWebProtobufSyncAction.NctSaltSyncAction
+	69,  // 100: WAWebProtobufSyncAction.SyncActionValue.businessBroadcastCampaignAction:type_name -> WAWebProtobufSyncAction.BusinessBroadcastCampaignAction
+	62,  // 101: WAWebProtobufSyncAction.SyncActionValue.businessBroadcastInsightsAction:type_name -> WAWebProtobufSyncAction.BusinessBroadcastInsightsAction
+	61,  // 102: WAWebProtobufSyncAction.SyncActionValue.customerDataAction:type_name -> WAWebProtobufSyncAction.CustomerDataAction
+	59,  // 103: WAWebProtobufSyncAction.SyncActionValue.subscriptionsSyncV2Action:type_name -> WAWebProtobufSyncAction.SubscriptionsSyncV2Action
+	65,  // 104: WAWebProtobufSyncAction.SyncActionValue.threadPinAction:type_name -> WAWebProtobufSyncAction.ThreadPinAction
+	63,  // 105: WAWebProtobufSyncAction.SyncActionValue.autoOrganizeBusinessChatSetting:type_name -> WAWebProtobufSyncAction.AutoOrganizeBusinessChatSetting
+	40,  // 106: WAWebProtobufSyncAction.SyncActionValue.bizAiSettingsNudgeAction:type_name -> WAWebProtobufSyncAction.BizAISettingsNudgeAction
+	58,  // 107: WAWebProtobufSyncAction.SyncActionValue.coexV2VersionAction:type_name -> WAWebProtobufSyncAction.CoexV2VersionAction
+	35,  // 108: WAWebProtobufSyncAction.SyncActionValue.wasaRootSecretAction:type_name -> WAWebProtobufSyncAction.WASARootSecretAction
+	79,  // 109: WAWebProtobufSyncAction.SyncActionValue.bubbleLockMessageAction:type_name -> WAWebProtobufSyncAction.BubbleLockMessageAction
+	119, // 110: WAWebProtobufSyncAction.SyncActionValue.labelSublistAction:type_name -> WAWebProtobufSyncAction.LabelSublistAction
+	141, // 111: WAWebProtobufSyncAction.SyncActionValue.deviceCapabilitiesV2:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities
+	56,  // 112: WAWebProtobufSyncAction.SyncActionValue.ctwaMessageReceivedAction:type_name -> WAWebProtobufSyncAction.CtwaMessageReceivedAction
+	127, // 113: WAWebProtobufSyncAction.SyncActionValue.sharedDeviceAllowlistAction:type_name -> WAWebProtobufSyncAction.SharedDeviceAllowlistAction
+	60,  // 114: WAWebProtobufSyncAction.SyncActionValue.contactManagerMetadataAction:type_name -> WAWebProtobufSyncAction.ContactManagerMetadataAction
+	55,  // 115: WAWebProtobufSyncAction.SyncActionValue.businessFolderActivationAction:type_name -> WAWebProtobufSyncAction.BusinessFolderActivationAction
+	34,  // 116: WAWebProtobufSyncAction.SyncActionValue.groupHistoryToggleAction:type_name -> WAWebProtobufSyncAction.GroupHistoryToggleAction
+	54,  // 117: WAWebProtobufSyncAction.SyncActionValue.bbProPendingCustomerBaseAction:type_name -> WAWebProtobufSyncAction.BBProPendingCustomerBaseAction
+	33,  // 118: WAWebProtobufSyncAction.SyncActionValue.communityNestingStateAction:type_name -> WAWebProtobufSyncAction.CommunityNestingStateAction
+	126, // 119: WAWebProtobufSyncAction.SyncActionValue.sharedDeviceSecretAction:type_name -> WAWebProtobufSyncAction.SharedDeviceSecretAction
+	57,  // 120: WAWebProtobufSyncAction.SyncActionValue.hatchCvmSecretAction:type_name -> WAWebProtobufSyncAction.HatchCVMSecretAction
+	131, // 121: WAWebProtobufSyncAction.SyncActionValue.businessFolderChatPreferenceAction:type_name -> WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction
+	138, // 122: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.subscriptions:type_name -> WAWebProtobufSyncAction.SubscriptionsSyncV2Action.SubscriptionInfo
+	137, // 123: WAWebProtobufSyncAction.SubscriptionsSyncV2Action.paidFeature:type_name -> WAWebProtobufSyncAction.SubscriptionsSyncV2Action.PaidFeature
+	3,   // 124: WAWebProtobufSyncAction.BusinessBroadcastCampaignAction.status:type_name -> WAWebProtobufSyncAction.BusinessBroadcastCampaignStatus
+	2,   // 125: WAWebProtobufSyncAction.BusinessBroadcastCampaignAction.bbProStatus:type_name -> WAWebProtobufSyncAction.BusinessBroadcastCampaignBBProStatus
+	68,  // 126: WAWebProtobufSyncAction.BusinessBroadcastListAction.participants:type_name -> WAWebProtobufSyncAction.BroadcastListParticipant
+	139, // 127: WAWebProtobufSyncAction.FavoritesAction.favorites:type_name -> WAWebProtobufSyncAction.FavoritesAction.Favorite
+	82,  // 128: WAWebProtobufSyncAction.CustomPaymentMethodsAction.customPaymentMethods:type_name -> WAWebProtobufSyncAction.CustomPaymentMethod
+	83,  // 129: WAWebProtobufSyncAction.CustomPaymentMethod.metadata:type_name -> WAWebProtobufSyncAction.CustomPaymentMethodMetadata
+	32,  // 130: WAWebProtobufSyncAction.CallLogAction.callLogRecord:type_name -> WAWebProtobufSyncAction.CallLogRecord
+	132, // 131: WAWebProtobufSyncAction.StickerAction.audio:type_name -> WAWebProtobufSyncAction.StickerAudio
+	142, // 132: WAWebProtobufSyncAction.SyncActionMessage.key:type_name -> WACommon.MessageKey
+	110, // 133: WAWebProtobufSyncAction.SyncActionMessageRange.messages:type_name -> WAWebProtobufSyncAction.SyncActionMessage
+	111, // 134: WAWebProtobufSyncAction.DeleteChatAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
+	111, // 135: WAWebProtobufSyncAction.ClearChatAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
+	111, // 136: WAWebProtobufSyncAction.MarkChatAsReadAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
+	111, // 137: WAWebProtobufSyncAction.ArchiveChatAction.messageRange:type_name -> WAWebProtobufSyncAction.SyncActionMessageRange
+	52,  // 138: WAWebProtobufSyncAction.RecentEmojiWeightsAction.weights:type_name -> WAWebProtobufSyncAction.RecentEmojiWeight
+	53,  // 139: WAWebProtobufSyncAction.SyncActionData.value:type_name -> WAWebProtobufSyncAction.SyncActionValue
+	31,  // 140: WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction.preference:type_name -> WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
+	6,   // 141: WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo.callResult:type_name -> WAWebProtobufSyncAction.CallLogRecord.CallResult
+	134, // 142: WAWebProtobufSyncAction.CallLogRecord.ParticipantInfo.guestInfo:type_name -> WAWebProtobufSyncAction.CallLogRecord.GuestInfo
+	9,   // 143: WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry.status:type_name -> WAWebProtobufSyncAction.WASARootSecretAction.RootSecretEntry.Status
+	144, // [144:144] is the sub-list for method output_type
+	144, // [144:144] is the sub-list for method input_type
+	144, // [144:144] is the sub-list for extension type_name
+	144, // [144:144] is the sub-list for extension extendee
+	0,   // [0:144] is the sub-list for field type_name
 }
 
 func init() { file_waSyncAction_WAWebProtobufSyncAction_proto_init() }
@@ -10513,8 +10817,8 @@ func file_waSyncAction_WAWebProtobufSyncAction_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc), len(file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc)),
-			NumEnums:      31,
-			NumMessages:   106,
+			NumEnums:      32,
+			NumMessages:   108,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

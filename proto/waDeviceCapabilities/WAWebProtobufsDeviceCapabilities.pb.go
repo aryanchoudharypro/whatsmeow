@@ -271,6 +271,9 @@ type DeviceCapabilities struct {
 	HostWriteMutationSupport    *DeviceCapabilities_HostWriteMutationSupport    `protobuf:"bytes,12,opt,name=hostWriteMutationSupport" json:"hostWriteMutationSupport,omitempty"`
 	BizAiWebOnboarding          *DeviceCapabilities_BizAiWebOnboarding          `protobuf:"bytes,13,opt,name=bizAiWebOnboarding" json:"bizAiWebOnboarding,omitempty"`
 	PhoneNumberSharing          *DeviceCapabilities_PhoneNumberSharing          `protobuf:"bytes,14,opt,name=phoneNumberSharing" json:"phoneNumberSharing,omitempty"`
+	RecentConversationsOnDemand *DeviceCapabilities_RecentConversationsOnDemand `protobuf:"bytes,15,opt,name=recentConversationsOnDemand" json:"recentConversationsOnDemand,omitempty"`
+	AiMuseJarvisGzip            *DeviceCapabilities_AiMuseJarvisGzip            `protobuf:"bytes,16,opt,name=aiMuseJarvisGzip" json:"aiMuseJarvisGzip,omitempty"`
+	DraftSync                   *DeviceCapabilities_DraftSync                   `protobuf:"bytes,17,opt,name=draftSync" json:"draftSync,omitempty"`
 	unknownFields               protoimpl.UnknownFields
 	sizeCache                   protoimpl.SizeCache
 }
@@ -399,6 +402,27 @@ func (x *DeviceCapabilities) GetBizAiWebOnboarding() *DeviceCapabilities_BizAiWe
 func (x *DeviceCapabilities) GetPhoneNumberSharing() *DeviceCapabilities_PhoneNumberSharing {
 	if x != nil {
 		return x.PhoneNumberSharing
+	}
+	return nil
+}
+
+func (x *DeviceCapabilities) GetRecentConversationsOnDemand() *DeviceCapabilities_RecentConversationsOnDemand {
+	if x != nil {
+		return x.RecentConversationsOnDemand
+	}
+	return nil
+}
+
+func (x *DeviceCapabilities) GetAiMuseJarvisGzip() *DeviceCapabilities_AiMuseJarvisGzip {
+	if x != nil {
+		return x.AiMuseJarvisGzip
+	}
+	return nil
+}
+
+func (x *DeviceCapabilities) GetDraftSync() *DeviceCapabilities_DraftSync {
+	if x != nil {
+		return x.DraftSync
 	}
 	return nil
 }
@@ -951,6 +975,138 @@ func (x *DeviceCapabilities_BusinessBroadcast) GetProCompanionSupportEnabled() b
 	return false
 }
 
+type DeviceCapabilities_RecentConversationsOnDemand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Supported     *bool                  `protobuf:"varint,1,opt,name=supported" json:"supported,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceCapabilities_RecentConversationsOnDemand) Reset() {
+	*x = DeviceCapabilities_RecentConversationsOnDemand{}
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceCapabilities_RecentConversationsOnDemand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceCapabilities_RecentConversationsOnDemand) ProtoMessage() {}
+
+func (x *DeviceCapabilities_RecentConversationsOnDemand) ProtoReflect() protoreflect.Message {
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceCapabilities_RecentConversationsOnDemand.ProtoReflect.Descriptor instead.
+func (*DeviceCapabilities_RecentConversationsOnDemand) Descriptor() ([]byte, []int) {
+	return file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDescGZIP(), []int{0, 11}
+}
+
+func (x *DeviceCapabilities_RecentConversationsOnDemand) GetSupported() bool {
+	if x != nil && x.Supported != nil {
+		return *x.Supported
+	}
+	return false
+}
+
+type DeviceCapabilities_AiMuseJarvisGzip struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SupportVersion *uint32                `protobuf:"varint,1,opt,name=supportVersion" json:"supportVersion,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *DeviceCapabilities_AiMuseJarvisGzip) Reset() {
+	*x = DeviceCapabilities_AiMuseJarvisGzip{}
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceCapabilities_AiMuseJarvisGzip) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceCapabilities_AiMuseJarvisGzip) ProtoMessage() {}
+
+func (x *DeviceCapabilities_AiMuseJarvisGzip) ProtoReflect() protoreflect.Message {
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceCapabilities_AiMuseJarvisGzip.ProtoReflect.Descriptor instead.
+func (*DeviceCapabilities_AiMuseJarvisGzip) Descriptor() ([]byte, []int) {
+	return file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDescGZIP(), []int{0, 12}
+}
+
+func (x *DeviceCapabilities_AiMuseJarvisGzip) GetSupportVersion() uint32 {
+	if x != nil && x.SupportVersion != nil {
+		return *x.SupportVersion
+	}
+	return 0
+}
+
+type DeviceCapabilities_DraftSync struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Version       *uint32                `protobuf:"varint,1,opt,name=version" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceCapabilities_DraftSync) Reset() {
+	*x = DeviceCapabilities_DraftSync{}
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceCapabilities_DraftSync) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceCapabilities_DraftSync) ProtoMessage() {}
+
+func (x *DeviceCapabilities_DraftSync) ProtoReflect() protoreflect.Message {
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceCapabilities_DraftSync.ProtoReflect.Descriptor instead.
+func (*DeviceCapabilities_DraftSync) Descriptor() ([]byte, []int) {
+	return file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDescGZIP(), []int{0, 13}
+}
+
+func (x *DeviceCapabilities_DraftSync) GetVersion() uint32 {
+	if x != nil && x.Version != nil {
+		return *x.Version
+	}
+	return 0
+}
+
 type DeviceCapabilities_LIDMigration struct {
 	state                    protoimpl.MessageState `protogen:"open.v1"`
 	ChatDbMigrationTimestamp *uint64                `protobuf:"varint,1,opt,name=chatDbMigrationTimestamp" json:"chatDbMigrationTimestamp,omitempty"`
@@ -960,7 +1116,7 @@ type DeviceCapabilities_LIDMigration struct {
 
 func (x *DeviceCapabilities_LIDMigration) Reset() {
 	*x = DeviceCapabilities_LIDMigration{}
-	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[12]
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -972,7 +1128,7 @@ func (x *DeviceCapabilities_LIDMigration) String() string {
 func (*DeviceCapabilities_LIDMigration) ProtoMessage() {}
 
 func (x *DeviceCapabilities_LIDMigration) ProtoReflect() protoreflect.Message {
-	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[12]
+	mi := &file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -985,7 +1141,7 @@ func (x *DeviceCapabilities_LIDMigration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceCapabilities_LIDMigration.ProtoReflect.Descriptor instead.
 func (*DeviceCapabilities_LIDMigration) Descriptor() ([]byte, []int) {
-	return file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDescGZIP(), []int{0, 11}
+	return file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDescGZIP(), []int{0, 14}
 }
 
 func (x *DeviceCapabilities_LIDMigration) GetChatDbMigrationTimestamp() uint64 {
@@ -999,7 +1155,7 @@ var File_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto protoreflec
 
 const file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDesc = "" +
 	"\n" +
-	";waDeviceCapabilities/WAWebProtobufsDeviceCapabilities.proto\x12 WAWebProtobufsDeviceCapabilities\"\xc9\x19\n" +
+	";waDeviceCapabilities/WAWebProtobufsDeviceCapabilities.proto\x12 WAWebProtobufsDeviceCapabilities\"\xcf\x1d\n" +
 	"\x12DeviceCapabilities\x12}\n" +
 	"\x14chatLockSupportLevel\x18\x01 \x01(\x0e2I.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ChatLockSupportLevelR\x14chatLockSupportLevel\x12e\n" +
 	"\flidMigration\x18\x02 \x01(\v2A.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigrationR\flidMigration\x12t\n" +
@@ -1015,7 +1171,10 @@ const file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDesc =
 	"\x18newsletterChatsMigration\x18\v \x01(\v2M.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.NewsletterChatsMigrationR\x18newsletterChatsMigration\x12\x89\x01\n" +
 	"\x18hostWriteMutationSupport\x18\f \x01(\v2M.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.HostWriteMutationSupportR\x18hostWriteMutationSupport\x12w\n" +
 	"\x12bizAiWebOnboarding\x18\r \x01(\v2G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiWebOnboardingR\x12bizAiWebOnboarding\x12w\n" +
-	"\x12phoneNumberSharing\x18\x0e \x01(\v2G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharingR\x12phoneNumberSharing\x1a\xbe\x01\n" +
+	"\x12phoneNumberSharing\x18\x0e \x01(\v2G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharingR\x12phoneNumberSharing\x12\x92\x01\n" +
+	"\x1brecentConversationsOnDemand\x18\x0f \x01(\v2P.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemandR\x1brecentConversationsOnDemand\x12q\n" +
+	"\x10aiMuseJarvisGzip\x18\x10 \x01(\v2E.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzipR\x10aiMuseJarvisGzip\x12\\\n" +
+	"\tdraftSync\x18\x11 \x01(\v2>.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.DraftSyncR\tdraftSync\x1a\xbe\x01\n" +
 	"\x12ReverseHistorySync\x12y\n" +
 	"\x0fenabledProducts\x18\x01 \x03(\x0e2O.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.ProductR\x0fenabledProducts\"-\n" +
 	"\aProduct\x12\x17\n" +
@@ -1054,7 +1213,13 @@ const file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDesc =
 	"\x13campaignSyncEnabled\x18\x03 \x01(\bR\x13campaignSyncEnabled\x120\n" +
 	"\x13insightsSyncEnabled\x18\x04 \x01(\bR\x13insightsSyncEnabled\x12&\n" +
 	"\x0erecipientLimit\x18\x05 \x01(\x05R\x0erecipientLimit\x12>\n" +
-	"\x1aproCompanionSupportEnabled\x18\x06 \x01(\bR\x1aproCompanionSupportEnabled\x1aJ\n" +
+	"\x1aproCompanionSupportEnabled\x18\x06 \x01(\bR\x1aproCompanionSupportEnabled\x1a;\n" +
+	"\x1bRecentConversationsOnDemand\x12\x1c\n" +
+	"\tsupported\x18\x01 \x01(\bR\tsupported\x1a:\n" +
+	"\x10AiMuseJarvisGzip\x12&\n" +
+	"\x0esupportVersion\x18\x01 \x01(\rR\x0esupportVersion\x1a%\n" +
+	"\tDraftSync\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\rR\aversion\x1aJ\n" +
 	"\fLIDMigration\x12:\n" +
 	"\x18chatDbMigrationTimestamp\x18\x01 \x01(\x04R\x18chatDbMigrationTimestamp\"U\n" +
 	"\x1bMemberNameTagPrimarySupport\x12\f\n" +
@@ -1079,29 +1244,32 @@ func file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDescGZI
 }
 
 var file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_goTypes = []any{
-	(DeviceCapabilities_MemberNameTagPrimarySupport)(0), // 0: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.MemberNameTagPrimarySupport
-	(DeviceCapabilities_ChatLockSupportLevel)(0),        // 1: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ChatLockSupportLevel
-	(DeviceCapabilities_ReverseHistorySync_Product)(0),  // 2: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.Product
-	(DeviceCapabilities_AiThread_SupportLevel)(0),       // 3: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.SupportLevel
-	(*DeviceCapabilities)(nil),                          // 4: WAWebProtobufsDeviceCapabilities.DeviceCapabilities
-	(*DeviceCapabilities_ReverseHistorySync)(nil),       // 5: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync
-	(*DeviceCapabilities_AiThread)(nil),                 // 6: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread
-	(*DeviceCapabilities_PhoneNumberSharing)(nil),       // 7: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharing
-	(*DeviceCapabilities_BizAiWebOnboarding)(nil),       // 8: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiWebOnboarding
-	(*DeviceCapabilities_HostWriteMutationSupport)(nil), // 9: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.HostWriteMutationSupport
-	(*DeviceCapabilities_NewsletterChatsMigration)(nil), // 10: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration
-	(*DeviceCapabilities_ContactRefresh)(nil),           // 11: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ContactRefresh
-	(*DeviceCapabilities_BizAiSettingsSync)(nil),        // 12: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiSettingsSync
-	(*DeviceCapabilities_AiFbidMigration)(nil),          // 13: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiFbidMigration
-	(*DeviceCapabilities_UserHasAvatar)(nil),            // 14: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.UserHasAvatar
-	(*DeviceCapabilities_BusinessBroadcast)(nil),        // 15: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BusinessBroadcast
-	(*DeviceCapabilities_LIDMigration)(nil),             // 16: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigration
+	(DeviceCapabilities_MemberNameTagPrimarySupport)(0),    // 0: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.MemberNameTagPrimarySupport
+	(DeviceCapabilities_ChatLockSupportLevel)(0),           // 1: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ChatLockSupportLevel
+	(DeviceCapabilities_ReverseHistorySync_Product)(0),     // 2: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.Product
+	(DeviceCapabilities_AiThread_SupportLevel)(0),          // 3: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.SupportLevel
+	(*DeviceCapabilities)(nil),                             // 4: WAWebProtobufsDeviceCapabilities.DeviceCapabilities
+	(*DeviceCapabilities_ReverseHistorySync)(nil),          // 5: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync
+	(*DeviceCapabilities_AiThread)(nil),                    // 6: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread
+	(*DeviceCapabilities_PhoneNumberSharing)(nil),          // 7: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharing
+	(*DeviceCapabilities_BizAiWebOnboarding)(nil),          // 8: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiWebOnboarding
+	(*DeviceCapabilities_HostWriteMutationSupport)(nil),    // 9: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.HostWriteMutationSupport
+	(*DeviceCapabilities_NewsletterChatsMigration)(nil),    // 10: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration
+	(*DeviceCapabilities_ContactRefresh)(nil),              // 11: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ContactRefresh
+	(*DeviceCapabilities_BizAiSettingsSync)(nil),           // 12: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiSettingsSync
+	(*DeviceCapabilities_AiFbidMigration)(nil),             // 13: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiFbidMigration
+	(*DeviceCapabilities_UserHasAvatar)(nil),               // 14: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.UserHasAvatar
+	(*DeviceCapabilities_BusinessBroadcast)(nil),           // 15: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BusinessBroadcast
+	(*DeviceCapabilities_RecentConversationsOnDemand)(nil), // 16: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+	(*DeviceCapabilities_AiMuseJarvisGzip)(nil),            // 17: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+	(*DeviceCapabilities_DraftSync)(nil),                   // 18: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.DraftSync
+	(*DeviceCapabilities_LIDMigration)(nil),                // 19: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigration
 }
 var file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_depIdxs = []int32{
 	1,  // 0: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.chatLockSupportLevel:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ChatLockSupportLevel
-	16, // 1: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.lidMigration:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigration
+	19, // 1: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.lidMigration:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigration
 	15, // 2: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.businessBroadcast:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BusinessBroadcast
 	14, // 3: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.userHasAvatar:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.UserHasAvatar
 	0,  // 4: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.memberNameTagPrimarySupport:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.MemberNameTagPrimarySupport
@@ -1114,13 +1282,16 @@ var file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_depIdxs = [
 	9,  // 11: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.hostWriteMutationSupport:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.HostWriteMutationSupport
 	8,  // 12: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.bizAiWebOnboarding:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiWebOnboarding
 	7,  // 13: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.phoneNumberSharing:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharing
-	2,  // 14: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.enabledProducts:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.Product
-	3,  // 15: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.supportLevel:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.SupportLevel
-	16, // [16:16] is the sub-list for method output_type
-	16, // [16:16] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	16, // 14: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.recentConversationsOnDemand:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+	17, // 15: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.aiMuseJarvisGzip:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+	18, // 16: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.draftSync:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.DraftSync
+	2,  // 17: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.enabledProducts:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.Product
+	3,  // 18: WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.supportLevel:type_name -> WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.SupportLevel
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_init() }
@@ -1134,7 +1305,7 @@ func file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDesc), len(file_waDeviceCapabilities_WAWebProtobufsDeviceCapabilities_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   13,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

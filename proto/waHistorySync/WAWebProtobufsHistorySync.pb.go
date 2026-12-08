@@ -575,6 +575,65 @@ func (PastParticipant_LeaveReason) EnumDescriptor() ([]byte, []int) {
 	return file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDescGZIP(), []int{5, 0}
 }
 
+type GroupRootKey_KeySource int32
+
+const (
+	GroupRootKey_UNKNOWN GroupRootKey_KeySource = 0
+	GroupRootKey_TRUSTED GroupRootKey_KeySource = 1
+	GroupRootKey_MEMBER  GroupRootKey_KeySource = 2
+)
+
+// Enum value maps for GroupRootKey_KeySource.
+var (
+	GroupRootKey_KeySource_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "TRUSTED",
+		2: "MEMBER",
+	}
+	GroupRootKey_KeySource_value = map[string]int32{
+		"UNKNOWN": 0,
+		"TRUSTED": 1,
+		"MEMBER":  2,
+	}
+)
+
+func (x GroupRootKey_KeySource) Enum() *GroupRootKey_KeySource {
+	p := new(GroupRootKey_KeySource)
+	*p = x
+	return p
+}
+
+func (x GroupRootKey_KeySource) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GroupRootKey_KeySource) Descriptor() protoreflect.EnumDescriptor {
+	return file_waHistorySync_WAWebProtobufsHistorySync_proto_enumTypes[9].Descriptor()
+}
+
+func (GroupRootKey_KeySource) Type() protoreflect.EnumType {
+	return &file_waHistorySync_WAWebProtobufsHistorySync_proto_enumTypes[9]
+}
+
+func (x GroupRootKey_KeySource) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *GroupRootKey_KeySource) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = GroupRootKey_KeySource(num)
+	return nil
+}
+
+// Deprecated: Use GroupRootKey_KeySource.Descriptor instead.
+func (GroupRootKey_KeySource) EnumDescriptor() ([]byte, []int) {
+	return file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDescGZIP(), []int{8, 0}
+}
+
 type HistorySync struct {
 	state                                 protoimpl.MessageState          `protogen:"open.v1"`
 	SyncType                              *HistorySync_HistorySyncType    `protobuf:"varint,1,req,name=syncType,enum=WAWebProtobufsHistorySync.HistorySync_HistorySyncType" json:"syncType,omitempty"`
@@ -600,6 +659,7 @@ type HistorySync struct {
 	FavoriteStickers                      []*StickerMetadata              `protobuf:"bytes,22,rep,name=favoriteStickers" json:"favoriteStickers,omitempty"`
 	OmittedConversationMetadata           *OmittedConversationMetadata    `protobuf:"bytes,25,opt,name=omittedConversationMetadata" json:"omittedConversationMetadata,omitempty"`
 	OmittedConversationMetadataSnapshotID *string                         `protobuf:"bytes,26,opt,name=omittedConversationMetadataSnapshotID" json:"omittedConversationMetadataSnapshotID,omitempty"`
+	SpieKey                               []byte                          `protobuf:"bytes,27,opt,name=spieKey" json:"spieKey,omitempty"`
 	unknownFields                         protoimpl.UnknownFields
 	sizeCache                             protoimpl.SizeCache
 }
@@ -793,6 +853,13 @@ func (x *HistorySync) GetOmittedConversationMetadataSnapshotID() string {
 		return *x.OmittedConversationMetadataSnapshotID
 	}
 	return ""
+}
+
+func (x *HistorySync) GetSpieKey() []byte {
+	if x != nil {
+		return x.SpieKey
+	}
+	return nil
 }
 
 type Conversation struct {
@@ -1792,12 +1859,14 @@ func (x *IdentityVerificationState) GetActionSeq() uint64 {
 }
 
 type GroupRootKey struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	KeyID         *string                `protobuf:"bytes,1,opt,name=keyID" json:"keyID,omitempty"`
-	RootKey       []byte                 `protobuf:"bytes,2,opt,name=rootKey" json:"rootKey,omitempty"`
-	IsCurrent     *bool                  `protobuf:"varint,3,opt,name=isCurrent" json:"isCurrent,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState  `protogen:"open.v1"`
+	KeyID              *string                 `protobuf:"bytes,1,opt,name=keyID" json:"keyID,omitempty"`
+	RootKey            []byte                  `protobuf:"bytes,2,opt,name=rootKey" json:"rootKey,omitempty"`
+	IsCurrent          *bool                   `protobuf:"varint,3,opt,name=isCurrent" json:"isCurrent,omitempty"`
+	CreatedTimestampMS *int64                  `protobuf:"varint,4,opt,name=createdTimestampMS" json:"createdTimestampMS,omitempty"`
+	KeySource          *GroupRootKey_KeySource `protobuf:"varint,5,opt,name=keySource,enum=WAWebProtobufsHistorySync.GroupRootKey_KeySource" json:"keySource,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *GroupRootKey) Reset() {
@@ -1849,6 +1918,20 @@ func (x *GroupRootKey) GetIsCurrent() bool {
 		return *x.IsCurrent
 	}
 	return false
+}
+
+func (x *GroupRootKey) GetCreatedTimestampMS() int64 {
+	if x != nil && x.CreatedTimestampMS != nil {
+		return *x.CreatedTimestampMS
+	}
+	return 0
+}
+
+func (x *GroupRootKey) GetKeySource() GroupRootKey_KeySource {
+	if x != nil && x.KeySource != nil {
+		return *x.KeySource
+	}
+	return GroupRootKey_UNKNOWN
 }
 
 type PhoneNumberToLIDMapping struct {
@@ -2408,21 +2491,22 @@ func (x *AutoDownloadSettings) GetDownloadDocuments() bool {
 }
 
 type StickerMetadata struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	URL               *string                `protobuf:"bytes,1,opt,name=URL" json:"URL,omitempty"`
-	FileSHA256        []byte                 `protobuf:"bytes,2,opt,name=fileSHA256" json:"fileSHA256,omitempty"`
-	FileEncSHA256     []byte                 `protobuf:"bytes,3,opt,name=fileEncSHA256" json:"fileEncSHA256,omitempty"`
-	MediaKey          []byte                 `protobuf:"bytes,4,opt,name=mediaKey" json:"mediaKey,omitempty"`
-	Mimetype          *string                `protobuf:"bytes,5,opt,name=mimetype" json:"mimetype,omitempty"`
-	Height            *uint32                `protobuf:"varint,6,opt,name=height" json:"height,omitempty"`
-	Width             *uint32                `protobuf:"varint,7,opt,name=width" json:"width,omitempty"`
-	DirectPath        *string                `protobuf:"bytes,8,opt,name=directPath" json:"directPath,omitempty"`
-	FileLength        *uint64                `protobuf:"varint,9,opt,name=fileLength" json:"fileLength,omitempty"`
-	Weight            *float32               `protobuf:"fixed32,10,opt,name=weight" json:"weight,omitempty"`
-	LastStickerSentTS *int64                 `protobuf:"varint,11,opt,name=lastStickerSentTS" json:"lastStickerSentTS,omitempty"`
-	IsLottie          *bool                  `protobuf:"varint,12,opt,name=isLottie" json:"isLottie,omitempty"`
-	ImageHash         *string                `protobuf:"bytes,13,opt,name=imageHash" json:"imageHash,omitempty"`
-	IsAvatarSticker   *bool                  `protobuf:"varint,14,opt,name=isAvatarSticker" json:"isAvatarSticker,omitempty"`
+	state             protoimpl.MessageState     `protogen:"open.v1"`
+	URL               *string                    `protobuf:"bytes,1,opt,name=URL" json:"URL,omitempty"`
+	FileSHA256        []byte                     `protobuf:"bytes,2,opt,name=fileSHA256" json:"fileSHA256,omitempty"`
+	FileEncSHA256     []byte                     `protobuf:"bytes,3,opt,name=fileEncSHA256" json:"fileEncSHA256,omitempty"`
+	MediaKey          []byte                     `protobuf:"bytes,4,opt,name=mediaKey" json:"mediaKey,omitempty"`
+	Mimetype          *string                    `protobuf:"bytes,5,opt,name=mimetype" json:"mimetype,omitempty"`
+	Height            *uint32                    `protobuf:"varint,6,opt,name=height" json:"height,omitempty"`
+	Width             *uint32                    `protobuf:"varint,7,opt,name=width" json:"width,omitempty"`
+	DirectPath        *string                    `protobuf:"bytes,8,opt,name=directPath" json:"directPath,omitempty"`
+	FileLength        *uint64                    `protobuf:"varint,9,opt,name=fileLength" json:"fileLength,omitempty"`
+	Weight            *float32                   `protobuf:"fixed32,10,opt,name=weight" json:"weight,omitempty"`
+	LastStickerSentTS *int64                     `protobuf:"varint,11,opt,name=lastStickerSentTS" json:"lastStickerSentTS,omitempty"`
+	IsLottie          *bool                      `protobuf:"varint,12,opt,name=isLottie" json:"isLottie,omitempty"`
+	ImageHash         *string                    `protobuf:"bytes,13,opt,name=imageHash" json:"imageHash,omitempty"`
+	IsAvatarSticker   *bool                      `protobuf:"varint,14,opt,name=isAvatarSticker" json:"isAvatarSticker,omitempty"`
+	Audio             *waSyncAction.StickerAudio `protobuf:"bytes,15,opt,name=audio" json:"audio,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -2553,6 +2637,13 @@ func (x *StickerMetadata) GetIsAvatarSticker() bool {
 		return *x.IsAvatarSticker
 	}
 	return false
+}
+
+func (x *StickerMetadata) GetAudio() *waSyncAction.StickerAudio {
+	if x != nil {
+		return x.Audio
+	}
+	return nil
 }
 
 type PastParticipants struct {
@@ -2747,7 +2838,7 @@ var File_waHistorySync_WAWebProtobufsHistorySync_proto protoreflect.FileDescript
 
 const file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc = "" +
 	"\n" +
-	"-waHistorySync/WAWebProtobufsHistorySync.proto\x12\x19WAWebProtobufsHistorySync\x1a*waSyncAction/WAWebProtobufSyncAction.proto\x1a\x1dwaAea/WAWebProtobufsAea.proto\x1a7waChatLockSettings/WAWebProtobufsChatLockSettings.proto\x1a\x1dwaE2E/WAWebProtobufsE2E.proto\x1a\x17waCommon/WACommon.proto\x1a\x1dwaWeb/WAWebProtobufsWeb.proto\"\x87\x0f\n" +
+	"-waHistorySync/WAWebProtobufsHistorySync.proto\x12\x19WAWebProtobufsHistorySync\x1a*waSyncAction/WAWebProtobufSyncAction.proto\x1a\x1dwaAea/WAWebProtobufsAea.proto\x1a7waChatLockSettings/WAWebProtobufsChatLockSettings.proto\x1a\x1dwaE2E/WAWebProtobufsE2E.proto\x1a\x17waCommon/WACommon.proto\x1a\x1dwaWeb/WAWebProtobufsWeb.proto\"\xa1\x0f\n" +
 	"\vHistorySync\x12R\n" +
 	"\bsyncType\x18\x01 \x02(\x0e26.WAWebProtobufsHistorySync.HistorySync.HistorySyncTypeR\bsyncType\x12M\n" +
 	"\rconversations\x18\x02 \x03(\v2'.WAWebProtobufsHistorySync.ConversationR\rconversations\x12M\n" +
@@ -2774,7 +2865,8 @@ const file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc = "" +
 	"\x16inlineContactsProvided\x18\x15 \x01(\bR\x16inlineContactsProvided\x12V\n" +
 	"\x10favoriteStickers\x18\x16 \x03(\v2*.WAWebProtobufsHistorySync.StickerMetadataR\x10favoriteStickers\x12x\n" +
 	"\x1bomittedConversationMetadata\x18\x19 \x01(\v26.WAWebProtobufsHistorySync.OmittedConversationMetadataR\x1bomittedConversationMetadata\x12T\n" +
-	"%omittedConversationMetadataSnapshotID\x18\x1a \x01(\tR%omittedConversationMetadataSnapshotID\"7\n" +
+	"%omittedConversationMetadataSnapshotID\x18\x1a \x01(\tR%omittedConversationMetadataSnapshotID\x12\x18\n" +
+	"\aspieKey\x18\x1b \x01(\fR\aspieKey\"7\n" +
 	"\x12BotAIWaitListState\x12\x0f\n" +
 	"\vIN_WAITLIST\x10\x00\x12\x10\n" +
 	"\fAI_AVAILABLE\x10\x01\"\xae\x01\n" +
@@ -2924,11 +3016,18 @@ const file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc = "" +
 	"\rconversations\x18\x06 \x03(\v2'.WAWebProtobufsHistorySync.ConversationR\rconversations\"U\n" +
 	"\x19IdentityVerificationState\x12\x1a\n" +
 	"\bverified\x18\x01 \x01(\bR\bverified\x12\x1c\n" +
-	"\tactionSeq\x18\x02 \x01(\x04R\tactionSeq\"\\\n" +
+	"\tactionSeq\x18\x02 \x01(\x04R\tactionSeq\"\x90\x02\n" +
 	"\fGroupRootKey\x12\x14\n" +
 	"\x05keyID\x18\x01 \x01(\tR\x05keyID\x12\x18\n" +
 	"\arootKey\x18\x02 \x01(\fR\arootKey\x12\x1c\n" +
-	"\tisCurrent\x18\x03 \x01(\bR\tisCurrent\"G\n" +
+	"\tisCurrent\x18\x03 \x01(\bR\tisCurrent\x12.\n" +
+	"\x12createdTimestampMS\x18\x04 \x01(\x03R\x12createdTimestampMS\x12O\n" +
+	"\tkeySource\x18\x05 \x01(\x0e21.WAWebProtobufsHistorySync.GroupRootKey.KeySourceR\tkeySource\"1\n" +
+	"\tKeySource\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\v\n" +
+	"\aTRUSTED\x10\x01\x12\n" +
+	"\n" +
+	"\x06MEMBER\x10\x02\"G\n" +
 	"\x17PhoneNumberToLIDMapping\x12\x14\n" +
 	"\x05pnJID\x18\x01 \x01(\tR\x05pnJID\x12\x16\n" +
 	"\x06lidJID\x18\x02 \x01(\tR\x06lidJID\"\x93\x01\n" +
@@ -2976,7 +3075,7 @@ const file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc = "" +
 	"\x0edownloadImages\x18\x01 \x01(\bR\x0edownloadImages\x12$\n" +
 	"\rdownloadAudio\x18\x02 \x01(\bR\rdownloadAudio\x12$\n" +
 	"\rdownloadVideo\x18\x03 \x01(\bR\rdownloadVideo\x12,\n" +
-	"\x11downloadDocuments\x18\x04 \x01(\bR\x11downloadDocuments\"\xb9\x03\n" +
+	"\x11downloadDocuments\x18\x04 \x01(\bR\x11downloadDocuments\"\xf6\x03\n" +
 	"\x0fStickerMetadata\x12\x10\n" +
 	"\x03URL\x18\x01 \x01(\tR\x03URL\x12\x1e\n" +
 	"\n" +
@@ -2998,7 +3097,8 @@ const file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc = "" +
 	"\x11lastStickerSentTS\x18\v \x01(\x03R\x11lastStickerSentTS\x12\x1a\n" +
 	"\bisLottie\x18\f \x01(\bR\bisLottie\x12\x1c\n" +
 	"\timageHash\x18\r \x01(\tR\timageHash\x12(\n" +
-	"\x0fisAvatarSticker\x18\x0e \x01(\bR\x0fisAvatarSticker\"\x86\x01\n" +
+	"\x0fisAvatarSticker\x18\x0e \x01(\bR\x0fisAvatarSticker\x12;\n" +
+	"\x05audio\x18\x0f \x01(\v2%.WAWebProtobufSyncAction.StickerAudioR\x05audio\"\x86\x01\n" +
 	"\x10PastParticipants\x12\x1a\n" +
 	"\bgroupJID\x18\x01 \x01(\tR\bgroupJID\x12V\n" +
 	"\x10pastParticipants\x18\x02 \x03(\v2*.WAWebProtobufsHistorySync.PastParticipantR\x10pastParticipants\"D\n" +
@@ -3034,7 +3134,7 @@ func file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDescGZIP() []byte {
 	return file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDescData
 }
 
-var file_waHistorySync_WAWebProtobufsHistorySync_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
+var file_waHistorySync_WAWebProtobufsHistorySync_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
 var file_waHistorySync_WAWebProtobufsHistorySync_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_waHistorySync_WAWebProtobufsHistorySync_proto_goTypes = []any{
 	(MediaVisibility)(0),                        // 0: WAWebProtobufsHistorySync.MediaVisibility
@@ -3046,88 +3146,92 @@ var file_waHistorySync_WAWebProtobufsHistorySync_proto_goTypes = []any{
 	(Account_PnLearnState)(0),                   // 6: WAWebProtobufsHistorySync.Account.PnLearnState
 	(GroupParticipant_Rank)(0),                  // 7: WAWebProtobufsHistorySync.GroupParticipant.Rank
 	(PastParticipant_LeaveReason)(0),            // 8: WAWebProtobufsHistorySync.PastParticipant.LeaveReason
-	(*HistorySync)(nil),                         // 9: WAWebProtobufsHistorySync.HistorySync
-	(*Conversation)(nil),                        // 10: WAWebProtobufsHistorySync.Conversation
-	(*ConversationDraft)(nil),                   // 11: WAWebProtobufsHistorySync.ConversationDraft
-	(*Account)(nil),                             // 12: WAWebProtobufsHistorySync.Account
-	(*GroupParticipant)(nil),                    // 13: WAWebProtobufsHistorySync.GroupParticipant
-	(*PastParticipant)(nil),                     // 14: WAWebProtobufsHistorySync.PastParticipant
-	(*OmittedConversationMetadata)(nil),         // 15: WAWebProtobufsHistorySync.OmittedConversationMetadata
-	(*IdentityVerificationState)(nil),           // 16: WAWebProtobufsHistorySync.IdentityVerificationState
-	(*GroupRootKey)(nil),                        // 17: WAWebProtobufsHistorySync.GroupRootKey
-	(*PhoneNumberToLIDMapping)(nil),             // 18: WAWebProtobufsHistorySync.PhoneNumberToLIDMapping
-	(*InlineContact)(nil),                       // 19: WAWebProtobufsHistorySync.InlineContact
-	(*HistorySyncMsg)(nil),                      // 20: WAWebProtobufsHistorySync.HistorySyncMsg
-	(*Pushname)(nil),                            // 21: WAWebProtobufsHistorySync.Pushname
-	(*WallpaperSettings)(nil),                   // 22: WAWebProtobufsHistorySync.WallpaperSettings
-	(*GlobalSettings)(nil),                      // 23: WAWebProtobufsHistorySync.GlobalSettings
-	(*AutoDownloadSettings)(nil),                // 24: WAWebProtobufsHistorySync.AutoDownloadSettings
-	(*StickerMetadata)(nil),                     // 25: WAWebProtobufsHistorySync.StickerMetadata
-	(*PastParticipants)(nil),                    // 26: WAWebProtobufsHistorySync.PastParticipants
-	(*AvatarUserSettings)(nil),                  // 27: WAWebProtobufsHistorySync.AvatarUserSettings
-	(*NotificationSettings)(nil),                // 28: WAWebProtobufsHistorySync.NotificationSettings
-	(*waWeb.WebMessageInfo)(nil),                // 29: WAWebProtobufsWeb.WebMessageInfo
-	(*waSyncAction.CallLogRecord)(nil),          // 30: WAWebProtobufSyncAction.CallLogRecord
-	(*waE2E.DisappearingMode)(nil),              // 31: WAWebProtobufsE2E.DisappearingMode
-	(waCommon.LimitSharing_Trigger)(0),          // 32: WACommon.LimitSharing.Trigger
-	(*waCommon.ACP2Setting)(nil),                // 33: WACommon.ACP2Setting
-	(waAea.NonE2EEAttestation_AccountType)(0),   // 34: WAWebProtobufsAea.NonE2EEAttestation.AccountType
-	(*waE2E.Message)(nil),                       // 35: WAWebProtobufsE2E.Message
-	(*waE2E.MemberLabel)(nil),                   // 36: WAWebProtobufsE2E.MemberLabel
-	(*waChatLockSettings.ChatLockSettings)(nil), // 37: WAWebProtobufsChatLockSettings.ChatLockSettings
+	(GroupRootKey_KeySource)(0),                 // 9: WAWebProtobufsHistorySync.GroupRootKey.KeySource
+	(*HistorySync)(nil),                         // 10: WAWebProtobufsHistorySync.HistorySync
+	(*Conversation)(nil),                        // 11: WAWebProtobufsHistorySync.Conversation
+	(*ConversationDraft)(nil),                   // 12: WAWebProtobufsHistorySync.ConversationDraft
+	(*Account)(nil),                             // 13: WAWebProtobufsHistorySync.Account
+	(*GroupParticipant)(nil),                    // 14: WAWebProtobufsHistorySync.GroupParticipant
+	(*PastParticipant)(nil),                     // 15: WAWebProtobufsHistorySync.PastParticipant
+	(*OmittedConversationMetadata)(nil),         // 16: WAWebProtobufsHistorySync.OmittedConversationMetadata
+	(*IdentityVerificationState)(nil),           // 17: WAWebProtobufsHistorySync.IdentityVerificationState
+	(*GroupRootKey)(nil),                        // 18: WAWebProtobufsHistorySync.GroupRootKey
+	(*PhoneNumberToLIDMapping)(nil),             // 19: WAWebProtobufsHistorySync.PhoneNumberToLIDMapping
+	(*InlineContact)(nil),                       // 20: WAWebProtobufsHistorySync.InlineContact
+	(*HistorySyncMsg)(nil),                      // 21: WAWebProtobufsHistorySync.HistorySyncMsg
+	(*Pushname)(nil),                            // 22: WAWebProtobufsHistorySync.Pushname
+	(*WallpaperSettings)(nil),                   // 23: WAWebProtobufsHistorySync.WallpaperSettings
+	(*GlobalSettings)(nil),                      // 24: WAWebProtobufsHistorySync.GlobalSettings
+	(*AutoDownloadSettings)(nil),                // 25: WAWebProtobufsHistorySync.AutoDownloadSettings
+	(*StickerMetadata)(nil),                     // 26: WAWebProtobufsHistorySync.StickerMetadata
+	(*PastParticipants)(nil),                    // 27: WAWebProtobufsHistorySync.PastParticipants
+	(*AvatarUserSettings)(nil),                  // 28: WAWebProtobufsHistorySync.AvatarUserSettings
+	(*NotificationSettings)(nil),                // 29: WAWebProtobufsHistorySync.NotificationSettings
+	(*waWeb.WebMessageInfo)(nil),                // 30: WAWebProtobufsWeb.WebMessageInfo
+	(*waSyncAction.CallLogRecord)(nil),          // 31: WAWebProtobufSyncAction.CallLogRecord
+	(*waE2E.DisappearingMode)(nil),              // 32: WAWebProtobufsE2E.DisappearingMode
+	(waCommon.LimitSharing_Trigger)(0),          // 33: WACommon.LimitSharing.Trigger
+	(*waCommon.ACP2Setting)(nil),                // 34: WACommon.ACP2Setting
+	(waAea.NonE2EEAttestation_AccountType)(0),   // 35: WAWebProtobufsAea.NonE2EEAttestation.AccountType
+	(*waE2E.Message)(nil),                       // 36: WAWebProtobufsE2E.Message
+	(*waE2E.MemberLabel)(nil),                   // 37: WAWebProtobufsE2E.MemberLabel
+	(*waChatLockSettings.ChatLockSettings)(nil), // 38: WAWebProtobufsChatLockSettings.ChatLockSettings
+	(*waSyncAction.StickerAudio)(nil),           // 39: WAWebProtobufSyncAction.StickerAudio
 }
 var file_waHistorySync_WAWebProtobufsHistorySync_proto_depIdxs = []int32{
 	3,  // 0: WAWebProtobufsHistorySync.HistorySync.syncType:type_name -> WAWebProtobufsHistorySync.HistorySync.HistorySyncType
-	10, // 1: WAWebProtobufsHistorySync.HistorySync.conversations:type_name -> WAWebProtobufsHistorySync.Conversation
-	29, // 2: WAWebProtobufsHistorySync.HistorySync.statusV3Messages:type_name -> WAWebProtobufsWeb.WebMessageInfo
-	21, // 3: WAWebProtobufsHistorySync.HistorySync.pushnames:type_name -> WAWebProtobufsHistorySync.Pushname
-	23, // 4: WAWebProtobufsHistorySync.HistorySync.globalSettings:type_name -> WAWebProtobufsHistorySync.GlobalSettings
-	25, // 5: WAWebProtobufsHistorySync.HistorySync.recentStickers:type_name -> WAWebProtobufsHistorySync.StickerMetadata
-	26, // 6: WAWebProtobufsHistorySync.HistorySync.pastParticipants:type_name -> WAWebProtobufsHistorySync.PastParticipants
-	30, // 7: WAWebProtobufsHistorySync.HistorySync.callLogRecords:type_name -> WAWebProtobufSyncAction.CallLogRecord
+	11, // 1: WAWebProtobufsHistorySync.HistorySync.conversations:type_name -> WAWebProtobufsHistorySync.Conversation
+	30, // 2: WAWebProtobufsHistorySync.HistorySync.statusV3Messages:type_name -> WAWebProtobufsWeb.WebMessageInfo
+	22, // 3: WAWebProtobufsHistorySync.HistorySync.pushnames:type_name -> WAWebProtobufsHistorySync.Pushname
+	24, // 4: WAWebProtobufsHistorySync.HistorySync.globalSettings:type_name -> WAWebProtobufsHistorySync.GlobalSettings
+	26, // 5: WAWebProtobufsHistorySync.HistorySync.recentStickers:type_name -> WAWebProtobufsHistorySync.StickerMetadata
+	27, // 6: WAWebProtobufsHistorySync.HistorySync.pastParticipants:type_name -> WAWebProtobufsHistorySync.PastParticipants
+	31, // 7: WAWebProtobufsHistorySync.HistorySync.callLogRecords:type_name -> WAWebProtobufSyncAction.CallLogRecord
 	2,  // 8: WAWebProtobufsHistorySync.HistorySync.aiWaitListState:type_name -> WAWebProtobufsHistorySync.HistorySync.BotAIWaitListState
-	18, // 9: WAWebProtobufsHistorySync.HistorySync.phoneNumberToLidMappings:type_name -> WAWebProtobufsHistorySync.PhoneNumberToLIDMapping
-	12, // 10: WAWebProtobufsHistorySync.HistorySync.accounts:type_name -> WAWebProtobufsHistorySync.Account
-	19, // 11: WAWebProtobufsHistorySync.HistorySync.inlineContacts:type_name -> WAWebProtobufsHistorySync.InlineContact
-	25, // 12: WAWebProtobufsHistorySync.HistorySync.favoriteStickers:type_name -> WAWebProtobufsHistorySync.StickerMetadata
-	15, // 13: WAWebProtobufsHistorySync.HistorySync.omittedConversationMetadata:type_name -> WAWebProtobufsHistorySync.OmittedConversationMetadata
-	20, // 14: WAWebProtobufsHistorySync.Conversation.messages:type_name -> WAWebProtobufsHistorySync.HistorySyncMsg
+	19, // 9: WAWebProtobufsHistorySync.HistorySync.phoneNumberToLidMappings:type_name -> WAWebProtobufsHistorySync.PhoneNumberToLIDMapping
+	13, // 10: WAWebProtobufsHistorySync.HistorySync.accounts:type_name -> WAWebProtobufsHistorySync.Account
+	20, // 11: WAWebProtobufsHistorySync.HistorySync.inlineContacts:type_name -> WAWebProtobufsHistorySync.InlineContact
+	26, // 12: WAWebProtobufsHistorySync.HistorySync.favoriteStickers:type_name -> WAWebProtobufsHistorySync.StickerMetadata
+	16, // 13: WAWebProtobufsHistorySync.HistorySync.omittedConversationMetadata:type_name -> WAWebProtobufsHistorySync.OmittedConversationMetadata
+	21, // 14: WAWebProtobufsHistorySync.Conversation.messages:type_name -> WAWebProtobufsHistorySync.HistorySyncMsg
 	5,  // 15: WAWebProtobufsHistorySync.Conversation.endOfHistoryTransferType:type_name -> WAWebProtobufsHistorySync.Conversation.EndOfHistoryTransferType
-	31, // 16: WAWebProtobufsHistorySync.Conversation.disappearingMode:type_name -> WAWebProtobufsE2E.DisappearingMode
-	13, // 17: WAWebProtobufsHistorySync.Conversation.participant:type_name -> WAWebProtobufsHistorySync.GroupParticipant
-	22, // 18: WAWebProtobufsHistorySync.Conversation.wallpaper:type_name -> WAWebProtobufsHistorySync.WallpaperSettings
+	32, // 16: WAWebProtobufsHistorySync.Conversation.disappearingMode:type_name -> WAWebProtobufsE2E.DisappearingMode
+	14, // 17: WAWebProtobufsHistorySync.Conversation.participant:type_name -> WAWebProtobufsHistorySync.GroupParticipant
+	23, // 18: WAWebProtobufsHistorySync.Conversation.wallpaper:type_name -> WAWebProtobufsHistorySync.WallpaperSettings
 	0,  // 19: WAWebProtobufsHistorySync.Conversation.mediaVisibility:type_name -> WAWebProtobufsHistorySync.MediaVisibility
 	1,  // 20: WAWebProtobufsHistorySync.Conversation.systemMessageToInsert:type_name -> WAWebProtobufsHistorySync.PrivacySystemMessage
-	32, // 21: WAWebProtobufsHistorySync.Conversation.limitSharingTrigger:type_name -> WACommon.LimitSharing.Trigger
+	33, // 21: WAWebProtobufsHistorySync.Conversation.limitSharingTrigger:type_name -> WACommon.LimitSharing.Trigger
 	4,  // 22: WAWebProtobufsHistorySync.Conversation.appealStatus:type_name -> WAWebProtobufsHistorySync.Conversation.GroupAppealStatus
-	16, // 23: WAWebProtobufsHistorySync.Conversation.identityVerification:type_name -> WAWebProtobufsHistorySync.IdentityVerificationState
-	33, // 24: WAWebProtobufsHistorySync.Conversation.acp2Setting:type_name -> WACommon.ACP2Setting
-	17, // 25: WAWebProtobufsHistorySync.Conversation.groupRootKeys:type_name -> WAWebProtobufsHistorySync.GroupRootKey
-	34, // 26: WAWebProtobufsHistorySync.Conversation.contactAccountEncryptionAttestationType:type_name -> WAWebProtobufsAea.NonE2EEAttestation.AccountType
-	11, // 27: WAWebProtobufsHistorySync.Conversation.draft:type_name -> WAWebProtobufsHistorySync.ConversationDraft
-	35, // 28: WAWebProtobufsHistorySync.ConversationDraft.content:type_name -> WAWebProtobufsE2E.Message
+	17, // 23: WAWebProtobufsHistorySync.Conversation.identityVerification:type_name -> WAWebProtobufsHistorySync.IdentityVerificationState
+	34, // 24: WAWebProtobufsHistorySync.Conversation.acp2Setting:type_name -> WACommon.ACP2Setting
+	18, // 25: WAWebProtobufsHistorySync.Conversation.groupRootKeys:type_name -> WAWebProtobufsHistorySync.GroupRootKey
+	35, // 26: WAWebProtobufsHistorySync.Conversation.contactAccountEncryptionAttestationType:type_name -> WAWebProtobufsAea.NonE2EEAttestation.AccountType
+	12, // 27: WAWebProtobufsHistorySync.Conversation.draft:type_name -> WAWebProtobufsHistorySync.ConversationDraft
+	36, // 28: WAWebProtobufsHistorySync.ConversationDraft.content:type_name -> WAWebProtobufsE2E.Message
 	6,  // 29: WAWebProtobufsHistorySync.Account.pnLearnState:type_name -> WAWebProtobufsHistorySync.Account.PnLearnState
 	7,  // 30: WAWebProtobufsHistorySync.GroupParticipant.rank:type_name -> WAWebProtobufsHistorySync.GroupParticipant.Rank
-	36, // 31: WAWebProtobufsHistorySync.GroupParticipant.memberLabel:type_name -> WAWebProtobufsE2E.MemberLabel
+	37, // 31: WAWebProtobufsHistorySync.GroupParticipant.memberLabel:type_name -> WAWebProtobufsE2E.MemberLabel
 	8,  // 32: WAWebProtobufsHistorySync.PastParticipant.leaveReason:type_name -> WAWebProtobufsHistorySync.PastParticipant.LeaveReason
-	10, // 33: WAWebProtobufsHistorySync.OmittedConversationMetadata.conversations:type_name -> WAWebProtobufsHistorySync.Conversation
-	29, // 34: WAWebProtobufsHistorySync.HistorySyncMsg.message:type_name -> WAWebProtobufsWeb.WebMessageInfo
-	22, // 35: WAWebProtobufsHistorySync.GlobalSettings.lightThemeWallpaper:type_name -> WAWebProtobufsHistorySync.WallpaperSettings
-	0,  // 36: WAWebProtobufsHistorySync.GlobalSettings.mediaVisibility:type_name -> WAWebProtobufsHistorySync.MediaVisibility
-	22, // 37: WAWebProtobufsHistorySync.GlobalSettings.darkThemeWallpaper:type_name -> WAWebProtobufsHistorySync.WallpaperSettings
-	24, // 38: WAWebProtobufsHistorySync.GlobalSettings.autoDownloadWiFi:type_name -> WAWebProtobufsHistorySync.AutoDownloadSettings
-	24, // 39: WAWebProtobufsHistorySync.GlobalSettings.autoDownloadCellular:type_name -> WAWebProtobufsHistorySync.AutoDownloadSettings
-	24, // 40: WAWebProtobufsHistorySync.GlobalSettings.autoDownloadRoaming:type_name -> WAWebProtobufsHistorySync.AutoDownloadSettings
-	27, // 41: WAWebProtobufsHistorySync.GlobalSettings.avatarUserSettings:type_name -> WAWebProtobufsHistorySync.AvatarUserSettings
-	28, // 42: WAWebProtobufsHistorySync.GlobalSettings.individualNotificationSettings:type_name -> WAWebProtobufsHistorySync.NotificationSettings
-	28, // 43: WAWebProtobufsHistorySync.GlobalSettings.groupNotificationSettings:type_name -> WAWebProtobufsHistorySync.NotificationSettings
-	37, // 44: WAWebProtobufsHistorySync.GlobalSettings.chatLockSettings:type_name -> WAWebProtobufsChatLockSettings.ChatLockSettings
-	14, // 45: WAWebProtobufsHistorySync.PastParticipants.pastParticipants:type_name -> WAWebProtobufsHistorySync.PastParticipant
-	46, // [46:46] is the sub-list for method output_type
-	46, // [46:46] is the sub-list for method input_type
-	46, // [46:46] is the sub-list for extension type_name
-	46, // [46:46] is the sub-list for extension extendee
-	0,  // [0:46] is the sub-list for field type_name
+	11, // 33: WAWebProtobufsHistorySync.OmittedConversationMetadata.conversations:type_name -> WAWebProtobufsHistorySync.Conversation
+	9,  // 34: WAWebProtobufsHistorySync.GroupRootKey.keySource:type_name -> WAWebProtobufsHistorySync.GroupRootKey.KeySource
+	30, // 35: WAWebProtobufsHistorySync.HistorySyncMsg.message:type_name -> WAWebProtobufsWeb.WebMessageInfo
+	23, // 36: WAWebProtobufsHistorySync.GlobalSettings.lightThemeWallpaper:type_name -> WAWebProtobufsHistorySync.WallpaperSettings
+	0,  // 37: WAWebProtobufsHistorySync.GlobalSettings.mediaVisibility:type_name -> WAWebProtobufsHistorySync.MediaVisibility
+	23, // 38: WAWebProtobufsHistorySync.GlobalSettings.darkThemeWallpaper:type_name -> WAWebProtobufsHistorySync.WallpaperSettings
+	25, // 39: WAWebProtobufsHistorySync.GlobalSettings.autoDownloadWiFi:type_name -> WAWebProtobufsHistorySync.AutoDownloadSettings
+	25, // 40: WAWebProtobufsHistorySync.GlobalSettings.autoDownloadCellular:type_name -> WAWebProtobufsHistorySync.AutoDownloadSettings
+	25, // 41: WAWebProtobufsHistorySync.GlobalSettings.autoDownloadRoaming:type_name -> WAWebProtobufsHistorySync.AutoDownloadSettings
+	28, // 42: WAWebProtobufsHistorySync.GlobalSettings.avatarUserSettings:type_name -> WAWebProtobufsHistorySync.AvatarUserSettings
+	29, // 43: WAWebProtobufsHistorySync.GlobalSettings.individualNotificationSettings:type_name -> WAWebProtobufsHistorySync.NotificationSettings
+	29, // 44: WAWebProtobufsHistorySync.GlobalSettings.groupNotificationSettings:type_name -> WAWebProtobufsHistorySync.NotificationSettings
+	38, // 45: WAWebProtobufsHistorySync.GlobalSettings.chatLockSettings:type_name -> WAWebProtobufsChatLockSettings.ChatLockSettings
+	39, // 46: WAWebProtobufsHistorySync.StickerMetadata.audio:type_name -> WAWebProtobufSyncAction.StickerAudio
+	15, // 47: WAWebProtobufsHistorySync.PastParticipants.pastParticipants:type_name -> WAWebProtobufsHistorySync.PastParticipant
+	48, // [48:48] is the sub-list for method output_type
+	48, // [48:48] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_waHistorySync_WAWebProtobufsHistorySync_proto_init() }
@@ -3140,7 +3244,7 @@ func file_waHistorySync_WAWebProtobufsHistorySync_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc), len(file_waHistorySync_WAWebProtobufsHistorySync_proto_rawDesc)),
-			NumEnums:      9,
+			NumEnums:      10,
 			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -78,6 +78,18 @@ message DeviceCapabilities {
 		optional bool proCompanionSupportEnabled = 6;
 	}
 
+	message RecentConversationsOnDemand {
+		optional bool supported = 1;
+	}
+
+	message AiMuseJarvisGzip {
+		optional uint32 supportVersion = 1;
+	}
+
+	message DraftSync {
+		optional uint32 version = 1;
+	}
+
 	message LIDMigration {
 		optional uint64 chatDbMigrationTimestamp = 1;
 	}
@@ -96,4 +108,7 @@ message DeviceCapabilities {
 	optional HostWriteMutationSupport hostWriteMutationSupport = 12;
 	optional BizAiWebOnboarding bizAiWebOnboarding = 13;
 	optional PhoneNumberSharing phoneNumberSharing = 14;
+	optional RecentConversationsOnDemand recentConversationsOnDemand = 15;
+	optional AiMuseJarvisGzip aiMuseJarvisGzip = 16;
+	optional DraftSync draftSync = 17;
 }

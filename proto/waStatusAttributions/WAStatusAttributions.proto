@@ -24,6 +24,8 @@ message StatusAttribution {
 		optional string templateID = 1;
 		optional string templateName = 2;
 		optional string thumbnailURL = 3;
+		optional bool isAiGenerated = 4;
+		optional string categoryID = 5;
 	}
 
 	message AiCreatedAttribution {
@@ -41,6 +43,7 @@ message StatusAttribution {
 			RAY_BAN_META_GLASSES = 1;
 			OAKLEY_META_GLASSES = 2;
 			HYPERNOVA_GLASSES = 3;
+			META_GLASSES = 4;
 		}
 
 		optional Source source = 1;

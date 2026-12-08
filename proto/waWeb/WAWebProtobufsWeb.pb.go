@@ -359,6 +359,7 @@ const (
 	WebMessageInfo_POLL_ADDED_OPTION_REMOVED                                WebMessageInfo_StubType = 291
 	WebMessageInfo_POLL_OPTION_ADDED                                        WebMessageInfo_StubType = 292
 	WebMessageInfo_GROUP_CUSTOM_REACTIONS                                   WebMessageInfo_StubType = 293
+	WebMessageInfo_SCHEDULED_MESSAGE_DELETED                                WebMessageInfo_StubType = 294
 )
 
 // Enum value maps for WebMessageInfo_StubType.
@@ -633,6 +634,7 @@ var (
 		291: "POLL_ADDED_OPTION_REMOVED",
 		292: "POLL_OPTION_ADDED",
 		293: "GROUP_CUSTOM_REACTIONS",
+		294: "SCHEDULED_MESSAGE_DELETED",
 	}
 	WebMessageInfo_StubType_value = map[string]int32{
 		"UNKNOWN":                                                  0,
@@ -904,6 +906,7 @@ var (
 		"POLL_ADDED_OPTION_REMOVED":                                291,
 		"POLL_OPTION_ADDED":                                        292,
 		"GROUP_CUSTOM_REACTIONS":                                   293,
+		"SCHEDULED_MESSAGE_DELETED":                                294,
 	}
 )
 
@@ -4857,7 +4860,7 @@ var File_waWeb_WAWebProtobufsWeb_proto protoreflect.FileDescriptor
 
 const file_waWeb_WAWebProtobufsWeb_proto_rawDesc = "" +
 	"\n" +
-	"\x1dwaWeb/WAWebProtobufsWeb.proto\x12\x11WAWebProtobufsWeb\x1a\x1dwaE2E/WAWebProtobufsE2E.proto\x1a\x17waCommon/WACommon.proto\"\xf3j\n" +
+	"\x1dwaWeb/WAWebProtobufsWeb.proto\x12\x11WAWebProtobufsWeb\x1a\x1dwaE2E/WAWebProtobufsE2E.proto\x1a\x17waCommon/WACommon.proto\"\x93k\n" +
 	"\x0eWebMessageInfo\x12&\n" +
 	"\x03key\x18\x01 \x02(\v2\x14.WACommon.MessageKeyR\x03key\x124\n" +
 	"\amessage\x18\x02 \x01(\v2\x1a.WAWebProtobufsE2E.MessageR\amessage\x12*\n" +
@@ -4944,7 +4947,7 @@ const file_waWeb_WAWebProtobufsWeb_proto_rawDesc = "" +
 	"\x02FB\x10\x02\x12\a\n" +
 	"\x03BSP\x10\x01\x12\x0e\n" +
 	"\n" +
-	"BSP_AND_FB\x10\x03\"\xf8F\n" +
+	"BSP_AND_FB\x10\x03\"\x98G\n" +
 	"\bStubType\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\n" +
 	"\n" +
@@ -5218,7 +5221,8 @@ const file_waWeb_WAWebProtobufsWeb_proto_rawDesc = "" +
 	"\x14POLL_OPTIONS_REMOVED\x10\xa2\x02\x12\x1e\n" +
 	"\x19POLL_ADDED_OPTION_REMOVED\x10\xa3\x02\x12\x16\n" +
 	"\x11POLL_OPTION_ADDED\x10\xa4\x02\x12\x1b\n" +
-	"\x16GROUP_CUSTOM_REACTIONS\x10\xa5\x02\"X\n" +
+	"\x16GROUP_CUSTOM_REACTIONS\x10\xa5\x02\x12\x1e\n" +
+	"\x19SCHEDULED_MESSAGE_DELETED\x10\xa6\x02\"X\n" +
 	"\x06Status\x12\t\n" +
 	"\x05ERROR\x10\x00\x12\v\n" +
 	"\aPENDING\x10\x01\x12\x0e\n" +

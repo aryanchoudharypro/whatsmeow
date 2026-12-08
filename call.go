@@ -35,7 +35,7 @@ func (cli *Client) handleCallEvent(ctx context.Context, node *waBinary.Node) {
 	} else if isReceiptedCallAction(children[0].Tag) {
 		cli.sendCallReceipt(ctx, node, &children[0])
 	} else {
-		defer cli.maybeDeferredAck(ctx, node)()
+		defer cli.maybeDeferredAck(ctx, typedCallAckNode(node, children[0].Tag))()
 	}
 	ag := node.AttrGetter()
 	child := children[0]
@@ -588,4 +588,22 @@ func (cli *Client) sendCallReceipt(ctx context.Context, node, action *waBinary.N
 	if err != nil {
 		cli.Log.Warnf("Failed to send %s call receipt, call_id: %s: %v", action.Tag, callID, err)
 	}
+}
+
+// typedCallAckNode returns node with its type set to the call action's tag, so
+// its ack reads <ack class="call" type="<action>">, as WA Web acks every call
+// action it does not answer with a receipt.
+func typedCallAckNode(node *waBinary.Node, action string) *waBinary.Node {
+	// Source of truth: WA Web WAWebHandleVoipCall (bundle 2.3000.1054751086) buildCallAck: <ack to id class="call" type=payloadTag>
+	if _, ok := node.Attrs["type"]; ok || action == "" {
+		return node
+	}
+	attrs := make(waBinary.Attrs, len(node.Attrs)+1)
+	for k, v := range node.Attrs {
+		attrs[k] = v
+	}
+	attrs["type"] = action
+	typed := *node
+	typed.Attrs = attrs
+	return &typed
 }

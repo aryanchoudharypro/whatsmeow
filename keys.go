@@ -60,6 +60,9 @@ func (cli *Client) encryptCallKeyForDevices(ctx context.Context, devices []types
 	return keys, deviceIdentity, nil
 }
 
+// errCallKeyDecrypt marks a call key the Signal session could not open.
+var errCallKeyDecrypt = errors.New("whatsmeow: decrypt call key")
+
 // decryptIncomingCallKey decrypts the callKey carried in an incoming call offer.
 //
 // NOT VALIDATED: exercised by the live call E2E; unit-covered only for the
@@ -82,7 +85,7 @@ func (cli *Client) decryptIncomingCallKey(ctx context.Context, offer *events.Cal
 	isPreKey := enc.AttrGetter().String("type") == "pkmsg"
 	pt, _, err := cli.decryptDM(ctx, enc, offer.From, isPreKey, offer.Timestamp)
 	if err != nil {
-		return nil, fmt.Errorf("whatsmeow: decrypt call key: %w", err)
+		return nil, fmt.Errorf("%w: %w", errCallKeyDecrypt, err)
 	}
 	var msg waE2E.Message
 	if err = proto.Unmarshal(pt, &msg); err != nil {

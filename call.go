@@ -9,7 +9,12 @@ package whatsmeow
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
+	"errors"
+	"strconv"
 	"time"
+
+	"go.mau.fi/libsignal/signalerror"
 
 	waBinary "go.mau.fi/whatsmeow/binary"
 	"go.mau.fi/whatsmeow/types"
@@ -159,6 +164,9 @@ func (cli *Client) onCallOffer(ctx context.Context, child *waBinary.Node, meta t
 		callKey, err = cli.decryptIncomingCallKey(ctx, &events.CallOffer{BasicCallMeta: meta, CallRemoteMeta: remote, Data: child})
 		if err != nil {
 			cli.Log.Warnf("Failed to decrypt call key, call_id: %s: %v", meta.CallID, err)
+			if errors.Is(err, errCallKeyDecrypt) && !errors.Is(err, signalerror.ErrOldCounter) && !meta.Offline && !meta.OfferExpired(false) {
+				cli.rejectCallWithReasonEnc(ctx, meta, child)
+			}
 			return
 		}
 	}
@@ -606,4 +614,44 @@ func typedCallAckNode(node *waBinary.Node, action string) *waBinary.Node {
 	typed := *node
 	typed.Attrs = attrs
 	return &typed
+}
+
+// maxCallEncRetries is the last count an enc reject is sent with; WA Web
+// stops there ("rejectCallWithReasonEnc max retry").
+const maxCallEncRetries = 5
+
+// rejectCallWithReasonEnc tells the caller's device that its offer could not
+// be decrypted, so it rebuilds our Signal session and sends the offer again:
+// <reject call-id call-creator count reason="enc"><registration/></reject>,
+// count being the offer's enc count plus one.
+func (cli *Client) rejectCallWithReasonEnc(ctx context.Context, meta types.BasicCallMeta, offer *waBinary.Node) {
+	// Source of truth: WA Web WAWebVoipRejectCallWithReasonEnc (bundle 2.3000.1054751086): count = enc count + 1, ENC_RETRY_RECEIPT_ATTRS.SINGLE_PARTICIPANT, registrationId; WAWebHandleVoipCall stops at 5.
+	enc, ok := offer.GetOptionalChildByTag("enc")
+	if !ok || cli.Store == nil {
+		return
+	}
+	count := enc.AttrGetter().OptionalInt("count") + 1
+	if count > maxCallEncRetries {
+		cli.Log.Warnf("Not asking for call offer %s again: retry count %d reached", meta.CallID, count)
+		return
+	}
+	registration := make([]byte, 4)
+	binary.BigEndian.PutUint32(registration, cli.Store.RegistrationID)
+	err := cli.sendNode(ctx, waBinary.Node{
+		Tag:   "call",
+		Attrs: waBinary.Attrs{"to": meta.From, "id": cli.GenerateMessageID()},
+		Content: []waBinary.Node{{
+			Tag: "reject",
+			Attrs: waBinary.Attrs{
+				"call-id": meta.CallID, "call-creator": meta.CallCreator,
+				"count": strconv.Itoa(count), "reason": "enc",
+			},
+			Content: []waBinary.Node{{Tag: "registration", Content: registration}},
+		}},
+	})
+	if err != nil {
+		cli.Log.Warnf("Failed to send enc reject for call %s: %v", meta.CallID, err)
+		return
+	}
+	cli.Log.Infof("Asked %s to send call offer %s again (count %d)", meta.From, meta.CallID, count)
 }

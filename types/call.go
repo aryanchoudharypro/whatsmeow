@@ -25,18 +25,26 @@ type BasicCallMeta struct {
 	Queued time.Duration
 }
 
-// OfferExpired reports whether an offer waited in the server queue past the
-// point where WhatsApp's call engine stops ringing it and logs a missed call
-// instead (wa_call_is_offer_expired: 45 s for a group call, else the caller
-// timeout, 90 s by default).
+// OfferExpired reports whether an offer waited in the server queue long enough
+// that WhatsApp Web no longer rings it and logs a missed call instead. WA Web's
+// isFreshIncomingOffer rings an offer only while e (seconds queued) is under
+// 30, before its call engine's own expiry (wa_call_is_offer_expired: 45 s for a
+// group call, else the 90 s caller timeout) is ever reached. An e shaped like a
+// Unix timestamp is never read as an age, so a misread can't drop a live call.
+// The group argument is kept for callers; WA Web's 30 s applies to both.
 func (meta BasicCallMeta) OfferExpired(group bool) bool {
+	// Source of truth: WA Web WAWebVoipIncomingOfferRoute isFreshIncomingOffer (is_call_ended !== true && e < 3e4 ms)
 	// Source of truth: WA Web VoIP wasm rEjXwUYzMaj wa_call_is_offer_expired (func 13722, message_utils.cc)
-	limit := 90 * time.Second
-	if group {
-		limit = 45 * time.Second
+	_ = group
+	if meta.Queued >= offerQueuedTimestampFloor {
+		return false
 	}
-	return meta.Queued >= limit
+	return meta.Queued >= 30*time.Second
 }
+
+// offerQueuedTimestampFloor is a queued time no offline queue reaches (about 3
+// years); an e at or past it is a Unix timestamp, not seconds queued.
+const offerQueuedTimestampFloor = 100_000_000 * time.Second
 
 type CallRemoteMeta struct {
 	RemotePlatform string

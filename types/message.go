@@ -106,6 +106,11 @@ type MsgMetaInfo struct {
 	// ScheduledMessage is set when the stanza's <meta> has
 	// type="scheduled_message".
 	ScheduledMessage *ScheduledMessageMeta
+
+	// StatusMentioned is the status_mentioned="true" the server puts on a
+	// status update that privately mentions this user (WA Web reads it in
+	// WAWebHandleMsgParser for the status viewer's "Mentioned you").
+	StatusMentioned bool
 }
 
 // ScheduledMessageMeta is what a <meta type="scheduled_message" st="...">

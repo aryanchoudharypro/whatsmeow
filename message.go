@@ -217,6 +217,7 @@ func (cli *Client) parseMsgMetaInfo(node waBinary.Node) (metaInfo types.MsgMetaI
 	}
 	metaInfo.ThreadMessageID = types.MessageID(ag.OptionalString("thread_msg_id"))
 	metaInfo.ThreadMessageSenderJID = ag.OptionalJIDOrEmpty("thread_msg_sender_jid")
+	metaInfo.StatusMentioned = ag.OptionalString("status_mentioned") == "true"
 	if ag.OptionalString("type") == ScheduledMessageMetaType {
 		metaInfo.ScheduledMessage, err = parseScheduledMessageMeta(metaNode)
 		if err != nil {

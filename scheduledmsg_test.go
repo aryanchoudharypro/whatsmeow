@@ -377,3 +377,15 @@ func TestScheduledMessageMexNotifications(t *testing.T) {
 		t.Fatalf("post %#v", got[2])
 	}
 }
+
+func TestParseStatusMentionedMeta(t *testing.T) {
+	cli := scheduledTestClient()
+	meta, err := cli.parseMsgMetaInfo(waBinary.Node{Tag: "meta", Attrs: waBinary.Attrs{"status_mentioned": "true"}})
+	if err != nil || !meta.StatusMentioned {
+		t.Fatalf("status_mentioned not read: %+v %v", meta, err)
+	}
+	meta, _ = cli.parseMsgMetaInfo(waBinary.Node{Tag: "meta", Attrs: waBinary.Attrs{"status_setting": "contacts"}})
+	if meta.StatusMentioned {
+		t.Fatal("status_mentioned set without the attribute")
+	}
+}

@@ -2392,25 +2392,25 @@ func (PatchDebugData_Platform) EnumDescriptor() ([]byte, []int) {
 type BusinessFolderChatPreferenceAction_BusinessFolderChatPreference int32
 
 const (
-	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN   BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 0
-	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 1
-	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX     BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 2
-	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS  BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 3
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN  BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 0
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_NONE     BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 1
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX    BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 2
+	BusinessFolderChatPreferenceAction_BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS BusinessFolderChatPreferenceAction_BusinessFolderChatPreference = 3
 )
 
 // Enum value maps for BusinessFolderChatPreferenceAction_BusinessFolderChatPreference.
 var (
 	BusinessFolderChatPreferenceAction_BusinessFolderChatPreference_name = map[int32]string{
 		0: "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN",
-		1: "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC",
+		1: "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE",
 		2: "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX",
 		3: "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS",
 	}
 	BusinessFolderChatPreferenceAction_BusinessFolderChatPreference_value = map[string]int32{
-		"BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN":   0,
-		"BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC": 1,
-		"BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX":     2,
-		"BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS":  3,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN":  0,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":     1,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX":    2,
+		"BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS": 3,
 	}
 )
 
@@ -10337,14 +10337,14 @@ const file_waSyncAction_WAWebProtobufSyncAction_proto_rawDesc = "" +
 	"\x05index\x18\x01 \x01(\fR\x05index\x12>\n" +
 	"\x05value\x18\x02 \x01(\v2(.WAWebProtobufSyncAction.SyncActionValueR\x05value\x12\x18\n" +
 	"\apadding\x18\x03 \x01(\fR\apadding\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x05R\aversion\"\xf4\x02\n" +
+	"\aversion\x18\x04 \x01(\x05R\aversion\"\xef\x02\n" +
 	"\"BusinessFolderChatPreferenceAction\x12x\n" +
 	"\n" +
 	"preference\x18\x01 \x01(\x0e2X.WAWebProtobufSyncAction.BusinessFolderChatPreferenceAction.BusinessFolderChatPreferenceR\n" +
-	"preference\"\xd3\x01\n" +
+	"preference\"\xce\x01\n" +
 	"\x1cBusinessFolderChatPreference\x12+\n" +
-	"'BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN\x10\x00\x12-\n" +
-	")BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC\x10\x01\x12)\n" +
+	"'BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN\x10\x00\x12(\n" +
+	"$BUSINESS_FOLDER_CHAT_PREFERENCE_NONE\x10\x01\x12)\n" +
 	"%BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX\x10\x02\x12,\n" +
 	"(BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS\x10\x03\"\xc2\x02\n" +
 	"\fStickerAudio\x12\x10\n" +

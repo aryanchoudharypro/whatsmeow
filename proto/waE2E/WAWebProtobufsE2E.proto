@@ -2602,6 +2602,12 @@ message Chat {
 }
 
 message Call {
+	message ReasonForCalling {
+		optional string callID = 1;
+		optional uint32 revision = 2;
+		optional string reason = 3;
+	}
+
 	optional bytes callKey = 1;
 	optional string conversionSource = 2;
 	optional bytes conversionData = 3;
@@ -2614,6 +2620,7 @@ message Call {
 	optional MessageContextInfo messageContextInfo = 10;
 	optional uint32 callEntryPoint = 11;
 	optional string callReason = 12;
+	optional ReasonForCalling reasonForCalling = 13;
 }
 
 message AudioMessage {

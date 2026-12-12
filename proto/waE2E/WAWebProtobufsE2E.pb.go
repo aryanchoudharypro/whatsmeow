@@ -4590,6 +4590,7 @@ const (
 	ContextInfo_ORIGINAL_VIDEO_CHILD      ContextInfo_PairedMediaType = 13
 	ContextInfo_ORIGINAL_IMAGE_CHILD      ContextInfo_PairedMediaType = 14
 	ContextInfo_STREAMED_HEVC_VIDEO_CHILD ContextInfo_PairedMediaType = 15
+	ContextInfo_AVIF_IMAGE_CHILD          ContextInfo_PairedMediaType = 16
 )
 
 // Enum value maps for ContextInfo_PairedMediaType.
@@ -4611,6 +4612,7 @@ var (
 		13: "ORIGINAL_VIDEO_CHILD",
 		14: "ORIGINAL_IMAGE_CHILD",
 		15: "STREAMED_HEVC_VIDEO_CHILD",
+		16: "AVIF_IMAGE_CHILD",
 	}
 	ContextInfo_PairedMediaType_value = map[string]int32{
 		"NOT_PAIRED_MEDIA":          0,
@@ -4629,6 +4631,7 @@ var (
 		"ORIGINAL_VIDEO_CHILD":      13,
 		"ORIGINAL_IMAGE_CHILD":      14,
 		"STREAMED_HEVC_VIDEO_CHILD": 15,
+		"AVIF_IMAGE_CHILD":          16,
 	}
 )
 
@@ -5271,6 +5274,7 @@ const (
 	MessageAssociation_ORIGINAL_VIDEO_DUAL_UPLOAD      MessageAssociation_AssociationType = 23
 	MessageAssociation_ORIGINAL_IMAGE_DUAL_UPLOAD      MessageAssociation_AssociationType = 24
 	MessageAssociation_STREAMED_HEVC_VIDEO_DUAL_UPLOAD MessageAssociation_AssociationType = 25
+	MessageAssociation_AVIF_IMAGE_DUAL_UPLOAD          MessageAssociation_AssociationType = 26
 )
 
 // Enum value maps for MessageAssociation_AssociationType.
@@ -5302,6 +5306,7 @@ var (
 		23: "ORIGINAL_VIDEO_DUAL_UPLOAD",
 		24: "ORIGINAL_IMAGE_DUAL_UPLOAD",
 		25: "STREAMED_HEVC_VIDEO_DUAL_UPLOAD",
+		26: "AVIF_IMAGE_DUAL_UPLOAD",
 	}
 	MessageAssociation_AssociationType_value = map[string]int32{
 		"UNKNOWN":                         0,
@@ -5330,6 +5335,7 @@ var (
 		"ORIGINAL_VIDEO_DUAL_UPLOAD":      23,
 		"ORIGINAL_IMAGE_DUAL_UPLOAD":      24,
 		"STREAMED_HEVC_VIDEO_DUAL_UPLOAD": 25,
+		"AVIF_IMAGE_DUAL_UPLOAD":          26,
 	}
 )
 
@@ -8906,12 +8912,13 @@ func (x *SharedDeviceContactHashKey) GetKeyData() []byte {
 }
 
 type RequestWelcomeMessageMetadata struct {
-	state            protoimpl.MessageState                        `protogen:"open.v1"`
-	LocalChatState   *RequestWelcomeMessageMetadata_LocalChatState `protobuf:"varint,1,opt,name=localChatState,enum=WAWebProtobufsE2E.RequestWelcomeMessageMetadata_LocalChatState" json:"localChatState,omitempty"`
-	WelcomeTrigger   *RequestWelcomeMessageMetadata_WelcomeTrigger `protobuf:"varint,2,opt,name=welcomeTrigger,enum=WAWebProtobufsE2E.RequestWelcomeMessageMetadata_WelcomeTrigger" json:"welcomeTrigger,omitempty"`
-	BotAgentMetadata *waAICommon.BotAgentMetadata                  `protobuf:"bytes,3,opt,name=botAgentMetadata" json:"botAgentMetadata,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state             protoimpl.MessageState                        `protogen:"open.v1"`
+	LocalChatState    *RequestWelcomeMessageMetadata_LocalChatState `protobuf:"varint,1,opt,name=localChatState,enum=WAWebProtobufsE2E.RequestWelcomeMessageMetadata_LocalChatState" json:"localChatState,omitempty"`
+	WelcomeTrigger    *RequestWelcomeMessageMetadata_WelcomeTrigger `protobuf:"varint,2,opt,name=welcomeTrigger,enum=WAWebProtobufsE2E.RequestWelcomeMessageMetadata_WelcomeTrigger" json:"welcomeTrigger,omitempty"`
+	BotAgentMetadata  *waAICommon.BotAgentMetadata                  `protobuf:"bytes,3,opt,name=botAgentMetadata" json:"botAgentMetadata,omitempty"`
+	ActivationVariant *uint32                                       `protobuf:"varint,4,opt,name=activationVariant" json:"activationVariant,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *RequestWelcomeMessageMetadata) Reset() {
@@ -8963,6 +8970,13 @@ func (x *RequestWelcomeMessageMetadata) GetBotAgentMetadata() *waAICommon.BotAge
 		return x.BotAgentMetadata
 	}
 	return nil
+}
+
+func (x *RequestWelcomeMessageMetadata) GetActivationVariant() uint32 {
+	if x != nil && x.ActivationVariant != nil {
+		return *x.ActivationVariant
+	}
+	return 0
 }
 
 type ProtocolMessage struct {
@@ -27853,11 +27867,12 @@ const file_waE2E_WAWebProtobufsE2E_proto_rawDesc = "" +
 	"\x04Kind\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\a\n" +
 	"\x03LID\x10\x01\x12\x10\n" +
-	"\fPHONE_NUMBER\x10\x02\"\xc7\x03\n" +
+	"\fPHONE_NUMBER\x10\x02\"\xf5\x03\n" +
 	"\x1dRequestWelcomeMessageMetadata\x12g\n" +
 	"\x0elocalChatState\x18\x01 \x01(\x0e2?.WAWebProtobufsE2E.RequestWelcomeMessageMetadata.LocalChatStateR\x0elocalChatState\x12g\n" +
 	"\x0ewelcomeTrigger\x18\x02 \x01(\x0e2?.WAWebProtobufsE2E.RequestWelcomeMessageMetadata.WelcomeTriggerR\x0ewelcomeTrigger\x12T\n" +
-	"\x10botAgentMetadata\x18\x03 \x01(\v2(.WAWebProtobufsAICommon.BotAgentMetadataR\x10botAgentMetadata\"R\n" +
+	"\x10botAgentMetadata\x18\x03 \x01(\v2(.WAWebProtobufsAICommon.BotAgentMetadataR\x10botAgentMetadata\x12,\n" +
+	"\x11activationVariant\x18\x04 \x01(\rR\x11activationVariant\"R\n" +
 	"\x0eWelcomeTrigger\x12\r\n" +
 	"\tCHAT_OPEN\x10\x00\x12\x15\n" +
 	"\x11COMPANION_PAIRING\x10\x01\x12\x1a\n" +
@@ -28235,7 +28250,7 @@ const file_waE2E_WAWebProtobufsE2E_proto_rawDesc = "" +
 	"USER_IMAGE\x10\x00\x12\x10\n" +
 	"\fAI_GENERATED\x10\x01\x12\x0f\n" +
 	"\vAI_MODIFIED\x10\x02\x12\x1a\n" +
-	"\x16RASTERIZED_TEXT_STATUS\x10\x03\"\xe3V\n" +
+	"\x16RASTERIZED_TEXT_STATUS\x10\x03\"\xf9V\n" +
 	"\vContextInfo\x12\x1a\n" +
 	"\bstanzaID\x18\x01 \x01(\tR\bstanzaID\x12 \n" +
 	"\vparticipant\x18\x02 \x01(\tR\vparticipant\x12@\n" +
@@ -28507,7 +28522,7 @@ const file_waE2E_WAWebProtobufsE2E_proto_rawDesc = "" +
 	"\x03GIF\x10\x02\x12\t\n" +
 	"\x05AUDIO\x10\x03\x12\b\n" +
 	"\x04TEXT\x10\x04\x12\x14\n" +
-	"\x10MUSIC_STANDALONE\x10\x05\"\x8a\x03\n" +
+	"\x10MUSIC_STANDALONE\x10\x05\"\xa0\x03\n" +
 	"\x0fPairedMediaType\x12\x14\n" +
 	"\x10NOT_PAIRED_MEDIA\x10\x00\x12\x13\n" +
 	"\x0fSD_VIDEO_PARENT\x10\x01\x12\x12\n" +
@@ -28525,17 +28540,18 @@ const file_waE2E_WAWebProtobufsE2E_proto_rawDesc = "" +
 	"\x14STREAMED_VIDEO_CHILD\x10\f\x12\x18\n" +
 	"\x14ORIGINAL_VIDEO_CHILD\x10\r\x12\x18\n" +
 	"\x14ORIGINAL_IMAGE_CHILD\x10\x0e\x12\x1d\n" +
-	"\x19STREAMED_HEVC_VIDEO_CHILD\x10\x0f\"\x92\x01\n" +
+	"\x19STREAMED_HEVC_VIDEO_CHILD\x10\x0f\x12\x14\n" +
+	"\x10AVIF_IMAGE_CHILD\x10\x10\"\x92\x01\n" +
 	"\x15StatusAttributionType\x12\b\n" +
 	"\x04NONE\x10\x00\x12\x19\n" +
 	"\x15RESHARED_FROM_MENTION\x10\x01\x12\x16\n" +
 	"\x12RESHARED_FROM_POST\x10\x02\x12!\n" +
 	"\x1dRESHARED_FROM_POST_MANY_TIMES\x10\x03\x12\x19\n" +
-	"\x15FORWARDED_FROM_STATUS\x10\x04\"\xe9\x06\n" +
+	"\x15FORWARDED_FROM_STATUS\x10\x04\"\x85\a\n" +
 	"\x12MessageAssociation\x12_\n" +
 	"\x0fassociationType\x18\x01 \x01(\x0e25.WAWebProtobufsE2E.MessageAssociation.AssociationTypeR\x0fassociationType\x12@\n" +
 	"\x10parentMessageKey\x18\x02 \x01(\v2\x14.WACommon.MessageKeyR\x10parentMessageKey\x12\"\n" +
-	"\fmessageIndex\x18\x03 \x01(\x05R\fmessageIndex\"\x8b\x05\n" +
+	"\fmessageIndex\x18\x03 \x01(\x05R\fmessageIndex\"\xa7\x05\n" +
 	"\x0fAssociationType\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\x0f\n" +
 	"\vMEDIA_ALBUM\x10\x01\x12\x0e\n" +
@@ -28565,7 +28581,8 @@ const file_waE2E_WAWebProtobufsE2E_proto_rawDesc = "" +
 	"\x1dSTREAMED_HD_VIDEO_DUAL_UPLOAD\x10\x16\x12\x1e\n" +
 	"\x1aORIGINAL_VIDEO_DUAL_UPLOAD\x10\x17\x12\x1e\n" +
 	"\x1aORIGINAL_IMAGE_DUAL_UPLOAD\x10\x18\x12#\n" +
-	"\x1fSTREAMED_HEVC_VIDEO_DUAL_UPLOAD\x10\x19\"\xc2\x01\n" +
+	"\x1fSTREAMED_HEVC_VIDEO_DUAL_UPLOAD\x10\x19\x12\x1a\n" +
+	"\x16AVIF_IMAGE_DUAL_UPLOAD\x10\x1a\"\xc2\x01\n" +
 	"\bThreadID\x12F\n" +
 	"\n" +
 	"threadType\x18\x01 \x01(\x0e2&.WAWebProtobufsE2E.ThreadID.ThreadTypeR\n" +

@@ -1036,6 +1036,7 @@ message RequestWelcomeMessageMetadata {
 	optional LocalChatState localChatState = 1;
 	optional WelcomeTrigger welcomeTrigger = 2;
 	optional WAWebProtobufsAICommon.BotAgentMetadata botAgentMetadata = 3;
+	optional uint32 activationVariant = 4;
 }
 
 message ProtocolMessage {
@@ -1480,6 +1481,7 @@ message ContextInfo {
 		ORIGINAL_VIDEO_CHILD = 13;
 		ORIGINAL_IMAGE_CHILD = 14;
 		STREAMED_HEVC_VIDEO_CHILD = 15;
+		AVIF_IMAGE_CHILD = 16;
 	}
 
 	enum StatusAttributionType {
@@ -1790,6 +1792,7 @@ message MessageAssociation {
 		ORIGINAL_VIDEO_DUAL_UPLOAD = 23;
 		ORIGINAL_IMAGE_DUAL_UPLOAD = 24;
 		STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25;
+		AVIF_IMAGE_DUAL_UPLOAD = 26;
 	}
 
 	optional AssociationType associationType = 1;

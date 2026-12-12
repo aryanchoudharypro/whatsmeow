@@ -2,6 +2,10 @@ syntax = "proto2";
 package WACompanionReg;
 option go_package = "go.mau.fi/whatsmeow/proto/waCompanionReg";
 
+enum ShortcakeSuite {
+	XWING = 1;
+}
+
 message DeviceProps {
 	enum PlatformType {
 		UNKNOWN = 0;
@@ -88,6 +92,7 @@ message CompanionEphemeralIdentity {
 	optional bytes publicKey = 1;
 	optional DeviceProps.PlatformType deviceType = 2;
 	optional string ref = 3;
+	optional ShortcakeSuite offeredSuite = 4;
 }
 
 message CompanionCommitment {
@@ -97,11 +102,19 @@ message CompanionCommitment {
 message ProloguePayload {
 	optional bytes companionEphemeralIdentity = 1;
 	optional CompanionCommitment commitment = 2;
+	optional bytes shortcakeMessage1 = 3;
 }
 
 message PrimaryEphemeralIdentity {
 	optional bytes publicKey = 1;
 	optional bytes nonce = 2;
+	optional ShortcakeSuite selectedSuite = 3;
+	optional bool handoffSkip = 4;
+}
+
+message PrimaryPayload {
+	optional bytes primaryEphemeralIdentity = 16;
+	optional bytes shortcakeMessage2 = 17;
 }
 
 message PairingRequest {

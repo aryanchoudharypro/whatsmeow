@@ -112,6 +112,7 @@ enum MutationProps {
 	SHARED_DEVICE_SECRET_ACTION = 100;
 	HATCH_CVM_SECRET_ACTION = 101;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
+	TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
 	SHARE_OWN_PN = 10001;
 	BUSINESS_BROADCAST_ACTION = 10002;
 	AI_THREAD_DELETE_ACTION = 10003;
@@ -663,6 +664,7 @@ enum MutationName {
 	SHARED_DEVICE_SECRET_ACTION = shared_device_secret;
 	HATCH_CVM_SECRET_ACTION = hatch_cvm_secret;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = business_folder_chat_preference;
+	TEE_CLUSTER_ASSIGNMENT_ACTION = tee_cluster_assignment;
 	SHARE_OWN_PN = shareOwnPn;
 	BUSINESS_BROADCAST_ACTION = broadcast;
 	AI_THREAD_DELETE_ACTION = ai_thread_delete;
@@ -783,6 +785,7 @@ message SyncActionValue {
 	optional SharedDeviceSecretAction sharedDeviceSecretAction = 100;
 	optional HatchCVMSecretAction hatchCvmSecretAction = 101;
 	optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
+	optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
 }
 
 message BBProPendingCustomerBaseAction {
@@ -795,6 +798,12 @@ message BusinessFolderActivationAction {
 
 message CtwaMessageReceivedAction {
 	optional bool isCtwaMessageReceived = 1;
+}
+
+message TeeClusterAssignmentAction {
+	optional bytes clusterID = 1;
+	optional bytes membershipPublicKey = 2;
+	optional string tier = 3;
 }
 
 message HatchCVMSecretAction {

@@ -136,6 +136,7 @@ const (
 	IndexSharedDeviceAllowlist                        = "shared_device_allowlist"
 	IndexSharedDeviceSecret                           = "shared_device_secret"
 	IndexHatchCVMSecret                               = "hatch_cvm_secret"
+	IndexTeeClusterAssignment                         = "tee_cluster_assignment"
 )
 
 // Constants for the critical_unblock_low app state indexes.

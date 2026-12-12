@@ -22,6 +22,59 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ShortcakeSuite int32
+
+const (
+	ShortcakeSuite_XWING ShortcakeSuite = 1
+)
+
+// Enum value maps for ShortcakeSuite.
+var (
+	ShortcakeSuite_name = map[int32]string{
+		1: "XWING",
+	}
+	ShortcakeSuite_value = map[string]int32{
+		"XWING": 1,
+	}
+)
+
+func (x ShortcakeSuite) Enum() *ShortcakeSuite {
+	p := new(ShortcakeSuite)
+	*p = x
+	return p
+}
+
+func (x ShortcakeSuite) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ShortcakeSuite) Descriptor() protoreflect.EnumDescriptor {
+	return file_waCompanionReg_WACompanionReg_proto_enumTypes[0].Descriptor()
+}
+
+func (ShortcakeSuite) Type() protoreflect.EnumType {
+	return &file_waCompanionReg_WACompanionReg_proto_enumTypes[0]
+}
+
+func (x ShortcakeSuite) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Do not use.
+func (x *ShortcakeSuite) UnmarshalJSON(b []byte) error {
+	num, err := protoimpl.X.UnmarshalJSONEnum(x.Descriptor(), b)
+	if err != nil {
+		return err
+	}
+	*x = ShortcakeSuite(num)
+	return nil
+}
+
+// Deprecated: Use ShortcakeSuite.Descriptor instead.
+func (ShortcakeSuite) EnumDescriptor() ([]byte, []int) {
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{0}
+}
+
 type DeviceProps_PlatformType int32
 
 const (
@@ -139,11 +192,11 @@ func (x DeviceProps_PlatformType) String() string {
 }
 
 func (DeviceProps_PlatformType) Descriptor() protoreflect.EnumDescriptor {
-	return file_waCompanionReg_WACompanionReg_proto_enumTypes[0].Descriptor()
+	return file_waCompanionReg_WACompanionReg_proto_enumTypes[1].Descriptor()
 }
 
 func (DeviceProps_PlatformType) Type() protoreflect.EnumType {
-	return &file_waCompanionReg_WACompanionReg_proto_enumTypes[0]
+	return &file_waCompanionReg_WACompanionReg_proto_enumTypes[1]
 }
 
 func (x DeviceProps_PlatformType) Number() protoreflect.EnumNumber {
@@ -254,6 +307,7 @@ type CompanionEphemeralIdentity struct {
 	PublicKey     []byte                    `protobuf:"bytes,1,opt,name=publicKey" json:"publicKey,omitempty"`
 	DeviceType    *DeviceProps_PlatformType `protobuf:"varint,2,opt,name=deviceType,enum=WACompanionReg.DeviceProps_PlatformType" json:"deviceType,omitempty"`
 	Ref           *string                   `protobuf:"bytes,3,opt,name=ref" json:"ref,omitempty"`
+	OfferedSuite  *ShortcakeSuite           `protobuf:"varint,4,opt,name=offeredSuite,enum=WACompanionReg.ShortcakeSuite" json:"offeredSuite,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -309,6 +363,13 @@ func (x *CompanionEphemeralIdentity) GetRef() string {
 	return ""
 }
 
+func (x *CompanionEphemeralIdentity) GetOfferedSuite() ShortcakeSuite {
+	if x != nil && x.OfferedSuite != nil {
+		return *x.OfferedSuite
+	}
+	return ShortcakeSuite_XWING
+}
+
 type CompanionCommitment struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Hash          []byte                 `protobuf:"bytes,1,opt,name=hash" json:"hash,omitempty"`
@@ -357,6 +418,7 @@ type ProloguePayload struct {
 	state                      protoimpl.MessageState `protogen:"open.v1"`
 	CompanionEphemeralIdentity []byte                 `protobuf:"bytes,1,opt,name=companionEphemeralIdentity" json:"companionEphemeralIdentity,omitempty"`
 	Commitment                 *CompanionCommitment   `protobuf:"bytes,2,opt,name=commitment" json:"commitment,omitempty"`
+	ShortcakeMessage1          []byte                 `protobuf:"bytes,3,opt,name=shortcakeMessage1" json:"shortcakeMessage1,omitempty"`
 	unknownFields              protoimpl.UnknownFields
 	sizeCache                  protoimpl.SizeCache
 }
@@ -405,10 +467,19 @@ func (x *ProloguePayload) GetCommitment() *CompanionCommitment {
 	return nil
 }
 
+func (x *ProloguePayload) GetShortcakeMessage1() []byte {
+	if x != nil {
+		return x.ShortcakeMessage1
+	}
+	return nil
+}
+
 type PrimaryEphemeralIdentity struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PublicKey     []byte                 `protobuf:"bytes,1,opt,name=publicKey" json:"publicKey,omitempty"`
 	Nonce         []byte                 `protobuf:"bytes,2,opt,name=nonce" json:"nonce,omitempty"`
+	SelectedSuite *ShortcakeSuite        `protobuf:"varint,3,opt,name=selectedSuite,enum=WACompanionReg.ShortcakeSuite" json:"selectedSuite,omitempty"`
+	HandoffSkip   *bool                  `protobuf:"varint,4,opt,name=handoffSkip" json:"handoffSkip,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -457,6 +528,72 @@ func (x *PrimaryEphemeralIdentity) GetNonce() []byte {
 	return nil
 }
 
+func (x *PrimaryEphemeralIdentity) GetSelectedSuite() ShortcakeSuite {
+	if x != nil && x.SelectedSuite != nil {
+		return *x.SelectedSuite
+	}
+	return ShortcakeSuite_XWING
+}
+
+func (x *PrimaryEphemeralIdentity) GetHandoffSkip() bool {
+	if x != nil && x.HandoffSkip != nil {
+		return *x.HandoffSkip
+	}
+	return false
+}
+
+type PrimaryPayload struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	PrimaryEphemeralIdentity []byte                 `protobuf:"bytes,16,opt,name=primaryEphemeralIdentity" json:"primaryEphemeralIdentity,omitempty"`
+	ShortcakeMessage2        []byte                 `protobuf:"bytes,17,opt,name=shortcakeMessage2" json:"shortcakeMessage2,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *PrimaryPayload) Reset() {
+	*x = PrimaryPayload{}
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrimaryPayload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrimaryPayload) ProtoMessage() {}
+
+func (x *PrimaryPayload) ProtoReflect() protoreflect.Message {
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrimaryPayload.ProtoReflect.Descriptor instead.
+func (*PrimaryPayload) Descriptor() ([]byte, []int) {
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *PrimaryPayload) GetPrimaryEphemeralIdentity() []byte {
+	if x != nil {
+		return x.PrimaryEphemeralIdentity
+	}
+	return nil
+}
+
+func (x *PrimaryPayload) GetShortcakeMessage2() []byte {
+	if x != nil {
+		return x.ShortcakeMessage2
+	}
+	return nil
+}
+
 type PairingRequest struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	CompanionPublicKey   []byte                 `protobuf:"bytes,1,opt,name=companionPublicKey" json:"companionPublicKey,omitempty"`
@@ -468,7 +605,7 @@ type PairingRequest struct {
 
 func (x *PairingRequest) Reset() {
 	*x = PairingRequest{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[5]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -480,7 +617,7 @@ func (x *PairingRequest) String() string {
 func (*PairingRequest) ProtoMessage() {}
 
 func (x *PairingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[5]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -493,7 +630,7 @@ func (x *PairingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PairingRequest.ProtoReflect.Descriptor instead.
 func (*PairingRequest) Descriptor() ([]byte, []int) {
-	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{5}
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *PairingRequest) GetCompanionPublicKey() []byte {
@@ -527,7 +664,7 @@ type EncryptedPairingRequest struct {
 
 func (x *EncryptedPairingRequest) Reset() {
 	*x = EncryptedPairingRequest{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[6]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -539,7 +676,7 @@ func (x *EncryptedPairingRequest) String() string {
 func (*EncryptedPairingRequest) ProtoMessage() {}
 
 func (x *EncryptedPairingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[6]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -552,7 +689,7 @@ func (x *EncryptedPairingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EncryptedPairingRequest.ProtoReflect.Descriptor instead.
 func (*EncryptedPairingRequest) Descriptor() ([]byte, []int) {
-	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{6}
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *EncryptedPairingRequest) GetEncryptedPayload() []byte {
@@ -586,7 +723,7 @@ type ClientPairingProps struct {
 
 func (x *ClientPairingProps) Reset() {
 	*x = ClientPairingProps{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[7]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -598,7 +735,7 @@ func (x *ClientPairingProps) String() string {
 func (*ClientPairingProps) ProtoMessage() {}
 
 func (x *ClientPairingProps) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[7]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -611,7 +748,7 @@ func (x *ClientPairingProps) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientPairingProps.ProtoReflect.Descriptor instead.
 func (*ClientPairingProps) Descriptor() ([]byte, []int) {
-	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{7}
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ClientPairingProps) GetIsChatDbLidMigrated() bool {
@@ -690,7 +827,7 @@ type CompanionRecoverySession struct {
 
 func (x *CompanionRecoverySession) Reset() {
 	*x = CompanionRecoverySession{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[8]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -702,7 +839,7 @@ func (x *CompanionRecoverySession) String() string {
 func (*CompanionRecoverySession) ProtoMessage() {}
 
 func (x *CompanionRecoverySession) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[8]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -715,7 +852,7 @@ func (x *CompanionRecoverySession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompanionRecoverySession.ProtoReflect.Descriptor instead.
 func (*CompanionRecoverySession) Descriptor() ([]byte, []int) {
-	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{8}
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CompanionRecoverySession) GetRecoverySessionPubKey() []byte {
@@ -770,7 +907,7 @@ type CompanionRecoverySessionSigned struct {
 
 func (x *CompanionRecoverySessionSigned) Reset() {
 	*x = CompanionRecoverySessionSigned{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[9]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -782,7 +919,7 @@ func (x *CompanionRecoverySessionSigned) String() string {
 func (*CompanionRecoverySessionSigned) ProtoMessage() {}
 
 func (x *CompanionRecoverySessionSigned) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[9]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -795,7 +932,7 @@ func (x *CompanionRecoverySessionSigned) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompanionRecoverySessionSigned.ProtoReflect.Descriptor instead.
 func (*CompanionRecoverySessionSigned) Descriptor() ([]byte, []int) {
-	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{9}
+	return file_waCompanionReg_WACompanionReg_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CompanionRecoverySessionSigned) GetCompanionRecoverySession() []byte {
@@ -897,7 +1034,7 @@ type DeviceProps_HistorySyncConfig struct {
 
 func (x *DeviceProps_HistorySyncConfig) Reset() {
 	*x = DeviceProps_HistorySyncConfig{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[10]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -909,7 +1046,7 @@ func (x *DeviceProps_HistorySyncConfig) String() string {
 func (*DeviceProps_HistorySyncConfig) ProtoMessage() {}
 
 func (x *DeviceProps_HistorySyncConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[10]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1134,7 +1271,7 @@ type DeviceProps_AppVersion struct {
 
 func (x *DeviceProps_AppVersion) Reset() {
 	*x = DeviceProps_AppVersion{}
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[11]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1146,7 +1283,7 @@ func (x *DeviceProps_AppVersion) String() string {
 func (*DeviceProps_AppVersion) ProtoMessage() {}
 
 func (x *DeviceProps_AppVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[11]
+	mi := &file_waCompanionReg_WACompanionReg_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1287,23 +1424,30 @@ const file_waCompanionReg_WACompanionReg_proto_rawDesc = "" +
 	"\n" +
 	"WAIL_ALEXA\x10\x1d\x12\x0e\n" +
 	"\n" +
-	"AUTOMOTIVE\x10\x1e\"\x96\x01\n" +
+	"AUTOMOTIVE\x10\x1e\"\xda\x01\n" +
 	"\x1aCompanionEphemeralIdentity\x12\x1c\n" +
 	"\tpublicKey\x18\x01 \x01(\fR\tpublicKey\x12H\n" +
 	"\n" +
 	"deviceType\x18\x02 \x01(\x0e2(.WACompanionReg.DeviceProps.PlatformTypeR\n" +
 	"deviceType\x12\x10\n" +
-	"\x03ref\x18\x03 \x01(\tR\x03ref\")\n" +
+	"\x03ref\x18\x03 \x01(\tR\x03ref\x12B\n" +
+	"\fofferedSuite\x18\x04 \x01(\x0e2\x1e.WACompanionReg.ShortcakeSuiteR\fofferedSuite\")\n" +
 	"\x13CompanionCommitment\x12\x12\n" +
-	"\x04hash\x18\x01 \x01(\fR\x04hash\"\x96\x01\n" +
+	"\x04hash\x18\x01 \x01(\fR\x04hash\"\xc4\x01\n" +
 	"\x0fProloguePayload\x12>\n" +
 	"\x1acompanionEphemeralIdentity\x18\x01 \x01(\fR\x1acompanionEphemeralIdentity\x12C\n" +
 	"\n" +
 	"commitment\x18\x02 \x01(\v2#.WACompanionReg.CompanionCommitmentR\n" +
-	"commitment\"N\n" +
+	"commitment\x12,\n" +
+	"\x11shortcakeMessage1\x18\x03 \x01(\fR\x11shortcakeMessage1\"\xb6\x01\n" +
 	"\x18PrimaryEphemeralIdentity\x12\x1c\n" +
 	"\tpublicKey\x18\x01 \x01(\fR\tpublicKey\x12\x14\n" +
-	"\x05nonce\x18\x02 \x01(\fR\x05nonce\"\x92\x01\n" +
+	"\x05nonce\x18\x02 \x01(\fR\x05nonce\x12D\n" +
+	"\rselectedSuite\x18\x03 \x01(\x0e2\x1e.WACompanionReg.ShortcakeSuiteR\rselectedSuite\x12 \n" +
+	"\vhandoffSkip\x18\x04 \x01(\bR\vhandoffSkip\"z\n" +
+	"\x0ePrimaryPayload\x12:\n" +
+	"\x18primaryEphemeralIdentity\x18\x10 \x01(\fR\x18primaryEphemeralIdentity\x12,\n" +
+	"\x11shortcakeMessage2\x18\x11 \x01(\fR\x11shortcakeMessage2\"\x92\x01\n" +
 	"\x0ePairingRequest\x12.\n" +
 	"\x12companionPublicKey\x18\x01 \x01(\fR\x12companionPublicKey\x122\n" +
 	"\x14companionIdentityKey\x18\x02 \x01(\fR\x14companionIdentityKey\x12\x1c\n" +
@@ -1337,7 +1481,9 @@ const file_waCompanionReg_WACompanionReg_proto_rawDesc = "" +
 	"\x1fcompanionRecoveryKeyOriginalSig\x18\x06 \x01(\fR\x1fcompanionRecoveryKeyOriginalSig\x12>\n" +
 	"\x1acompanionRecoveryKeyNewSig\x18\a \x01(\fR\x1acompanionRecoveryKeyNewSig\x128\n" +
 	"\x17companionIdentityPubKey\x18\b \x01(\fR\x17companionIdentityPubKey\x126\n" +
-	"\x16companionKemCiphertext\x18\t \x01(\fR\x16companionKemCiphertextB*Z(go.mau.fi/whatsmeow/proto/waCompanionReg"
+	"\x16companionKemCiphertext\x18\t \x01(\fR\x16companionKemCiphertext*\x1b\n" +
+	"\x0eShortcakeSuite\x12\t\n" +
+	"\x05XWING\x10\x01B*Z(go.mau.fi/whatsmeow/proto/waCompanionReg"
 
 var (
 	file_waCompanionReg_WACompanionReg_proto_rawDescOnce sync.Once
@@ -1351,34 +1497,38 @@ func file_waCompanionReg_WACompanionReg_proto_rawDescGZIP() []byte {
 	return file_waCompanionReg_WACompanionReg_proto_rawDescData
 }
 
-var file_waCompanionReg_WACompanionReg_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_waCompanionReg_WACompanionReg_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_waCompanionReg_WACompanionReg_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_waCompanionReg_WACompanionReg_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_waCompanionReg_WACompanionReg_proto_goTypes = []any{
-	(DeviceProps_PlatformType)(0),          // 0: WACompanionReg.DeviceProps.PlatformType
-	(*DeviceProps)(nil),                    // 1: WACompanionReg.DeviceProps
-	(*CompanionEphemeralIdentity)(nil),     // 2: WACompanionReg.CompanionEphemeralIdentity
-	(*CompanionCommitment)(nil),            // 3: WACompanionReg.CompanionCommitment
-	(*ProloguePayload)(nil),                // 4: WACompanionReg.ProloguePayload
-	(*PrimaryEphemeralIdentity)(nil),       // 5: WACompanionReg.PrimaryEphemeralIdentity
-	(*PairingRequest)(nil),                 // 6: WACompanionReg.PairingRequest
-	(*EncryptedPairingRequest)(nil),        // 7: WACompanionReg.EncryptedPairingRequest
-	(*ClientPairingProps)(nil),             // 8: WACompanionReg.ClientPairingProps
-	(*CompanionRecoverySession)(nil),       // 9: WACompanionReg.CompanionRecoverySession
-	(*CompanionRecoverySessionSigned)(nil), // 10: WACompanionReg.CompanionRecoverySessionSigned
-	(*DeviceProps_HistorySyncConfig)(nil),  // 11: WACompanionReg.DeviceProps.HistorySyncConfig
-	(*DeviceProps_AppVersion)(nil),         // 12: WACompanionReg.DeviceProps.AppVersion
+	(ShortcakeSuite)(0),                    // 0: WACompanionReg.ShortcakeSuite
+	(DeviceProps_PlatformType)(0),          // 1: WACompanionReg.DeviceProps.PlatformType
+	(*DeviceProps)(nil),                    // 2: WACompanionReg.DeviceProps
+	(*CompanionEphemeralIdentity)(nil),     // 3: WACompanionReg.CompanionEphemeralIdentity
+	(*CompanionCommitment)(nil),            // 4: WACompanionReg.CompanionCommitment
+	(*ProloguePayload)(nil),                // 5: WACompanionReg.ProloguePayload
+	(*PrimaryEphemeralIdentity)(nil),       // 6: WACompanionReg.PrimaryEphemeralIdentity
+	(*PrimaryPayload)(nil),                 // 7: WACompanionReg.PrimaryPayload
+	(*PairingRequest)(nil),                 // 8: WACompanionReg.PairingRequest
+	(*EncryptedPairingRequest)(nil),        // 9: WACompanionReg.EncryptedPairingRequest
+	(*ClientPairingProps)(nil),             // 10: WACompanionReg.ClientPairingProps
+	(*CompanionRecoverySession)(nil),       // 11: WACompanionReg.CompanionRecoverySession
+	(*CompanionRecoverySessionSigned)(nil), // 12: WACompanionReg.CompanionRecoverySessionSigned
+	(*DeviceProps_HistorySyncConfig)(nil),  // 13: WACompanionReg.DeviceProps.HistorySyncConfig
+	(*DeviceProps_AppVersion)(nil),         // 14: WACompanionReg.DeviceProps.AppVersion
 }
 var file_waCompanionReg_WACompanionReg_proto_depIdxs = []int32{
-	12, // 0: WACompanionReg.DeviceProps.version:type_name -> WACompanionReg.DeviceProps.AppVersion
-	0,  // 1: WACompanionReg.DeviceProps.platformType:type_name -> WACompanionReg.DeviceProps.PlatformType
-	11, // 2: WACompanionReg.DeviceProps.historySyncConfig:type_name -> WACompanionReg.DeviceProps.HistorySyncConfig
-	0,  // 3: WACompanionReg.CompanionEphemeralIdentity.deviceType:type_name -> WACompanionReg.DeviceProps.PlatformType
-	3,  // 4: WACompanionReg.ProloguePayload.commitment:type_name -> WACompanionReg.CompanionCommitment
-	5,  // [5:5] is the sub-list for method output_type
-	5,  // [5:5] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	14, // 0: WACompanionReg.DeviceProps.version:type_name -> WACompanionReg.DeviceProps.AppVersion
+	1,  // 1: WACompanionReg.DeviceProps.platformType:type_name -> WACompanionReg.DeviceProps.PlatformType
+	13, // 2: WACompanionReg.DeviceProps.historySyncConfig:type_name -> WACompanionReg.DeviceProps.HistorySyncConfig
+	1,  // 3: WACompanionReg.CompanionEphemeralIdentity.deviceType:type_name -> WACompanionReg.DeviceProps.PlatformType
+	0,  // 4: WACompanionReg.CompanionEphemeralIdentity.offeredSuite:type_name -> WACompanionReg.ShortcakeSuite
+	4,  // 5: WACompanionReg.ProloguePayload.commitment:type_name -> WACompanionReg.CompanionCommitment
+	0,  // 6: WACompanionReg.PrimaryEphemeralIdentity.selectedSuite:type_name -> WACompanionReg.ShortcakeSuite
+	7,  // [7:7] is the sub-list for method output_type
+	7,  // [7:7] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_waCompanionReg_WACompanionReg_proto_init() }
@@ -1391,8 +1541,8 @@ func file_waCompanionReg_WACompanionReg_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_waCompanionReg_WACompanionReg_proto_rawDesc), len(file_waCompanionReg_WACompanionReg_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   12,
+			NumEnums:      2,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

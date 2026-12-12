@@ -27,6 +27,10 @@ type CallOffer struct {
 	CallKey []byte
 	Video   bool
 	Group   *types.GroupCallUpdate
+	// Ended marks an offer for a group call that is already over, sent with a
+	// <terminate_hint> (WA Web updates the call's joinable call log from it).
+	// Nothing rings for it and CallKey is empty.
+	Ended bool
 }
 
 type CallAccept struct {

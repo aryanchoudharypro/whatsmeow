@@ -149,14 +149,31 @@ func (cli *Client) learnCallerLIDPN(ctx context.Context, from types.JID, offer *
 func (cli *Client) onCallOffer(ctx context.Context, child *waBinary.Node, meta types.BasicCallMeta, remote types.CallRemoteMeta) {
 	// Source of truth: https://github.com/purpshell/meowcaller/blob/33854919e64bdd4b053054ac9764d8fc63027b57/datasheets/voip-group-invite-accept.md#L21-L54
 	cag := child.AttrGetter()
-	if cag.OptionalString("is_call_ended") == "1" || cag.OptionalString("terminate_reason") != "" {
-		cli.Log.Debugf("Ignoring already-ended call offer, call_id: %s", meta.CallID)
-		return
-	}
-
+	ended := cag.OptionalString("is_call_ended") == "1" || cag.OptionalString("terminate_reason") != ""
 	group, isGroupInvite, err := voip.ParseGroupInviteSnapshot(child)
 	if err != nil {
+		if ended {
+			cli.Log.Debugf("Ignoring already-ended call offer, call_id: %s", meta.CallID)
+			return
+		}
 		cli.Log.Warnf("Failed to parse group invite snapshot, call_id: %s: %v", meta.CallID, err)
+		return
+	}
+	if ended {
+		// Source of truth: WA Web VoIP wasm rEjXwUYzMaj preprocess_offer_for_ended_call (func 13712, offer.cc) ignores an ended offer without <terminate_hint>, and for a group call with one sends send_update_joinable_call_log_event_from_offer_terminate_hint (call_log.cc).
+		if _, hasHint := child.GetOptionalChildByTag("terminate_hint"); !hasHint || !isGroupInvite {
+			cli.Log.Debugf("Ignoring already-ended call offer, call_id: %s, terminate_hint: %v", meta.CallID, hasHint)
+			return
+		}
+		cli.Log.Debugf("Ended group call offer with terminate_hint, updating its call log, call_id: %s", meta.CallID)
+		cli.dispatchEvent(&events.CallOffer{
+			BasicCallMeta:  meta,
+			CallRemoteMeta: remote,
+			Data:           child,
+			Video:          voip.OfferHasVideo(child),
+			Group:          group,
+			Ended:          true,
+		})
 		return
 	}
 	var callKey []byte

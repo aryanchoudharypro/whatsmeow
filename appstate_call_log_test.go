@@ -7,6 +7,8 @@ import (
 
 	waLog "go.mau.fi/whatsmeow/util/log"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.mau.fi/whatsmeow/appstate"
 	"go.mau.fi/whatsmeow/proto/waHistorySync"
 	"go.mau.fi/whatsmeow/proto/waServerSync"
@@ -14,7 +16,6 @@ import (
 	"go.mau.fi/whatsmeow/store"
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
-	"google.golang.org/protobuf/proto"
 )
 
 func callLogMutation(index []string, record *waSyncAction.CallLogRecord) appstate.Mutation {

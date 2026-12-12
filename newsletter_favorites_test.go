@@ -5,6 +5,8 @@ import (
 	"crypto/sha256"
 	"testing"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.mau.fi/whatsmeow/appstate"
 	waBinary "go.mau.fi/whatsmeow/binary"
 	"go.mau.fi/whatsmeow/proto/waServerSync"
@@ -12,7 +14,6 @@ import (
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
 	waLog "go.mau.fi/whatsmeow/util/log"
-	"google.golang.org/protobuf/proto"
 )
 
 func favoritesMutation(op waServerSync.SyncdMutation_SyncdOperation, action *waSyncAction.FavoritesAction) appstate.Mutation {

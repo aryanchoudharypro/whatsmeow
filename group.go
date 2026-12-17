@@ -1258,7 +1258,8 @@ func (cli *Client) parseGroupChange(node *waBinary.Node) (*events.GroupInfo, []s
 				topicChild := child.GetChildByTag("body")
 				topicBytes, ok := topicChild.Content.([]byte)
 				if !ok {
-					return nil, nil, nil, fmt.Errorf("group change description has unexpected body: %s", &topicChild)
+					cli.Log.Warnf("Skipping description change in %s with unexpected body: %s", evt.JID, &topicChild)
+					continue
 				}
 				topicStr = string(topicBytes)
 			}
@@ -1300,12 +1301,16 @@ func (cli *Client) parseGroupChange(node *waBinary.Node) (*events.GroupInfo, []s
 			}
 			groupNode, ok := child.GetOptionalChildByTag("group")
 			if !ok {
-				return nil, nil, nil, &ElementMissingError{Tag: "group", In: "group link"}
+				cli.Log.Warnf("Skipping link change in %s: %v", evt.JID, &ElementMissingError{Tag: "group", In: "group link"})
+				evt.Link = nil
+				continue
 			}
 			var err error
 			evt.Link.Group, err = parseGroupLinkTargetNode(&groupNode)
 			if err != nil {
-				return nil, nil, nil, fmt.Errorf("failed to parse group link node in group change: %w", err)
+				cli.Log.Warnf("Skipping link change in %s: failed to parse group link node: %v", evt.JID, err)
+				evt.Link = nil
+				continue
 			}
 		case "unlink":
 			evt.Unlink = &types.GroupLinkChange{
@@ -1314,12 +1319,16 @@ func (cli *Client) parseGroupChange(node *waBinary.Node) (*events.GroupInfo, []s
 			}
 			groupNode, ok := child.GetOptionalChildByTag("group")
 			if !ok {
-				return nil, nil, nil, &ElementMissingError{Tag: "group", In: "group unlink"}
+				cli.Log.Warnf("Skipping unlink change in %s: %v", evt.JID, &ElementMissingError{Tag: "group", In: "group unlink"})
+				evt.Unlink = nil
+				continue
 			}
 			var err error
 			evt.Unlink.Group, err = parseGroupLinkTargetNode(&groupNode)
 			if err != nil {
-				return nil, nil, nil, fmt.Errorf("failed to parse group unlink node in group change: %w", err)
+				cli.Log.Warnf("Skipping unlink change in %s: failed to parse group unlink node: %v", evt.JID, err)
+				evt.Unlink = nil
+				continue
 			}
 		case "membership_approval_mode":
 			evt.MembershipApprovalMode = &types.GroupMembershipApprovalMode{
@@ -1332,9 +1341,14 @@ func (cli *Client) parseGroupChange(node *waBinary.Node) (*events.GroupInfo, []s
 		default:
 			evt.UnknownChanges = append(evt.UnknownChanges, &child)
 		}
+		// One element missing an attribute must not drop the rest of the
+		// notification (the members added or removed, the system lines).
 		if !cag.OK() {
-			return nil, nil, nil, fmt.Errorf("group change %s element doesn't contain required attributes: %w", child.Tag, cag.Error())
+			cli.Log.Warnf("Group change %s element in %s is missing attributes, using what it has: %v", child.Tag, evt.JID, cag.Error())
 		}
+	}
+	if evt.Name != nil && evt.Name.NameSetAt.IsZero() {
+		evt.Name.NameSetAt = evt.Timestamp
 	}
 	return &evt, lidPairs, redactedPhones, nil
 }

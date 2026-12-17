@@ -34,6 +34,18 @@ message DeviceCapabilities {
 		optional SupportLevel supportLevel = 1;
 	}
 
+	message DraftSync {
+		optional uint32 version = 1;
+	}
+
+	message AiMuseJarvisGzip {
+		optional uint32 supportVersion = 1;
+	}
+
+	message RecentConversationsOnDemand {
+		optional bool supported = 1;
+	}
+
 	message PhoneNumberSharing {
 		optional bool phoneSharingSupported = 1;
 	}
@@ -50,6 +62,7 @@ message DeviceCapabilities {
 		optional bool effectiveMigrated = 1;
 		optional int64 countdownEndsAt = 2;
 		optional bool rolledBack = 3;
+		optional bool channelsFolder = 4;
 	}
 
 	message ContactRefresh {
@@ -76,18 +89,6 @@ message DeviceCapabilities {
 		optional bool insightsSyncEnabled = 4;
 		optional int32 recipientLimit = 5;
 		optional bool proCompanionSupportEnabled = 6;
-	}
-
-	message RecentConversationsOnDemand {
-		optional bool supported = 1;
-	}
-
-	message AiMuseJarvisGzip {
-		optional uint32 supportVersion = 1;
-	}
-
-	message DraftSync {
-		optional uint32 version = 1;
 	}
 
 	message LIDMigration {

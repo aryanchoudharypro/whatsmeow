@@ -152,10 +152,18 @@ message Conversation {
 	optional ConversationDraft draft = 71;
 }
 
-message ConversationDraft {
-	optional WAWebProtobufsE2E.Message content = 1;
-	optional int64 editTimestampMS = 2;
-	optional uint32 editorDeviceID = 3;
+message GroupRootKey {
+	enum KeySource {
+		UNKNOWN = 0;
+		TRUSTED = 1;
+		MEMBER = 2;
+	}
+
+	optional string keyID = 1;
+	optional bytes rootKey = 2;
+	optional bool isCurrent = 3;
+	optional int64 createdTimestampMS = 4;
+	optional KeySource keySource = 5;
 }
 
 message Account {
@@ -209,18 +217,10 @@ message IdentityVerificationState {
 	optional uint64 actionSeq = 2;
 }
 
-message GroupRootKey {
-	enum KeySource {
-		UNKNOWN = 0;
-		TRUSTED = 1;
-		MEMBER = 2;
-	}
-
-	optional string keyID = 1;
-	optional bytes rootKey = 2;
-	optional bool isCurrent = 3;
-	optional int64 createdTimestampMS = 4;
-	optional KeySource keySource = 5;
+message ConversationDraft {
+	optional WAWebProtobufsE2E.Message content = 1;
+	optional int64 editTimestampMS = 2;
+	optional uint32 editorDeviceID = 3;
 }
 
 message PhoneNumberToLIDMapping {

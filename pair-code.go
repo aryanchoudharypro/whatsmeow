@@ -168,7 +168,7 @@ func (cli *Client) handleCodePairNotification(ctx context.Context, parentNode *w
 			return nil
 		}
 		forceManual, _ := node.Attrs["force_manual_refresh"].(string)
-		cli.dispatchEvent(&events.PairCodeRefresh{ForceManual: forceManual == "true"})
+		cli.dispatchEvent(&events.PairCodeRefresh{ForceManualRefresh: forceManual == "true"})
 		return nil
 	}
 	cli.paired.Store(false)

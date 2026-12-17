@@ -113,6 +113,8 @@ enum MutationProps {
 	HATCH_CVM_SECRET_ACTION = 101;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
 	TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
+	CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
+	LABEL_SCHEDULE_ACTION = 105;
 	SHARE_OWN_PN = 10001;
 	BUSINESS_BROADCAST_ACTION = 10002;
 	AI_THREAD_DELETE_ACTION = 10003;
@@ -202,6 +204,27 @@ message CommunityNestingStateAction {
 	}
 
 	optional NestingState nestingState = 1;
+}
+
+message ChannelsFolderChatPreferenceAction {
+	enum ChannelsFolderChatPreference {
+		CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+		CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1;
+		CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2;
+	}
+
+	optional ChannelsFolderChatPreference preference = 1;
+}
+
+message BusinessFolderChatPreferenceAction {
+	enum BusinessFolderChatPreference {
+		BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+		BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1;
+		BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2;
+		BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3;
+	}
+
+	optional BusinessFolderChatPreference preference = 1;
 }
 
 message GroupHistoryToggleAction {
@@ -665,6 +688,8 @@ enum MutationName {
 	HATCH_CVM_SECRET_ACTION = hatch_cvm_secret;
 	BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = business_folder_chat_preference;
 	TEE_CLUSTER_ASSIGNMENT_ACTION = tee_cluster_assignment;
+	CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = channels_folder_chat_preference;
+	LABEL_SCHEDULE_ACTION = label_schedule;
 	SHARE_OWN_PN = shareOwnPn;
 	BUSINESS_BROADCAST_ACTION = broadcast;
 	AI_THREAD_DELETE_ACTION = ai_thread_delete;
@@ -689,6 +714,19 @@ enum CollectionNameStr {
 message RecentEmojiWeight {
 	optional string emoji = 1;
 	optional float weight = 2;
+}
+
+message StickerAudio {
+	optional string URL = 1;
+	optional string mimetype = 2;
+	optional bytes fileSHA256 = 3;
+	optional uint64 fileLength = 4;
+	optional uint32 seconds = 5;
+	optional bytes mediaKey = 7;
+	optional bytes fileEncSHA256 = 8;
+	optional string directPath = 9;
+	optional int64 mediaKeyTimestamp = 10;
+	optional bytes waveform = 19;
 }
 
 message SyncActionValue {
@@ -786,10 +824,18 @@ message SyncActionValue {
 	optional HatchCVMSecretAction hatchCvmSecretAction = 101;
 	optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
 	optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
+	optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
+	optional LabelScheduleAction labelScheduleAction = 105;
 }
 
 message BBProPendingCustomerBaseAction {
 	optional bool pending = 1;
+}
+
+message TeeClusterAssignmentAction {
+	optional bytes clusterID = 1;
+	optional bytes membershipPublicKey = 2;
+	optional string tier = 3;
 }
 
 message BusinessFolderActivationAction {
@@ -798,12 +844,6 @@ message BusinessFolderActivationAction {
 
 message CtwaMessageReceivedAction {
 	optional bool isCtwaMessageReceived = 1;
-}
-
-message TeeClusterAssignmentAction {
-	optional bytes clusterID = 1;
-	optional bytes membershipPublicKey = 2;
-	optional string tier = 3;
 }
 
 message HatchCVMSecretAction {
@@ -1001,7 +1041,7 @@ message NewsletterSavedInterestsAction {
 message MusicUserIdAction {
 	optional string musicUserID = 1;
 	// TODO switch to proto3 and enable this
-	//optional map<string, string> music_user_id_map = 2;
+	//optional map<string, string> musicUserIDMap = 2;
 }
 
 message UGCBot {
@@ -1181,6 +1221,21 @@ message MuteAction {
 	optional int64 muteEveryoneMentionEndTimestamp = 4;
 }
 
+message LabelScheduleAction {
+	message ScheduleWindow {
+		optional int32 days = 1;
+		optional int32 startMinutes = 2;
+		optional int32 endMinutes = 3;
+	}
+
+	optional bool notificationScheduleEnabled = 1;
+	repeated ScheduleWindow windows = 2;
+	optional bool muteOutside = 3;
+	optional bool hideOutside = 4;
+	optional int64 unmutedUntilMS = 5;
+	optional int64 unhiddenUntilMS = 6;
+}
+
 message SharedDeviceSecretAction {
 	optional bytes secret = 1;
 	optional int64 ttlMS = 2;
@@ -1210,28 +1265,4 @@ message SyncActionData {
 	optional SyncActionValue value = 2;
 	optional bytes padding = 3;
 	optional int32 version = 4;
-}
-
-message BusinessFolderChatPreferenceAction {
-	enum BusinessFolderChatPreference {
-		BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
-		BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1;
-		BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2;
-		BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3;
-	}
-
-	optional BusinessFolderChatPreference preference = 1;
-}
-
-message StickerAudio {
-	optional string URL = 1;
-	optional string mimetype = 2;
-	optional bytes fileSHA256 = 3;
-	optional uint64 fileLength = 4;
-	optional uint32 seconds = 5;
-	optional bytes mediaKey = 7;
-	optional bytes fileEncSHA256 = 8;
-	optional string directPath = 9;
-	optional int64 mediaKeyTimestamp = 10;
-	optional bytes waveform = 19;
 }

@@ -806,13 +806,17 @@ message BotPttPromptMetadata {
 	optional string transcript = 1;
 }
 
+message BotInterjectionMetadata {
+	optional string targetPromptMessageID = 1;
+	repeated string foldedPromptMessageIDs = 2;
+}
+
 message BotResponsePartMetadata {
 	optional bool morePartsExpected = 1;
 }
 
-message BotInterjectionMetadata {
-	optional string targetPromptMessageID = 1;
-	repeated string foldedPromptMessageIDs = 2;
+message BotPromptTemplateMetadata {
+	optional string promptKey = 1;
 }
 
 message BotMetadata {
@@ -861,6 +865,7 @@ message BotMetadata {
 	optional bool responseStoppedByUser = 44;
 	optional BotInterjectionMetadata interjectionMetadata = 45;
 	optional BotResponsePartMetadata responsePartMetadata = 46;
+	optional BotPromptTemplateMetadata promptTemplateMetadata = 47;
 	optional bytes internalMetadata = 999;
 }
 

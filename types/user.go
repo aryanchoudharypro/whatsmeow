@@ -308,4 +308,19 @@ type BusinessProfile struct {
 	ProfileOptions        map[string]string
 	BusinessHoursTimeZone string
 	BusinessHours         []BusinessHoursConfig
+	// Calling is the business's calling setup (profile_options/business_calling),
+	// or nil when the profile has none.
+	Calling *BusinessCalling
+}
+
+// BusinessCalling is whether people can call a business, as its profile says.
+// WhatsApp Web only offers calls to a Cloud API business when Enabled is set,
+// bit 2 (value 4) of CallIconVisibility is clear and, if LimitToCountries is
+// set, the user's own country is in it; video calls also need VideoEnabled.
+type BusinessCalling struct {
+	Enabled            bool
+	VideoEnabled       bool
+	CallIconVisibility int
+	// ISO country codes in upper case; empty means no limit.
+	LimitToCountries []string
 }

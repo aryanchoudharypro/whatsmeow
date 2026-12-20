@@ -495,6 +495,10 @@ func (cli *Client) parseBusinessProfile(node *waBinary.Node) (*types.BusinessPro
 		profileOptions[option.Tag] = string(optValueBytes)
 		// TODO parse bot_fields
 	}
+	var calling *types.BusinessCalling
+	if callingNode, ok := profileOptionsNode.GetOptionalChildByTag("business_calling"); ok {
+		calling = parseBusinessCalling(&callingNode)
+	}
 	return &types.BusinessProfile{
 		JID:                   jid,
 		Email:                 string(email),
@@ -503,7 +507,46 @@ func (cli *Client) parseBusinessProfile(node *waBinary.Node) (*types.BusinessPro
 		ProfileOptions:        profileOptions,
 		BusinessHoursTimeZone: businessHourTimezone,
 		BusinessHours:         businessHours,
+		Calling:               calling,
 	}, nil
+}
+
+// parseBusinessCalling reads <business_calling enabled="true"><user_initiated_calling>
+// <video_calling enabled="true"/><call_icon_visibility visibility="0">
+// <limit_to_user_countries>US,IN</limit_to_user_countries></call_icon_visibility>
+// </user_initiated_calling></business_calling>, as WA Web's business profile parser does.
+func parseBusinessCalling(node *waBinary.Node) *types.BusinessCalling {
+	ag := node.AttrGetter()
+	calling := &types.BusinessCalling{Enabled: ag.OptionalString("enabled") == "true"}
+	userInitiated, ok := node.GetOptionalChildByTag("user_initiated_calling")
+	if !ok {
+		return calling
+	}
+	if video, ok := userInitiated.GetOptionalChildByTag("video_calling"); ok {
+		vag := video.AttrGetter()
+		calling.VideoEnabled = vag.OptionalString("enabled") == "true"
+	}
+	visibility, ok := userInitiated.GetOptionalChildByTag("call_icon_visibility")
+	if !ok {
+		return calling
+	}
+	vag := visibility.AttrGetter()
+	calling.CallIconVisibility = vag.OptionalInt("visibility")
+	if limit, ok := visibility.GetOptionalChildByTag("limit_to_user_countries"); ok {
+		var text string
+		switch content := limit.Content.(type) {
+		case []byte:
+			text = string(content)
+		case string:
+			text = content
+		}
+		for _, country := range strings.Split(text, ",") {
+			if country = strings.ToUpper(strings.TrimSpace(country)); country != "" {
+				calling.LimitToCountries = append(calling.LimitToCountries, country)
+			}
+		}
+	}
+	return calling
 }
 
 // GetBusinessProfile gets the profile info of a WhatsApp business account

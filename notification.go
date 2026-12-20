@@ -726,12 +726,12 @@ func (cli *Client) handleNotification(ctx context.Context, node *waBinary.Node) 
 				cli.afterGroupChange(ctx, groupChange)
 				// WA Web's updateDBForGroupAction: the notification's notify
 				// attribute is the acting member's push name.
-				if groupChange.Notify != "" && groupChange.Notify != "-" && !groupChange.Sender.IsEmpty() {
+				if groupChange.Notify != "" && groupChange.Notify != "-" && groupChange.Sender != nil && !groupChange.Sender.IsEmpty() {
 					go cli.updatePushName(ctx, *groupChange.Sender, derefJID(groupChange.SenderPN), nil, groupChange.Notify)
 				}
 			} else if joined, ok := evt.(*events.JoinedGroup); ok {
 				// WA Web's handleGroupCreation does the same for the creator.
-				if joined.Notify != "" && joined.Notify != "-" && !joined.Sender.IsEmpty() {
+				if joined.Notify != "" && joined.Notify != "-" && joined.Sender != nil && !joined.Sender.IsEmpty() {
 					go cli.updatePushName(ctx, *joined.Sender, derefJID(joined.SenderPN), nil, joined.Notify)
 				}
 			}

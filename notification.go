@@ -553,15 +553,15 @@ func decodeURLSafeBase64(value string) ([]byte, error) {
 	return base64.RawStdEncoding.DecodeString(value)
 }
 
-func (cli *Client) dispatchScheduledMessageReveal(node *waBinary.Node, mnd events.MexNotificationData, payload *scheduledMessageRevealPayload) {
+func (cli *Client) dispatchScheduledMessageReveal(node *waBinary.Node, mnd events.MexNotificationData, payload *scheduledMessageRevealPayload) (cancelled bool) {
 	if payload.RKID == "" || payload.RK == "" {
 		cli.Log.Warnf("Scheduled message reveal notification is missing rkid or rk")
-		return
+		return false
 	}
 	key, err := decodeURLSafeBase64(payload.RK)
 	if err != nil {
 		cli.Log.Warnf("Failed to decode scheduled message reveal key: %v", err)
-		return
+		return false
 	}
 	evt := &events.ScheduledMessageReveal{
 		Mex:         mnd,
@@ -578,10 +578,10 @@ func (cli *Client) dispatchScheduledMessageReveal(node *waBinary.Node, mnd event
 	if st, err := payload.ST.Int64(); err == nil && st > 0 {
 		evt.Time = time.Unix(st, 0)
 	}
-	cli.dispatchEvent(evt)
+	return cli.dispatchEvent(evt)
 }
 
-func (cli *Client) handleMexNotification(ctx context.Context, node *waBinary.Node) {
+func (cli *Client) handleMexNotification(ctx context.Context, node *waBinary.Node) (cancelled bool) {
 	for _, child := range node.GetChildren() {
 		if child.Tag != "update" {
 			continue
@@ -616,14 +616,14 @@ func (cli *Client) handleMexNotification(ctx context.Context, node *waBinary.Nod
 			wrapper.Data.NotifyAccountReachoutTimelock.Mex = mnd
 			cli.dispatchEvent(wrapper.Data.NotifyAccountReachoutTimelock)
 		} else if wrapper.Data.ScheduledMessageReveal != nil {
-			cli.dispatchScheduledMessageReveal(node, mnd, wrapper.Data.ScheduledMessageReveal)
+			cancelled = cli.dispatchScheduledMessageReveal(node, mnd, wrapper.Data.ScheduledMessageReveal) || cancelled
 		} else if wrapper.Data.ScheduledMessagePost != nil {
 			post := wrapper.Data.ScheduledMessagePost
 			if post.RKID == "" || post.Status == "" {
 				cli.Log.Warnf("Scheduled message post notification is missing rkid or status")
 				continue
 			}
-			cli.dispatchEvent(&events.ScheduledMessagePost{Mex: mnd, RevealKeyID: post.RKID, Status: post.Status})
+			cancelled = cli.dispatchEvent(&events.ScheduledMessagePost{Mex: mnd, RevealKeyID: post.RKID, Status: post.Status}) || cancelled
 		} else if d := wrapper.Data.UsernameOnChange; d != nil {
 			if lid := parseUsernameLID(d.LID); !lid.IsEmpty() {
 				cli.dispatchEvent(&events.UsernameChange{Mex: mnd, LID: lid, Username: StripUsernameAt(d.Username)})
@@ -663,6 +663,7 @@ func (cli *Client) handleMexNotification(ctx context.Context, node *waBinary.Nod
 			cli.dispatchEvent(evt)
 		}
 	}
+	return
 }
 
 func (cli *Client) handleStatusNotification(ctx context.Context, node *waBinary.Node) {
@@ -748,7 +749,7 @@ func (cli *Client) handleNotification(ctx context.Context, node *waBinary.Node) 
 	case "newsletter":
 		cli.handleNewsletterNotification(ctx, node)
 	case "mex":
-		cli.handleMexNotification(ctx, node)
+		cancelled = cli.handleMexNotification(ctx, node)
 	case "status":
 		cli.handleStatusNotification(ctx, node)
 	case "contacts":

@@ -11,6 +11,7 @@ import (
 	"errors"
 	"time"
 
+	"go.mau.fi/whatsmeow/pqsignal"
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/util/keys"
 )
@@ -38,6 +39,7 @@ var NoopDevice = &Device{
 	PrivacyTokens: nilStore,
 	NCTSalt:       nilStore,
 	ConnState:     nilStore,
+	PQ:            nilStore,
 	EventBuffer:   nilStore,
 	LIDs:          nilStore,
 	Container:     nilStore,
@@ -259,6 +261,50 @@ func (n *NoopStore) GetConnState(ctx context.Context, key string) ([]byte, error
 }
 
 func (n *NoopStore) PutConnState(ctx context.Context, key string, value []byte) error {
+	return n.Error
+}
+
+func (n *NoopStore) GetPQSession(ctx context.Context, address string) ([]byte, error) {
+	return nil, n.Error
+}
+
+func (n *NoopStore) GetExistingPQSessions(ctx context.Context, addresses []string) (map[string]bool, error) {
+	return nil, n.Error
+}
+
+func (n *NoopStore) PutPQSession(ctx context.Context, address string, session []byte) error {
+	return n.Error
+}
+
+func (n *NoopStore) DeletePQSession(ctx context.Context, address string) error {
+	return n.Error
+}
+
+func (n *NoopStore) DeleteAllPQSessions(ctx context.Context, user string) error {
+	return n.Error
+}
+
+func (n *NoopStore) PutKyberPreKeys(ctx context.Context, keys []*pqsignal.PreKey) error {
+	return n.Error
+}
+
+func (n *NoopStore) GetKyberPreKey(ctx context.Context, id uint32) (*pqsignal.PreKey, error) {
+	return nil, n.Error
+}
+
+func (n *NoopStore) GetLatestKyberLastResort(ctx context.Context) (*pqsignal.PreKey, error) {
+	return nil, n.Error
+}
+
+func (n *NoopStore) MarkKyberPreKeysUploaded(ctx context.Context, ids []uint32) error {
+	return n.Error
+}
+
+func (n *NoopStore) DeleteKyberPreKeys(ctx context.Context, ids []uint32) error {
+	return n.Error
+}
+
+func (n *NoopStore) DeleteOldKyberPreKeys(ctx context.Context, before time.Time) error {
 	return n.Error
 }
 

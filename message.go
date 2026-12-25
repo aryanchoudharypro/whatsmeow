@@ -623,6 +623,19 @@ func (cli *Client) decryptDM(ctx context.Context, child *waBinary.Node, from typ
 		return nil, nil, fmt.Errorf("message content is not a byte slice")
 	}
 
+	if child.AttrGetter().OptionalString("session_type") == encSessionTypePQ {
+		stateless := isPreKey && child.AttrGetter().OptionalString("state") == "false"
+		plaintext, ciphertextHash, err := cli.decryptPQMessage(ctx, content, from, isPreKey, stateless, serverTS)
+		if err != nil {
+			return nil, nil, fmt.Errorf("failed to decrypt post-quantum message: %w", err)
+		}
+		plaintext, err = unpadMessage(plaintext, child.AttrGetter().Int("v"))
+		if err != nil {
+			return nil, nil, fmt.Errorf("failed to unpad message: %w", err)
+		}
+		return plaintext, &ciphertextHash, nil
+	}
+
 	builder := session.NewBuilderFromSignal(cli.Store, from.SignalAddress(), pbSerializer)
 	if isPreKey && child.AttrGetter().OptionalString("state") == "false" {
 		cli.Log.Debugf("Not storing session from stateless prekey message from %s", from)

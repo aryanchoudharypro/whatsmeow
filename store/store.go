@@ -227,6 +227,7 @@ type AllSessionSpecificStores interface {
 	PrivacyTokenStore
 	NCTSaltStore
 	ConnStateStore
+	PQStore
 	EventBuffer
 }
 
@@ -288,6 +289,7 @@ type Device struct {
 	PrivacyTokens PrivacyTokenStore
 	NCTSalt       NCTSaltStore
 	ConnState     ConnStateStore
+	PQ            PQStore
 	EventBuffer   EventBuffer
 	LIDs          LIDStore
 	Container     DeviceContainer
@@ -348,6 +350,7 @@ func (device *Device) SetAllStores(store AllSessionSpecificStores) {
 	device.PrivacyTokens = store
 	device.NCTSalt = store
 	device.ConnState = store
+	device.PQ = store
 	device.EventBuffer = store
 }
 

@@ -148,6 +148,14 @@ type Client struct {
 	lastPreKeyUpload  time.Time
 	PreKeysUploaded   *exsync.Event
 
+	// DisablePQ turns off post-quantum encryption even if the server flags
+	// for it are on. Messages in post-quantum sessions that others have
+	// already started are still decrypted.
+	DisablePQ bool
+	// pqSessionLock is held while a post-quantum session is loaded, used and
+	// stored again.
+	pqSessionLock sync.Mutex
+
 	connState connState
 	// DisableConnectionResume makes every connection a full Noise XX
 	// handshake without the edge routing hint, instead of resuming the way

@@ -46,6 +46,9 @@ func (cli *Client) runPostLoginTasks(ctx context.Context) {
 	if err := cli.maybeRotateSignedPreKey(ctx); err != nil {
 		cli.Log.Warnf("Signed prekey rotation failed: %v", err)
 	}
+	if err := cli.uploadPQPreKeys(ctx); err != nil {
+		cli.Log.Warnf("Kyber prekey upload failed: %v", err)
+	}
 }
 
 // validateKeyBundleDigest asks the server for a digest of the key bundle it

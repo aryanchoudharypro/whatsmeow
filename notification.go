@@ -28,6 +28,15 @@ import (
 func (cli *Client) handleEncryptNotification(ctx context.Context, node *waBinary.Node) {
 	from := node.AttrGetter().JID("from")
 	if from == types.ServerJID {
+		if _, hasCount := node.GetOptionalChildByTag("count"); !hasCount {
+			if _, ok := node.GetOptionalChildByTag("pq_count"); ok {
+				cli.Log.Infof("Got kyber prekey count from server: %s", node)
+				if err := cli.addPQPreKeys(ctx); err != nil {
+					cli.Log.Warnf("Failed to upload more kyber prekeys: %v", err)
+				}
+				return
+			}
+		}
 		count := node.GetChildByTag("count")
 		ag := count.AttrGetter()
 		otksLeft := ag.Int("value")
@@ -38,6 +47,9 @@ func (cli *Client) handleEncryptNotification(ctx context.Context, node *waBinary
 		cli.Log.Infof("Got prekey count from server: %s", node)
 		if otksLeft < MinPreKeyCount {
 			cli.uploadPreKeys(ctx, false)
+			if err := cli.uploadPQPreKeys(ctx); err != nil {
+				cli.Log.Warnf("Kyber prekey upload failed: %v", err)
+			}
 		}
 	} else if _, ok := node.GetOptionalChildByTag("identity"); ok {
 		cli.Log.Debugf("Got identity change for %s: %s, deleting all identities/sessions for that number", from, node)
@@ -48,6 +60,9 @@ func (cli *Client) handleEncryptNotification(ctx context.Context, node *waBinary
 		err = cli.Store.Sessions.DeleteAllSessions(ctx, from.User)
 		if err != nil {
 			cli.Log.Warnf("Failed to delete all sessions of %s from store after identity change: %v", from, err)
+		}
+		if err = cli.deleteAllPQSessions(ctx, from); err != nil {
+			cli.Log.Warnf("Failed to delete post-quantum sessions of %s after identity change: %v", from, err)
 		}
 		cli.forgetSKDMUser(ctx, from)
 		ts := node.AttrGetter().UnixTime("t")

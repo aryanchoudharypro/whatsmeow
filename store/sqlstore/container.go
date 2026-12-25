@@ -125,7 +125,7 @@ func (c *Container) Upgrade(ctx context.Context) error {
 // this fork's upgrade numbers would collide with the ones upstream adds
 // later, and a database that already ran a fork upgrade under a number would
 // then skip upstream's.
-var forkTableQueries = []string{createConnStateTableQuery, createTCTokenIssuedTableQuery, createForkCacheTableQuery, createSenderKeyDevicesTableQuery}
+var forkTableQueries = []string{createConnStateTableQuery, createTCTokenIssuedTableQuery, createForkCacheTableQuery, createSenderKeyDevicesTableQuery, createPQSessionsTableQuery, createKyberPreKeysTableQuery}
 
 const createConnStateTableQuery = `
 CREATE TABLE IF NOT EXISTS whatsmeow_fork_conn_state (

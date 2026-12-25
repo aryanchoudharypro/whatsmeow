@@ -24,6 +24,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	waBinary "go.mau.fi/whatsmeow/binary"
+	"go.mau.fi/whatsmeow/pqsignal"
 	"go.mau.fi/whatsmeow/proto/waCommon"
 	"go.mau.fi/whatsmeow/proto/waConsumerApplication"
 	"go.mau.fi/whatsmeow/proto/waE2E"
@@ -341,19 +342,29 @@ func (cli *Client) handleRetryReceipt(ctx context.Context, receipt *events.Recei
 	}
 	_, hasKeys := node.GetOptionalChildByTag("keys")
 	var bundle *prekey.Bundle
+	var kyber *pqsignal.PublicPreKey
+	pqDevice, usePQ := cli.pqRetryDevice(ctx, receipt)
+	usePQ = usePQ && msg.wa != nil
 	if hasKeys {
 		bundle, err = nodeToPreKeyBundle(uint32(receipt.Sender.Device), *node)
 		if err != nil {
 			return fmt.Errorf("failed to read prekey bundle in retry receipt: %w", err)
 		}
+		kyber = kyberPreKeyFromBundle(node)
+	} else if usePQ && retryCount < 2 && cli.hasPQSession(ctx, pqDevice) {
+		cli.Log.Debugf("Resending %s to %s in the existing post-quantum session", messageID, receipt.Sender)
 	} else if reason, recreate := cli.shouldRecreateSession(ctx, retryCount, receipt.Sender); recreate {
 		cli.Log.Debugf("Fetching prekeys for %s for handling retry receipt with no prekey bundle because %s", receipt.Sender, reason)
 		var keys map[types.JID]preKeyResp
-		keys, err = cli.fetchPreKeys(ctx, []types.JID{receipt.Sender})
+		fetchFrom := receipt.Sender
+		if usePQ {
+			fetchFrom = pqDevice
+		}
+		keys, err = cli.fetchPreKeysWithPQ(ctx, []types.JID{fetchFrom}, usePQ)
 		if err != nil {
 			return err
 		}
-		bundle, err = keys[receipt.Sender].bundle, keys[receipt.Sender].err
+		bundle, kyber, err = keys[fetchFrom].bundle, keys[fetchFrom].kyber, keys[fetchFrom].err
 		if err != nil {
 			return fmt.Errorf("failed to fetch prekeys: %w", err)
 		} else if bundle == nil {
@@ -391,7 +402,12 @@ func (cli *Client) handleRetryReceipt(ctx context.Context, receipt *events.Recei
 				encryptionIdentity = lidForPN
 			}
 		}
-		encrypted, includeDeviceIdentity, err = cli.encryptMessageForDevice(ctx, plaintext, encryptionIdentity, bundle, encAttrs, nil)
+		if usePQ {
+			encrypted, includeDeviceIdentity = cli.encryptPQRetry(ctx, plaintext, pqDevice, bundle, kyber, encAttrs)
+		}
+		if encrypted == nil {
+			encrypted, includeDeviceIdentity, err = cli.encryptMessageForDevice(ctx, plaintext, encryptionIdentity, bundle, encAttrs, nil)
+		}
 	} else {
 		encrypted, err = cli.encryptMessageForDeviceV3(ctx, &waMsgTransport.MessageTransport_Payload{
 			ApplicationPayload: &waCommon.SubProtocol{
@@ -569,15 +585,18 @@ func (cli *Client) sendRetryReceipt(ctx context.Context, node *waBinary.Node, in
 			cli.Log.Errorf("Failed to marshal account info: %v", err)
 			return
 		} else {
+			keysContent := []waBinary.Node{
+				{Tag: "type", Content: []byte{ecc.DjbType}},
+				{Tag: "identity", Content: cli.Store.IdentityKey.Pub[:]},
+				preKeyToNode(key),
+				preKeyToNode(cli.Store.SignedPreKey),
+			}
+			if kyberNode := cli.getRetryReceiptKyberKey(ctx, info); kyberNode != nil {
+				keysContent = append(keysContent, *kyberNode)
+			}
 			payload.Content = append(payload.GetChildren(), waBinary.Node{
-				Tag: "keys",
-				Content: []waBinary.Node{
-					{Tag: "type", Content: []byte{ecc.DjbType}},
-					{Tag: "identity", Content: cli.Store.IdentityKey.Pub[:]},
-					preKeyToNode(key),
-					preKeyToNode(cli.Store.SignedPreKey),
-					{Tag: "device-identity", Content: deviceIdentity},
-				},
+				Tag:     "keys",
+				Content: append(keysContent, waBinary.Node{Tag: "device-identity", Content: deviceIdentity}),
 			})
 		}
 	}

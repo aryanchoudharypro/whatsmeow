@@ -403,7 +403,10 @@ func (s *SQLStore) DeleteAllSessions(ctx context.Context, phone string) error {
 
 func (s *SQLStore) deleteAllSessions(ctx context.Context, phone string) error {
 	_, err := s.db.Exec(ctx, deleteAllSessionsQuery, s.JID, phone+":%")
-	return err
+	if err != nil {
+		return err
+	}
+	return s.DeleteAllPQSessions(ctx, phone)
 }
 
 func (s *SQLStore) deleteAllSenderKeys(ctx context.Context, phone string) error {
@@ -419,7 +422,10 @@ func (s *SQLStore) deleteAllIdentityKeys(ctx context.Context, phone string) erro
 
 func (s *SQLStore) DeleteSession(ctx context.Context, address string) error {
 	_, err := s.db.Exec(ctx, deleteSessionQuery, s.JID, address)
-	return err
+	if err != nil {
+		return err
+	}
+	return s.DeletePQSession(ctx, address)
 }
 
 func (s *SQLStore) MigratePNToLID(ctx context.Context, pn, lid types.JID) error {

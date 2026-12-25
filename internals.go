@@ -860,8 +860,8 @@ func (int *DangerousInternalClient) EncryptMessageForDevices(ctx context.Context
 	return int.c.encryptMessageForDevices(ctx, allDevices, id, msgPlaintext, dsmPlaintext, encAttrs)
 }
 
-func (int *DangerousInternalClient) EncryptMessageForSomeDevices(ctx context.Context, allDevices []types.JID, id string, msgPlaintext, dsmPlaintext []byte, encAttrs waBinary.Attrs, filter func(types.JID, bool) bool) ([]waBinary.Node, bool, []types.JID, error) {
-	return int.c.encryptMessageForSomeDevices(ctx, allDevices, id, msgPlaintext, dsmPlaintext, encAttrs, filter)
+func (int *DangerousInternalClient) EncryptMessageForSomeDevices(ctx context.Context, allDevices []types.JID, id string, msgPlaintext, dsmPlaintext []byte, encAttrs waBinary.Attrs, filter func(types.JID, bool) bool, allowPQ bool) ([]waBinary.Node, bool, []types.JID, error) {
+	return int.c.encryptMessageForSomeDevices(ctx, allDevices, id, msgPlaintext, dsmPlaintext, encAttrs, filter, allowPQ)
 }
 
 func (int *DangerousInternalClient) EncryptMessageForDeviceAndWrap(ctx context.Context, plaintext []byte, wireIdentity, encryptionIdentity types.JID, bundle *prekey.Bundle, encAttrs waBinary.Attrs, existingSessions map[string]bool) (*waBinary.Node, bool, error) {

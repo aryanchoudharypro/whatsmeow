@@ -25,6 +25,8 @@ const (
 	connStateSignedPreKeyRotate = "signed_prekey_rotated_at"
 	connStateOldSignedPreKeys   = "old_signed_prekeys"
 	connStateABProps            = "ab_props"
+	connStatePQMigrated         = "pq_migrated"
+	connStateNextKyberPreKeyID  = "next_kyber_prekey_id"
 )
 
 // ikFailureThreshold is how many rejected IK resumes it takes before the

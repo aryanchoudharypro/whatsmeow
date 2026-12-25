@@ -1377,6 +1377,13 @@ func (cli *Client) preparePeerMessageNode(
 	}
 	start = time.Now()
 	encrypted, isPreKey, err := cli.encryptMessageForDevice(ctx, plaintext, encryptionIdentity, nil, nil, nil)
+	if errors.Is(err, ErrNoSession) && !encryptionIdentity.IsEmpty() {
+		// Peer messages always go in the classic session, which is missing if
+		// the other device has only used a post-quantum one so far.
+		if bundle := cli.fetchPreKeysNoError(ctx, []types.JID{to})[to]; bundle != nil {
+			encrypted, isPreKey, err = cli.encryptMessageForDevice(ctx, plaintext, encryptionIdentity, bundle, nil, nil)
+		}
+	}
 	timings.PeerEncrypt = time.Since(start)
 	if err != nil {
 		return nil, fmt.Errorf("failed to encrypt peer message for %s: %v", to, err)
@@ -1507,7 +1514,7 @@ func (cli *Client) prepareMessageNode(
 
 	start = time.Now()
 	participantNodes, includeIdentity, encryptedFor, err := cli.encryptMessageForSomeDevices(
-		ctx, allDevices, id, plaintext, dsmPlaintext, encAttrs, extraParams.deviceFilter,
+		ctx, allDevices, id, plaintext, dsmPlaintext, encAttrs, extraParams.deviceFilter, isPQChat(to),
 	)
 	timings.PeerEncrypt = time.Since(start)
 	if err != nil {
@@ -1578,14 +1585,15 @@ func (cli *Client) encryptMessageForDevices(
 	msgPlaintext, dsmPlaintext []byte,
 	encAttrs waBinary.Attrs,
 ) ([]waBinary.Node, bool, error) {
-	nodes, includeIdentity, _, err := cli.encryptMessageForSomeDevices(ctx, allDevices, id, msgPlaintext, dsmPlaintext, encAttrs, nil)
+	nodes, includeIdentity, _, err := cli.encryptMessageForSomeDevices(ctx, allDevices, id, msgPlaintext, dsmPlaintext, encAttrs, nil, false)
 	return nodes, includeIdentity, err
 }
 
 // encryptMessageForSomeDevices is encryptMessageForDevices for the devices
 // that filter keeps (all of them if it's nil); filter is told whether a
-// session with the device already exists. It also returns the devices the
-// message was encrypted for.
+// session with the device already exists. allowPQ is whether post-quantum
+// sessions may be used, if the server flags are on too. It also returns the
+// devices the message was encrypted for.
 func (cli *Client) encryptMessageForSomeDevices(
 	ctx context.Context,
 	allDevices []types.JID,
@@ -1593,6 +1601,7 @@ func (cli *Client) encryptMessageForSomeDevices(
 	msgPlaintext, dsmPlaintext []byte,
 	encAttrs waBinary.Attrs,
 	filter func(device types.JID, hasSession bool) bool,
+	allowPQ bool,
 ) ([]waBinary.Node, bool, []types.JID, error) {
 	ownJID := cli.getOwnID()
 	ownLID := cli.getOwnLID()
@@ -1635,14 +1644,23 @@ func (cli *Client) encryptMessageForSomeDevices(
 	if err != nil {
 		return nil, false, nil, fmt.Errorf("failed to prefetch sessions: %w", err)
 	}
+	var pq *pqFanout
+	if allowPQ {
+		pq = cli.newPQFanout(ctx, encryptionIdentities)
+	}
 	var encryptedFor []types.JID
 	var retryDevices []types.JID
 	for addr, exists := range existingSessions {
-		if !exists {
-			retryDevices = append(retryDevices, sessionAddressToJID[addr])
+		if jid := sessionAddressToJID[addr]; !exists && !pq.hasSession(encryptionIdentities[jid]) {
+			retryDevices = append(retryDevices, jid)
 		}
 	}
-	bundles := cli.fetchPreKeysNoError(ctx, retryDevices)
+	var bundles map[types.JID]*prekey.Bundle
+	if pq != nil {
+		bundles = cli.fetchPQFanoutBundles(ctx, pq, retryDevices, encryptionIdentities)
+	} else {
+		bundles = cli.fetchPreKeysNoError(ctx, retryDevices)
+	}
 
 	for _, jid := range allDevices {
 		plaintext := msgPlaintext
@@ -1655,8 +1673,8 @@ func (cli *Client) encryptMessageForSomeDevices(
 		if (jid.User == ownJID.User || jid.User == ownLID.User) && dsmPlaintext != nil {
 			plaintext = dsmPlaintext
 		}
-		encrypted, isPreKey, err := cli.encryptMessageForDeviceAndWrap(
-			ctx, plaintext, jid, encryptionIdentities[jid], bundles[jid], encAttrs, existingSessions,
+		encrypted, isPreKey, err := cli.encryptForFanoutDevice(
+			ctx, plaintext, pq, jid, encryptionIdentities[jid], bundles[jid], encAttrs, existingSessions,
 		)
 		if err != nil {
 			// TODO return these errors if it's a fatal one (like context cancellation or database)

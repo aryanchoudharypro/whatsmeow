@@ -18,6 +18,7 @@ import (
 	"go.mau.fi/libsignal/util/optional"
 
 	waBinary "go.mau.fi/whatsmeow/binary"
+	"go.mau.fi/whatsmeow/pqsignal"
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/util/keys"
 )
@@ -66,6 +67,10 @@ func (cli *Client) uploadPreKeys(ctx context.Context, initialUpload bool) {
 	preKeys, err := cli.Store.PreKeys.GetOrGenPreKeys(ctx, uint32(wantedCount))
 	if err != nil {
 		cli.Log.Errorf("Failed to get prekeys to upload: %v", err)
+		return
+	}
+	if err = cli.resetPQMigration(ctx); err != nil {
+		cli.Log.Errorf("Failed to reset kyber prekey state before uploading prekeys: %v", err)
 		return
 	}
 	cli.Log.Infof("Uploading %d new prekeys to server", len(preKeys))
@@ -118,10 +123,16 @@ func (cli *Client) fetchPreKeysNoError(ctx context.Context, retryDevices []types
 
 type preKeyResp struct {
 	bundle *prekey.Bundle
+	kyber  *pqsignal.PublicPreKey
 	err    error
 }
 
 func (cli *Client) fetchPreKeys(ctx context.Context, users []types.JID) (map[types.JID]preKeyResp, error) {
+	return cli.fetchPreKeysWithPQ(ctx, users, false)
+}
+
+// fetchPreKeysWithPQ is fetchPreKeys that can also ask for Kyber prekeys.
+func (cli *Client) fetchPreKeysWithPQ(ctx context.Context, users []types.JID, pq bool) (map[types.JID]preKeyResp, error) {
 	requests := make([]waBinary.Node, len(users))
 	for i, user := range users {
 		requests[i].Tag = "user"
@@ -130,12 +141,17 @@ func (cli *Client) fetchPreKeys(ctx context.Context, users []types.JID) (map[typ
 			"reason": "identity",
 		}
 	}
+	var keyAttrs waBinary.Attrs
+	if pq {
+		keyAttrs = waBinary.Attrs{"pqsupport": "true"}
+	}
 	resp, err := cli.sendIQ(ctx, infoQuery{
 		Namespace: "encrypt",
 		Type:      "get",
 		To:        types.ServerJID,
 		Content: []waBinary.Node{{
 			Tag:     "key",
+			Attrs:   keyAttrs,
 			Content: requests,
 		}},
 	})
@@ -152,7 +168,7 @@ func (cli *Client) fetchPreKeys(ctx context.Context, users []types.JID) (map[typ
 		}
 		jid := child.AttrGetter().JID("jid")
 		bundle, err := nodeToPreKeyBundle(uint32(jid.Device), child)
-		respData[jid] = preKeyResp{bundle, err}
+		respData[jid] = preKeyResp{bundle, kyberPreKeyFromBundle(&child), err}
 	}
 	return respData, nil
 }

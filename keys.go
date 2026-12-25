@@ -63,6 +63,9 @@ func (cli *Client) encryptCallKeyForDevices(ctx context.Context, devices []types
 // errCallKeyDecrypt marks a call key the Signal session could not open.
 var errCallKeyDecrypt = errors.New("whatsmeow: decrypt call key")
 
+// errCallKeyMissing marks a call offer without an <enc> node.
+var errCallKeyMissing = errors.New("whatsmeow: call offer has no enc node")
+
 // decryptIncomingCallKey decrypts the callKey carried in an incoming call offer.
 //
 // NOT VALIDATED: exercised by the live call E2E; unit-covered only for the
@@ -80,7 +83,7 @@ func (cli *Client) decryptIncomingCallKey(ctx context.Context, offer *events.Cal
 		}
 	}
 	if enc == nil {
-		return nil, errors.New("whatsmeow: call offer has no enc node")
+		return nil, errCallKeyMissing
 	}
 	isPreKey := enc.AttrGetter().String("type") == "pkmsg"
 	pt, _, err := cli.decryptDM(ctx, enc, offer.From, isPreKey, offer.Timestamp)

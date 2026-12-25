@@ -13,6 +13,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	waBinary "go.mau.fi/whatsmeow/binary"
 	"go.mau.fi/whatsmeow/store"
@@ -144,7 +145,7 @@ func TestOnCallOfferIgnoresAlreadyEndedOffer(t *testing.T) {
 	}
 }
 
-func TestOnCallOfferUndecryptableKeyIsIgnored(t *testing.T) {
+func TestOnCallOfferUndecryptableKeyIsMissed(t *testing.T) {
 	cli, _, ce := routerTestClient()
 	node := waBinary.Node{
 		Tag:   "call",
@@ -162,8 +163,9 @@ func TestOnCallOfferUndecryptableKeyIsIgnored(t *testing.T) {
 	if cli.getCall("ROUTERCID") != nil {
 		t.Error("undecryptable offer registered call state, want none")
 	}
-	if n := len(ce.filter(isCallOffer)); n != 0 {
-		t.Errorf("CallOffer dispatch count = %d, want 0", n)
+	offers := ce.filter(isCallOffer)
+	if len(offers) != 1 || !offers[0].(*events.CallOffer).NoKey {
+		t.Errorf("want one CallOffer marked NoKey for the missed call log, got %v", offers)
 	}
 }
 
@@ -550,7 +552,7 @@ func TestOnCallOfferFromOfflineQueueDoesNotRing(t *testing.T) {
 			},
 		}},
 	}
-	meta := types.BasicCallMeta{From: creator, CallCreator: creator, CallID: "OFFLINECID", Offline: true}
+	meta := types.BasicCallMeta{From: creator, CallCreator: creator, CallID: "OFFLINECID", Offline: true, Queued: 242 * time.Second}
 
 	cli.onCallOffer(context.Background(), &offer, meta, types.CallRemoteMeta{})
 

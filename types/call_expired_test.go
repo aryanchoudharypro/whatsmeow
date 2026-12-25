@@ -7,20 +7,26 @@ import (
 
 func TestOfferExpired(t *testing.T) {
 	cases := []struct {
-		queued time.Duration
-		group  bool
-		want   bool
+		meta  BasicCallMeta
+		group bool
+		want  bool
 	}{
-		{0, false, false},
-		{29 * time.Second, false, false},
-		{30 * time.Second, false, true},
-		{29 * time.Second, true, false},
-		{30 * time.Second, true, true},
-		{1_765_000_000 * time.Second, false, false},
+		{BasicCallMeta{}, false, false},
+		{BasicCallMeta{Queued: 40 * time.Second}, false, false},
+		{BasicCallMeta{Queued: 89 * time.Second}, false, false},
+		{BasicCallMeta{Queued: 90 * time.Second}, false, true},
+		{BasicCallMeta{Queued: 44 * time.Second}, true, false},
+		{BasicCallMeta{Queued: 45 * time.Second}, true, true},
+		{BasicCallMeta{Queued: 1_765_000_000 * time.Second}, false, false},
+		{BasicCallMeta{Queued: 40 * time.Second, Offline: true, Timestamp: time.Now().Add(-time.Hour)}, false, false},
+		{BasicCallMeta{Queued: 242 * time.Second, Offline: true}, false, true},
+		{BasicCallMeta{Offline: true, Timestamp: time.Now().Add(-time.Hour)}, false, true},
+		{BasicCallMeta{Offline: true, Timestamp: time.Now()}, false, false},
+		{BasicCallMeta{Timestamp: time.Now().Add(-time.Hour)}, false, false},
 	}
-	for _, tc := range cases {
-		if got := (BasicCallMeta{Queued: tc.queued}).OfferExpired(tc.group); got != tc.want {
-			t.Errorf("queued %s group %v: got %v, want %v", tc.queued, tc.group, got, tc.want)
+	for i, tc := range cases {
+		if got := tc.meta.OfferExpired(tc.group); got != tc.want {
+			t.Errorf("case %d group %v: got %v, want %v", i, tc.group, got, tc.want)
 		}
 	}
 }

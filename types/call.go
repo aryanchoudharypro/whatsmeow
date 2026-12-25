@@ -17,29 +17,40 @@ type BasicCallMeta struct {
 	GroupJID       JID
 	// Offline is set when the server replayed this stanza from the offline
 	// queue on reconnect, rather than delivering it live. An offline offer
-	// is a call that rang while this device was away: WhatsApp Web logs it
-	// as missed and never rings for it.
+	// can still be ringing on the caller's side: OfferExpired decides.
 	Offline bool
 	// Queued is how long the server held this stanza before delivering it
 	// (the <call> e attribute, in seconds).
 	Queued time.Duration
 }
 
+// How long after it was placed WhatsApp Web still rings a call. The 1:1 value is
+// also the default (and only value seen) of the caller_timeout voip setting.
+const (
+	offerRingWindow      = 90 * time.Second
+	groupOfferRingWindow = 45 * time.Second
+)
+
 // OfferExpired reports whether an offer waited in the server queue long enough
-// that WhatsApp Web no longer rings it and logs a missed call instead. WA Web's
-// isFreshIncomingOffer rings an offer only while e (seconds queued) is under
-// 30, before its call engine's own expiry (wa_call_is_offer_expired: 45 s for a
-// group call, else the 90 s caller timeout) is ever reached. An e shaped like a
-// Unix timestamp is never read as an age, so a misread can't drop a live call.
-// The group argument is kept for callers; WA Web's 30 s applies to both.
+// that WhatsApp Web no longer rings it and logs a missed call instead: 90 s for
+// a 1:1 call, 45 s for a group call, whether it was delivered live or from the
+// offline queue. An e shaped like a Unix timestamp is never read as an age, so a
+// misread can't drop a live call. An offline offer without a queued time is
+// judged by its own timestamp.
 func (meta BasicCallMeta) OfferExpired(group bool) bool {
-	// Source of truth: WA Web WAWebVoipIncomingOfferRoute isFreshIncomingOffer (is_call_ended !== true && e < 3e4 ms)
-	// Source of truth: WA Web VoIP wasm rEjXwUYzMaj wa_call_is_offer_expired (func 13722, message_utils.cc)
-	_ = group
-	if meta.Queued >= offerQueuedTimestampFloor {
+	// Source of truth: WA Web WAWebVoipCallOfferRingWindow canCallOfferStillRing (9e4 ms, 45e3 ms for a group call)
+	// Source of truth: WA Web VoIP wasm 42d4208f wa_call_is_offer_expired (func 12724, message_utils.cc)
+	queued := meta.Queued
+	if queued >= offerQueuedTimestampFloor {
 		return false
 	}
-	return meta.Queued >= 30*time.Second
+	if meta.Offline && queued <= 0 && !meta.Timestamp.IsZero() {
+		queued = time.Since(meta.Timestamp)
+	}
+	if group {
+		return queued >= groupOfferRingWindow
+	}
+	return queued >= offerRingWindow
 }
 
 // offerQueuedTimestampFloor is a queued time no offline queue reaches (about 3

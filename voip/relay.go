@@ -21,6 +21,7 @@ type voipSettings struct {
 	UseMlowCodecV1 bool
 	FrameMs        int
 	TargetBitrate  int
+	ABTestBuckets  string
 }
 
 func parseVoipSettings(content []byte) (*voipSettings, error) {
@@ -35,6 +36,9 @@ func parseVoipSettings(content []byte) (*voipSettings, error) {
 		RC struct {
 			TargetBitrate string `json:"target_bitrate"`
 		} `json:"rc"`
+		Test struct {
+			BucketIDList string `json:"bucket_id_list"`
+		} `json:"test"`
 	}
 	if err := json.Unmarshal(content, &doc); err != nil {
 		return nil, fmt.Errorf("whatsmeow: parse voip_settings: %w", err)
@@ -43,6 +47,7 @@ func parseVoipSettings(content []byte) (*voipSettings, error) {
 		UseMlowCodecV1: doc.Encode.UseMlowCodecV1 != "false",
 		FrameMs:        atoiOrZero(doc.Encode.FrameMs),
 		TargetBitrate:  atoiOrZero(doc.RC.TargetBitrate),
+		ABTestBuckets:  doc.Test.BucketIDList,
 	}, nil
 }
 
@@ -326,4 +331,14 @@ func ParseRelay(node *waBinary.Node, direction types.CallDirection) *types.Relay
 // ParseRelayPeer resolves the device-qualified media participant selected by peer_pid.
 func ParseRelayPeer(node *waBinary.Node) types.JID {
 	return parseRelayPeer(node)
+}
+
+// ParseABTestBuckets returns the voip_settings test.bucket_id_list, which an
+// accept hands to the caller in <metadata peer_abtest_bucket_id_list>.
+func ParseABTestBuckets(content []byte) string {
+	settings, err := parseVoipSettings(content)
+	if err != nil {
+		return ""
+	}
+	return settings.ABTestBuckets
 }

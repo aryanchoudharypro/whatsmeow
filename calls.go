@@ -29,6 +29,8 @@ type callState struct {
 	callKey               []byte
 	relay                 *types.RelayEndpoint
 	codec                 types.CallCodec
+	offerMetadata         bool   // the offer carried <metadata>, so our accept does too
+	abtestBuckets         string // voip_settings test.bucket_id_list
 	acceptPending         bool
 	acceptAttempt         *callAcceptAttempt
 	mediaReadySent        bool

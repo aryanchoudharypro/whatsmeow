@@ -17,6 +17,7 @@ import (
 	waBinary "go.mau.fi/whatsmeow/binary"
 	"go.mau.fi/whatsmeow/store"
 	"go.mau.fi/whatsmeow/types"
+	"go.mau.fi/whatsmeow/types/events"
 )
 
 func TestAcceptCallSendsActiveGroupAcceptImmediately(t *testing.T) {
@@ -530,8 +531,9 @@ func TestOnCallOfferStillRejectsOneToOneOfferWithoutKey(t *testing.T) {
 	if cs := cli.getCall(meta.CallID); cs != nil {
 		t.Fatalf("keyless 1:1 offer registered call state: %+v", cs)
 	}
-	if n := len(captured.filter(isCallOffer)); n != 0 {
-		t.Fatalf("CallOffer dispatch count = %d, want 0", n)
+	offers := captured.filter(isCallOffer)
+	if len(offers) != 1 || !offers[0].(*events.CallOffer).NoKey {
+		t.Fatalf("want one CallOffer marked NoKey for the missed call log, got %v", offers)
 	}
 	if !log.hasWarn("Failed to decrypt call key") {
 		t.Fatal("keyless 1:1 offer did not report the missing encrypted key")

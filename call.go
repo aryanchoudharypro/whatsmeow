@@ -176,28 +176,39 @@ func (cli *Client) onCallOffer(ctx context.Context, child *waBinary.Node, meta t
 		})
 		return
 	}
+	// The callKey is decrypted even for an offer that won't ring, so the
+	// Signal session keeps up with the caller.
+	expired := meta.OfferExpired(isGroupInvite)
 	var callKey []byte
+	var noKey bool
 	if !isGroupInvite {
 		callKey, err = cli.decryptIncomingCallKey(ctx, &events.CallOffer{BasicCallMeta: meta, CallRemoteMeta: remote, Data: child})
 		if err != nil {
 			cli.Log.Warnf("Failed to decrypt call key, call_id: %s: %v", meta.CallID, err)
-			if errors.Is(err, errCallKeyDecrypt) && !errors.Is(err, signalerror.ErrOldCounter) && !meta.Offline && !meta.OfferExpired(false) {
-				cli.rejectCallWithReasonEnc(ctx, meta, child)
+			if errors.Is(err, signalerror.ErrOldCounter) {
+				return
 			}
-			return
+			if !expired {
+				if errors.Is(err, errCallKeyMissing) {
+					cli.rejectCallWithoutKey(ctx, meta)
+				} else if errors.Is(err, errCallKeyDecrypt) && cli.rejectCallWithReasonEnc(ctx, meta, child) {
+					return
+				}
+			}
+			noKey = true
 		}
 	}
-	if meta.Offline || meta.OfferExpired(isGroupInvite) {
-		// The callKey is still decrypted above, so the Signal session keeps
-		// up with the caller, but the call itself is long gone: no preaccept
-		// and no call state. WA Web passes it on only to log a missed call.
-		cli.Log.Debugf("Call offer replayed from the offline queue or queued too long (%s), not ringing, call_id: %s", meta.Queued, meta.CallID)
+	if expired || noKey {
+		// Nothing rings: no preaccept and no call state. WA Web passes it on
+		// only to log a missed call.
+		cli.Log.Debugf("Call offer queued too long (%s, offline: %t) or without a key (%t), not ringing, call_id: %s", meta.Queued, meta.Offline, noKey, meta.CallID)
 		cli.dispatchEvent(&events.CallOffer{
 			BasicCallMeta:  meta,
 			CallRemoteMeta: remote,
 			Data:           child,
 			Video:          voip.OfferHasVideo(child),
 			Group:          group,
+			NoKey:          noKey,
 		})
 		return
 	}
@@ -264,6 +275,7 @@ func (cli *Client) acceptInboundOffer(
 			remoteVideo:      isVideo,
 			inviteSelfDevice: inviteSelfDevice,
 			invitePeerDevice: invitePeerDevice,
+			offerMetadata:    voip.FindChild(child, "metadata") != nil,
 		}
 		if groupSnapshot != nil {
 			cs.group = &groupCallState{snapshot: *groupSnapshot}
@@ -339,6 +351,7 @@ func (cli *Client) applyVoipSettingsCodec(cs *callState, node *waBinary.Node, ca
 	}
 	cli.callsLock.Lock()
 	cs.codec = codec
+	cs.abtestBuckets = voip.ParseABTestBuckets(voip.NodeBytes(vsNode))
 	cli.callsLock.Unlock()
 	cli.Log.Debugf("Selected call codec, call_id: %s, codec: %s", callID, codec)
 }
@@ -424,12 +437,16 @@ func buildDeferredCallAccept(cs *callState, meta types.BasicCallMeta, video bool
 	if cs != nil {
 		target = cs.signalingTarget()
 	}
+	var metadata waBinary.Attrs
+	if cs != nil && cs.offerMetadata {
+		metadata = waBinary.Attrs{"peer_abtest_bucket_id_list": cs.abtestBuckets}
+	}
 	return voip.BuildAccept(&voip.AcceptParams{
 		CallID:      meta.CallID,
 		To:          target,
 		CallCreator: meta.CallCreator,
 		AudioRates:  []string{"16000"},
-		Metadata:    waBinary.Attrs{"peer_abtest_bucket_id_list": "125208,94276"},
+		Metadata:    metadata,
 		Video:       video,
 	})
 }
@@ -637,20 +654,42 @@ func typedCallAckNode(node *waBinary.Node, action string) *waBinary.Node {
 // stops there ("rejectCallWithReasonEnc max retry").
 const maxCallEncRetries = 5
 
+// rejectCallWithoutKey declines a 1:1 offer that came without a callKey the way
+// WhatsApp Web's call engine does: <reject call-id call-creator count="0"
+// reason="no-raw-e2e"/>.
+func (cli *Client) rejectCallWithoutKey(ctx context.Context, meta types.BasicCallMeta) {
+	// Source of truth: WA Web VoIP wasm 42d4208f process_offer (func 12713, offer.cc): "No raw e2e in offer"
+	err := cli.sendNode(ctx, waBinary.Node{
+		Tag:   "call",
+		Attrs: waBinary.Attrs{"to": meta.From, "id": cli.GenerateMessageID()},
+		Content: []waBinary.Node{{
+			Tag: "reject",
+			Attrs: waBinary.Attrs{
+				"call-id": meta.CallID, "call-creator": meta.CallCreator,
+				"count": "0", "reason": "no-raw-e2e",
+			},
+		}},
+	})
+	if err != nil {
+		cli.Log.Warnf("Failed to decline call %s that has no key: %v", meta.CallID, err)
+	}
+}
+
 // rejectCallWithReasonEnc tells the caller's device that its offer could not
 // be decrypted, so it rebuilds our Signal session and sends the offer again:
 // <reject call-id call-creator count reason="enc"><registration/></reject>,
-// count being the offer's enc count plus one.
-func (cli *Client) rejectCallWithReasonEnc(ctx context.Context, meta types.BasicCallMeta, offer *waBinary.Node) {
+// count being the offer's enc count plus one. It reports false once the caller
+// has no retries left, when the call can only be logged as missed.
+func (cli *Client) rejectCallWithReasonEnc(ctx context.Context, meta types.BasicCallMeta, offer *waBinary.Node) bool {
 	// Source of truth: WA Web WAWebVoipRejectCallWithReasonEnc (bundle 2.3000.1054751086): count = enc count + 1, ENC_RETRY_RECEIPT_ATTRS.SINGLE_PARTICIPANT, registrationId; WAWebHandleVoipCall stops at 5.
 	enc, ok := offer.GetOptionalChildByTag("enc")
 	if !ok || cli.Store == nil {
-		return
+		return false
 	}
 	count := enc.AttrGetter().OptionalInt("count") + 1
 	if count > maxCallEncRetries {
 		cli.Log.Warnf("Not asking for call offer %s again: retry count %d reached", meta.CallID, count)
-		return
+		return false
 	}
 	registration := make([]byte, 4)
 	binary.BigEndian.PutUint32(registration, cli.Store.RegistrationID)
@@ -668,7 +707,8 @@ func (cli *Client) rejectCallWithReasonEnc(ctx context.Context, meta types.Basic
 	})
 	if err != nil {
 		cli.Log.Warnf("Failed to send enc reject for call %s: %v", meta.CallID, err)
-		return
+		return false
 	}
 	cli.Log.Infof("Asked %s to send call offer %s again (count %d)", meta.From, meta.CallID, count)
+	return true
 }

@@ -31,6 +31,10 @@ type CallOffer struct {
 	// <terminate_hint> (WA Web updates the call's joinable call log from it).
 	// Nothing rings for it and CallKey is empty.
 	Ended bool
+	// NoKey marks a 1:1 offer whose callKey we can't get: it carried no <enc>,
+	// or the caller's retries never decrypted. WhatsApp Web logs it as a
+	// missed call without ringing.
+	NoKey bool
 }
 
 type CallAccept struct {
